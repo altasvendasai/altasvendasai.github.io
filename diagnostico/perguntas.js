@@ -70,8 +70,10 @@ window.DIAG = {
     {id:"site", grupo:"Você e a empresa", tipo:"texto", q:"E o site da empresa?", ph:"www.suaempresa.com.br", semResposta:"Não tenho site"},
     {id:"segmento", grupo:"Você e a empresa", tipo:"escolha", outro:true, q:"O que a sua empresa faz?",
       ops:["Vende produtos (loja física ou online)","Presta serviço com hora marcada (clínica, estética, salão, consultório)","Presta serviço sem hora marcada (manutenção, reforma, eventos)","Restaurante, lanchonete ou delivery"]},
-    {id:"prioridade", grupo:"Você e a empresa", tipo:"escolha", q:"Qual é o seu maior objetivo agora?",
-      ops:["Vender mais","Responder os clientes mais rápido","Mais gente conhecer a empresa","Organizar a agenda e os clientes"]},
+    {id:"momento", grupo:"Você e a empresa", tipo:"escolha", q:"Qual frase descreve melhor o momento da sua empresa?",
+      ops:["Estou começando e ainda vendo pouco","Vendo, mas o faturamento sobe e desce","Vendo bem, mas trabalho demais pra isso","Vendo bem e quero crescer mais rápido"]},
+    {id:"obstaculo", grupo:"Você e a empresa", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
+      ops:["Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
     // O que você vende
     {id:"servicos", grupo:"O que você vende", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
@@ -81,6 +83,12 @@ window.DIAG = {
       ops:["Menos de 20%","De 20% a 40%","De 40% a 60%","Mais de 60%","Não sei"]},
     {id:"como_compra", grupo:"O que você vende", tipo:"escolha", outro:true, q:"Hoje, como o cliente costuma comprar de você?",
       ops:["Pelo WhatsApp","Na loja ou no local","Pelo site ou link de pagamento","Marca horário e paga no atendimento"]},
+    {id:"processo_vendas", grupo:"O que você vende", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
+      ajuda:"Conta o caminho do cliente: como ele chega, quem atende, o que acontece até ele pagar e o que você faz depois."},
+    {id:"tempo_resposta", grupo:"O que você vende", tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder um cliente novo?",
+      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Só no fim do dia ou no outro dia"]},
+    {id:"objecao", grupo:"O que você vende", tipo:"longo", q:"Quando o cliente não compra, o que ele costuma dizer?",
+      ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
     {id:"retorno", grupo:"O que você vende", tipo:"escolha", q:"O cliente costuma comprar de novo?",
       ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
 
@@ -98,8 +106,10 @@ window.DIAG = {
       ops:["Até R$ 3 mil","De R$ 3 mil a 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","Mais de R$ 60 mil"]},
     {id:"meta", grupo:"Seus números", tipo:"escolha", q:"Daqui a 6 meses, quanto você quer que a empresa fature por MÊS?",
       ops:["Até R$ 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","De R$ 60 mil a 100 mil","Mais de R$ 100 mil"]},
+    {id:"estrategia_meta", grupo:"Seus números", tipo:"longo", q:"Conte aqui pra nós: qual estratégia você está usando hoje pra alcançar essa meta dentro desse tempo?"},
     {id:"outra_renda", grupo:"Seus números", tipo:"escolha", q:"Além dessa empresa, você tem outra fonte de renda que, quando precisa, coloca na empresa?",
       ops:["Sim, e coloco com frequência","Sim, mas só de vez em quando","Tenho outra renda, mas não coloco na empresa","Não, a empresa é a minha única renda"]},
+    {id:"outra_renda_obs", grupo:"Seus números", tipo:"longo", q:"Fale um pouco sobre essa situação."},
 
     // Sua divulgação
     {id:"origem", grupo:"Sua divulgação", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",
@@ -110,6 +120,10 @@ window.DIAG = {
       ajuda:"O que deu certo e o que não deu. Se nunca fez, é só escrever que nunca fez."},
     {id:"lista", grupo:"Sua divulgação", tipo:"escolha", q:"Quantos contatos de clientes antigos você tem no WhatsApp?",
       ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000"]},
+    {id:"experiencia_antes", grupo:"Pra fechar", tipo:"longo", q:"Você já contratou consultoria, mentoria ou curso pra sua empresa? Como foi a experiência?",
+      ajuda:"Se nunca contratou, é só escrever que não."},
+    {id:"se_nada_mudar", grupo:"Pra fechar", tipo:"longo", q:"Se nada mudar nos próximos 6 meses, o que acontece com a sua empresa e com a sua vida?"},
+    {id:"valeu_pena", grupo:"Pra fechar", tipo:"longo", q:"Iniciando esse projeto com o nosso acompanhamento, daqui a 6 meses, o que precisa ter acontecido pra você sentir que valeu a pena?"},
     {id:"obs", grupo:"Pra fechar", tipo:"longo", q:"Quer contar mais alguma coisa sobre a sua empresa?", opcional:true}
   ],
 
