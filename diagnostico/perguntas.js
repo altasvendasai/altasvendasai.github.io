@@ -122,7 +122,7 @@ window.DIAG = {
       ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000"]},
     {id:"experiencia_antes", grupo:"Pra fechar", tipo:"longo", q:"Você já contratou consultoria, mentoria ou curso pra sua empresa? Como foi a experiência?",
       ajuda:"Se nunca contratou, é só escrever que não."},
-    {id:"se_nada_mudar", grupo:"Pra fechar", tipo:"longo", q:"Se nada mudar nos próximos 6 meses, o que acontece com a sua empresa e com a sua vida?"},
+    {id:"se_nada_mudar", grupo:"Pra fechar", tipo:"longo", q:"Se nada mudar nos próximos 12 meses, o que acontece com a sua empresa e com a sua vida?"},
     {id:"valeu_pena", grupo:"Pra fechar", tipo:"longo", q:"Iniciando esse projeto com o nosso acompanhamento, daqui a 6 meses, o que precisa ter acontecido pra você sentir que valeu a pena?"},
     {id:"obs", grupo:"Pra fechar", tipo:"longo", q:"Quer contar mais alguma coisa sobre a sua empresa?", opcional:true}
   ],

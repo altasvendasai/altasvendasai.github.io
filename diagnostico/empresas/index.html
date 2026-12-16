@@ -110,7 +110,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.DIAG_MODELO = "empresas"; window.DIAG_FORM = "Form Reunião Empresas";</script>
-<script src="../perguntas.js?v=21"></script>
+<script src="../perguntas.js?v=22"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // BLOCO 5: CONFIG E ESTADO
@@ -147,7 +147,7 @@ function telaIntro(){
   app.innerHTML = `<section class="tela">
     <p class="eyebrow">Diagnóstico do seu negócio</p>
     <h1>${oi}Vamos montar <em>o seu</em> diagnóstico.</h1>
-    <p class="lead">${nomeConhecido ? "O que você já me contou no WhatsApp está guardado. Faltam só estas perguntas" : "São perguntas rápidas"}: ${P.length} no total, uns ${Math.max(3, Math.round(P.length/3))} minutos.</p>
+    <p class="lead">${nomeConhecido ? "O que você já me contou no WhatsApp está guardado. Faltam só estas perguntas" : "São perguntas rápidas"}: ${P.length} no total, uns 8 minutos.</p>
     <p class="lead">Com elas eu monto o seu diagnóstico e mostro por onde começar.</p>
     <div class="nav"><span></span><button class="btn" id="go">${retomar ? "Continuar de onde parei" : "Começar"} →</button></div>
     <p class="rodape">Suas respostas ficam só entre nós.</p></section>`;
