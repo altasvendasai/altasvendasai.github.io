@@ -85,14 +85,23 @@ window.DIAG = {
       ops:["Pelo WhatsApp","Na loja ou no local","Pelo site ou link de pagamento","Marca horário e paga no atendimento"]},
     {id:"processo_vendas", grupo:"O que você vende", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
       ajuda:"Conta o caminho do cliente: como ele chega, quem atende, o que acontece até ele pagar e o que você faz depois."},
-    {id:"tempo_resposta", grupo:"O que você vende", tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder um cliente novo?",
-      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Só no fim do dia ou no outro dia"]},
-    {id:"objecao", grupo:"O que você vende", tipo:"longo", q:"Quando o cliente não compra, o que ele costuma dizer?",
-      ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
     {id:"retorno", grupo:"O que você vende", tipo:"escolha", q:"O cliente costuma comprar de novo?",
       ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
 
     // Seus números
+
+    // Seu atendimento
+    {id:"atendimento_tipo", grupo:"Seu atendimento", tipo:"escolha", q:"Como é o atendimento dos clientes hoje?",
+      ops:["Totalmente manual, a gente responde tudo","Parte automático, parte manual","Quase tudo automático"]},
+    {id:"automacao", grupo:"Seu atendimento", tipo:"longo", q:"Se tem alguma automação, como ela funciona e que ferramenta você usa?",
+      ajuda:"Ex.: mensagem automática no WhatsApp Business, robô de atendimento, resposta automática no Instagram. Se não usa, escreve que não usa."},
+    {id:"ferramentas_ia", grupo:"Seu atendimento", tipo:"longo", q:"Você usa alguma ferramenta de inteligência artificial na empresa? Qual, e pra quê?",
+      ajuda:"Ex.: ChatGPT pra escrever posts, Canva com IA pra artes, robô no WhatsApp. Se não usa, escreve que não usa."},
+    {id:"tempo_resposta", grupo:"Seu atendimento", tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder um cliente novo?",
+      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Só no fim do dia ou no outro dia"]},
+    {id:"objecao", grupo:"Seu atendimento", tipo:"longo", q:"Quando o cliente não compra, o que ele costuma dizer?",
+      ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
+
     {id:"horarios", grupo:"Seus números", tipo:"texto", q:"Em quais dias e horários a empresa atende?", ph:"Ex.: segunda a sábado, das 9h às 18h"},
     {id:"vendas_mes", grupo:"Seus números", tipo:"escolha", q:"Quantas vendas ou atendimentos a empresa faz por MÊS, em média?",
       ajuda:"Some o mês inteiro. Ex.: 3 por semana = cerca de 12 por mês.",
@@ -114,6 +123,9 @@ window.DIAG = {
     // Sua divulgação
     {id:"origem", grupo:"Sua divulgação", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",
       ops:["Indicação","Instagram","Google","Anúncio pago","Passam em frente"]},
+    {id:"captacao", grupo:"Sua divulgação", tipo:"longo", q:"O que você faz hoje pra atrair clientes novos?",
+      ajuda:"Ex.: posto no Instagram 3 vezes por semana, peço indicação, faço anúncio, parceria com outras empresas."},
+    {id:"pagina_vendas", grupo:"Sua divulgação", tipo:"texto", q:"Se tiver página de vendas, catálogo ou link onde o cliente compra, cola aqui o endereço.", ph:"www.… ou link do catálogo", semResposta:"Não tenho página de vendas"},
     {id:"anuncio", grupo:"Sua divulgação", tipo:"escolha", q:"Você já fez anúncio pago, ou já contratou alguém pra fazer?",
       ops:["Nunca fiz","Já fiz eu mesmo","Já contratei alguém (agência ou gestor)","Já fiz das duas formas"]},
     {id:"anuncio_exp", grupo:"Sua divulgação", tipo:"longo", q:"Como foi essa experiência com anúncio?",
