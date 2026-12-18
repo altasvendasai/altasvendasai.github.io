@@ -27,7 +27,7 @@
   <div class="wrap">
     <nav class="topo" aria-label="Principal">
       <a class="logo" href="#" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></i>ALTAS VENDAS</a>
-      <a class="btn btn-pequeno" href="#planos">Ver preços</a>
+      <a class="btn btn-pequeno" href="#planos">Ver o plano</a>
     </nav>
     <p class="eyebrow">Falcon · gestão da empresa e da rotina</p>
     <h1>Sua empresa inteira na palma da mão.</h1>
@@ -112,31 +112,31 @@
 <section class="wrap revela">
   <p class="eyebrow">Automação de WhatsApp</p>
   <h2>Quer uma IA atendendo o seu WhatsApp?</h2>
-  <p class="lead">Essa é outra ferramenta, com assinatura separada. Ela atende 24 horas, entende áudio, tira dúvidas, agenda e passa pra você quando precisa de uma pessoa.</p>
+  <p class="lead">Ela já vem no seu plano. Atende 24 horas, entende áudio, tira dúvidas, agenda e passa pra você quando precisa de uma pessoa.</p>
   <p class="lead"><b>O Falcon organiza a empresa. A automação de WhatsApp cuida do atendimento.</b></p>
   <p><a class="btn btn-pequeno" href="../ferramenta/">Ver tudo o que a IA faz</a></p>
 </section>
 
 <section class="wrap revela" id="planos">
-  <p class="eyebrow">Monte o seu plano</p>
-  <h2>Escolha um ou os dois</h2>
-  <div class="opcoes" role="group" aria-label="Ferramentas">
-    <label class="opcao"><input type="checkbox" id="c-falcon" checked><div><b>Falcon</b><span>Clientes, vendas, dinheiro e rotina</span></div><span class="valor">R$ 100/mês</span></label>
-    <label class="opcao"><input type="checkbox" id="c-ia" checked><div><b>IA de atendimento no WhatsApp</b><span>1 WhatsApp e 1 usuário</span></div><span class="valor">R$ 97/mês</span></label>
+  <p class="eyebrow">O plano</p>
+  <h2>Um plano só, com tudo</h2>
+  <div class="grade g2">
+    <div class="card"><h3>Falcon</h3><p>Clientes, vendas, dinheiro e rotina.</p></div>
+    <div class="card"><h3>IA de atendimento no WhatsApp</h3><p>1 WhatsApp e 1 usuário.</p></div>
   </div>
-  <div class="resumo" aria-live="polite">
+  <div class="resumo" style="margin-top:16px">
     <div class="linha"><span>Diagnóstico do processo de vendas</span><span>prioridade na fila</span></div>
-    <div class="total"><span>Total por mês</span><span id="total">R$ 197</span></div>
+    <div class="total"><span>Total por mês</span><span>R$ 197</span></div>
   </div>
   <button class="btn btn-principal btn-cheio" id="assinar" type="button">Assinar e virar prioridade</button>
-  <p class="selo" style="text-align:center">O botão abre o nosso WhatsApp pra gente te mandar o pagamento.<br>Um pagamento só, com uma nota de cada serviço.</p>
+  <p class="selo" style="text-align:center">O botão abre o nosso WhatsApp pra gente te mandar o pagamento.<br>7 dias de garantia · sem fidelidade · um pagamento só, com uma nota de cada serviço.</p>
 </section>
 
 <section class="wrap revela">
   <p class="eyebrow">Dúvidas</p>
   <h2>Perguntas frequentes</h2>
   <div class="faq">
-    <details><summary>Preciso assinar os dois?</summary><p>Não. Você escolhe um ou os dois.</p></details>
+    <details><summary>Dá pra assinar só uma das ferramentas?</summary><p>Não. O plano é um só, com o Falcon e a IA de atendimento no WhatsApp juntos.</p></details>
     <details><summary>Já respondi o diagnóstico. O que muda?</summary><p>Assinando, o seu passa pra frente na fila.</p></details>
     <details><summary>Vou aprender a usar?</summary><p>Sim. As ferramentas vêm com tutorial de como usar.</p></details>
     <details><summary>Preciso fazer a mentoria?</summary><p>Não. Ela é apresentada no fim do diagnóstico e você decide.</p></details>
@@ -156,17 +156,11 @@
 </a>
 <script src="../ferramenta/comum.js?v=1"></script>
 <script>
-// === BLOCO 3: PLANO (quando os links do Asaas existirem, colar em LINKS) ===
-const LINKS = { falcon: '', ia: '', dois: '' };
-const cf = document.getElementById('c-falcon'), ci = document.getElementById('c-ia'), bt = document.getElementById('assinar');
-function total(){ return (cf.checked ? 100 : 0) + (ci.checked ? 97 : 0); }
-function atualizar(){ document.getElementById('total').textContent = 'R$ ' + total(); bt.disabled = !total(); bt.style.opacity = total() ? '' : '.5'; }
-cf.onchange = ci.onchange = atualizar; atualizar();
-bt.onclick = () => {
-  const k = cf.checked && ci.checked ? 'dois' : cf.checked ? 'falcon' : 'ia';
-  if (LINKS[k]) { location.href = LINKS[k]; return; }
-  const itens = [cf.checked && 'Falcon (R$ 100/mês)', ci.checked && 'IA de atendimento no WhatsApp (R$ 97/mês)'].filter(Boolean).join('\n');
-  window.open('https://wa.me/' + AV_HUMANO + '?text=' + encodeURIComponent('Oi! Quero assinar e virar prioridade na fila do diagnóstico.\n' + itens + '\nTotal: R$ ' + total() + '/mês\nMe manda o pagamento?'), '_blank', 'noopener');
+// === BLOCO 3: PLANO ÚNICO (quando o link do Asaas existir, colar em LINK) ===
+const LINK = '';
+document.getElementById('assinar').onclick = () => {
+  if (LINK) { location.href = LINK; return; }
+  window.open('https://wa.me/' + AV_HUMANO + '?text=' + encodeURIComponent('Oi! Quero assinar o plano (Falcon + IA de atendimento no WhatsApp), R$ 197/mês, e virar prioridade na fila do diagnóstico.\nMe manda o pagamento?'), '_blank', 'noopener');
 };
 </script>
 </body>
