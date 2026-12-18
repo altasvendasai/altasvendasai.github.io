@@ -110,7 +110,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.DIAG_MODELO = "completo"; window.DIAG_FORM = "Form Reunião Completo";</script>
-<script src="../perguntas.js?v=28"></script>
+<script src="../perguntas.js?v=29"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // BLOCO 5: CONFIG E ESTADO
@@ -173,7 +173,7 @@ function telaPergunta(){
   }
   app.innerHTML = `<section class="tela">
     <p class="eyebrow">${esc(p.grupo)}</p>
-    <h2 class="q">${esc(p.q)}${p.opcional?'<span class="opc">opcional</span>':""}</h2>
+    <h2 class="q">${esc(textoDe(p))}${p.opcional?'<span class="opc">opcional</span>':""}</h2>
     ${p.ajuda ? `<p class="ajuda">${esc(p.ajuda)}</p>` : ""}
     ${campo}
     <p class="erro" id="erro" role="alert"></p>
@@ -221,7 +221,9 @@ function valido(p){
 }
 
 // pula pergunta condicional (ex.: "Quem faz o quê?" só pra quem tem equipe)
-function pula(i){ const q = P[i]; return !!(q && q.pulaSe && st.r[q.pulaSe.id] === q.pulaSe.valor); }
+function pula(i){ const q = P[i]; return !!(q && q.pulaSe && [].concat(q.pulaSe.valor).includes(st.r[q.pulaSe.id])); }
+// pergunta que muda conforme a resposta anterior
+function textoDe(p){ return (p.qPor && p.qPor.textos[st.r[p.qPor.id]]) || p.q; }
 function avancar(){
   const p = P[st.i], e = valido(p);
   if(e){ document.getElementById("erro").textContent = e; return; }
@@ -236,7 +238,7 @@ function avancar(){
 async function enviar(){
   if(TESTE) return telaFinal(nomeConhecido || st.r.nome);
   const b = document.getElementById("seg"); b.disabled = true; b.textContent = "Enviando…";
-  const resp = {}; P.forEach(p => { const v = String(st.r[p.id]??"").trim(); if(v) resp[p.id] = v; });
+  const resp = {}; P.forEach((p,i) => { if(pula(i)) return; const v = String(st.r[p.id]??"").trim(); if(v) resp[p.id] = v; });
   if(resp.instagram && !resp.instagram.startsWith("@")) resp.instagram = "@" + resp.instagram;
   if(window.DIAG_FORM) resp.formulario = window.DIAG_FORM;
   let error;

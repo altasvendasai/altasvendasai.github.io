@@ -122,7 +122,11 @@ window.DIAG = {
     {id:"estrategia_meta", grupo:"Seus números", tipo:"longo", q:"Conte aqui pra nós: qual estratégia você está usando hoje pra alcançar essa meta dentro desse tempo?"},
     {id:"outra_renda", grupo:"Seus números", tipo:"escolha", q:"Além dessa empresa, você tem outra fonte de renda que, quando precisa, coloca na empresa?",
       ops:["Sim, e coloco com frequência","Sim, mas só de vez em quando","Tenho outra renda, mas não coloco na empresa","Não, a empresa é a minha única renda"]},
-    {id:"outra_renda_obs", grupo:"Seus números", tipo:"longo", q:"Fale um pouco sobre essa situação."},
+    {id:"outra_renda_obs", grupo:"Seus números", tipo:"longo", q:"Fale um pouco sobre essa situação.",
+      qPor:{id:"outra_renda", textos:{
+        "Sim, e coloco com frequência":"Você coloca dinheiro de outra renda na empresa com frequência. Quanto costuma ser por mês, e o que esse dinheiro cobre?",
+        "Sim, mas só de vez em quando":"Em que situações você precisa colocar dinheiro de fora na empresa? Conta como foi a última vez."}},
+      pulaSe:{id:"outra_renda", valor:["Tenho outra renda, mas não coloco na empresa","Não, a empresa é a minha única renda"]}},
 
     // Sua divulgação
     {id:"origem", grupo:"Sua divulgação", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",

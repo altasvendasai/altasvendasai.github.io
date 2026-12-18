@@ -28,7 +28,7 @@
   <p class="eyebrow">Passo 1 de 2</p>
   <h2>Seu plano</h2>
   <div class="opcoes" role="radiogroup" aria-label="Plano">
-    <label class="opcao"><input type="radio" name="plano" value="starter"><div><b>Starter</b><span>Pra quem atende sozinho</span></div><span class="valor">R$ 147/mês</span></label>
+    <label class="opcao"><input type="radio" name="plano" value="starter"><div><b>Starter</b><span>Pra quem atende sozinho</span></div><span class="valor">R$ 97/mês</span></label>
     <label class="opcao"><input type="radio" name="plano" value="pro"><div><b>Pró</b><span>Pra equipes, clínicas e salões</span></div><span class="valor">R$ 247/mês</span></label>
   </div>
 
@@ -44,11 +44,11 @@
   <div class="resumo" aria-live="polite">
     <div class="linha"><span id="r-plano"></span><span id="r-plano-v"></span></div>
     <div class="linha" id="r-impl-l" hidden><span>Implementação (pagamento único)</span><span>R$ 997</span></div>
-    <div class="linha"><span>Mapa de Otimização de Vendas</span><span>bônus</span></div>
+    <div class="linha"><span>Mapa de Otimização de Vendas</span><span>prioridade</span></div>
     <div class="total"><span>Hoje</span><span id="r-total"></span></div>
   </div>
   <button class="btn btn-principal btn-cheio" id="pagar" type="button">Ir para o pagamento</button>
-  <p class="selo" style="text-align:center">Pagamento no cartão · 7 dias de garantia · sem fidelidade<br>Depois do pagamento, você responde as perguntas do seu Mapa.</p>
+  <p class="selo" style="text-align:center">Pagamento no cartão · 7 dias de garantia · sem fidelidade<br>Assinando, o seu Mapa passa pra frente da fila.</p>
 </main>
 
 <a class="wpp" id="wpp" target="_blank" rel="noopener" aria-label="Tirar dúvidas com uma pessoa no WhatsApp" data-msg="Oi! Estou na página de assinatura da IA de atendimento e queria tirar uma dúvida.">
@@ -64,7 +64,7 @@ const LINKS = {
   starter: { nao: '', sim: '' },
   pro:     { nao: '', sim: '' }
 };
-const PLANOS = { starter: ['Starter', 147], pro: ['Pró', 247] };
+const PLANOS = { starter: ['Starter', 97], pro: ['Pró', 247] };
 
 // === BLOCO 5: RESUMO AO VIVO ===
 const q = new URLSearchParams(location.search);
