@@ -91,6 +91,10 @@ window.DIAG = {
     // Seus números
 
     // Seu atendimento
+    {id:"equipe", grupo:"Seu atendimento", tipo:"escolha", q:"Quantas pessoas trabalham no atendimento e nas vendas hoje, contando com você?",
+      ops:["Só eu","2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"]},
+    {id:"equipe_funcoes", grupo:"Seu atendimento", tipo:"longo", q:"Quem faz o quê? Conta rapidinho a função de cada um nas vendas.",
+      ajuda:"Ex.: eu fecho as vendas, a recepcionista responde o WhatsApp e agenda.", pulaSe:{id:"equipe", valor:"Só eu"}},
     {id:"atendimento_tipo", grupo:"Seu atendimento", tipo:"escolha", q:"Como é o atendimento dos clientes hoje?",
       ops:["Totalmente manual, a gente responde tudo","Parte automático, parte manual","Quase tudo automático"]},
     {id:"automacao", grupo:"Seu atendimento", tipo:"longo", q:"Se tem alguma automação, como ela funciona e que ferramenta você usa?",

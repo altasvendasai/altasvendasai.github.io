@@ -110,7 +110,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.DIAG_MODELO = "empresas"; window.DIAG_FORM = "Form Reunião Empresas";</script>
-<script src="../perguntas.js?v=23"></script>
+<script src="../perguntas.js?v=24"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // BLOCO 5: CONFIG E ESTADO
@@ -202,7 +202,7 @@ function telaPergunta(){
   if(out){ out.addEventListener("input", () => { st.r[p.id] = out.value; salvar(); });
     out.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); avancar(); } }); }
   document.getElementById("seg").onclick = avancar;
-  document.getElementById("volta").onclick = () => { if(st.i===0){ st.i=-1; salvar(); telaIntro(); } else { st.i--; salvar(); telaPergunta(); } };
+  document.getElementById("volta").onclick = () => { if(st.i===0){ st.i=-1; salvar(); telaIntro(); } else { let n = st.i - 1; while(n > 0 && pula(n)) n--; st.i = n; salvar(); telaPergunta(); } };
 }
 
 function mascara(v){
@@ -220,10 +220,13 @@ function valido(p){
   return "";
 }
 
+// pula pergunta condicional (ex.: "Quem faz o quê?" só pra quem tem equipe)
+function pula(i){ const q = P[i]; return !!(q && q.pulaSe && st.r[q.pulaSe.id] === q.pulaSe.valor); }
 function avancar(){
   const p = P[st.i], e = valido(p);
   if(e){ document.getElementById("erro").textContent = e; return; }
-  if(st.i < P.length-1){ st.i++; salvar(); telaPergunta(); window.scrollTo({top:0}); }
+  let n = st.i + 1; while(n < P.length && pula(n)) n++;
+  if(n < P.length){ st.i = n; salvar(); telaPergunta(); window.scrollTo({top:0}); }
   else enviar();
 }
 
