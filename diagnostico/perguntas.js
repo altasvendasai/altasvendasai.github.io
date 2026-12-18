@@ -116,7 +116,7 @@ window.DIAG = {
       ops:["Até R$ 5 mil","De R$ 5 mil a 20 mil","De R$ 20 mil a 50 mil","De R$ 50 mil a 100 mil","Mais de R$ 100 mil"]},
     {id:"custo_mes", grupo:"Seus números", tipo:"escolha", q:"Quanto custa por MÊS manter a empresa funcionando?",
       ajuda:"Some aluguel, salários, contas, ferramentas e produtos. Pode ser aproximado.",
-      ops:["Até R$ 3 mil","De R$ 3 mil a 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","Mais de R$ 60 mil"]},
+      ops:["Até R$ 1 mil","De R$ 1 mil a 3 mil","De R$ 3 mil a 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","Mais de R$ 60 mil"]},
     {id:"meta", grupo:"Seus números", tipo:"escolha", q:"Daqui a 6 meses, quanto você quer que a empresa fature por MÊS?",
       ops:["Até R$ 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","De R$ 60 mil a 100 mil","Mais de R$ 100 mil"]},
     {id:"estrategia_meta", grupo:"Seus números", tipo:"longo", q:"Conte aqui pra nós: qual estratégia você está usando hoje pra alcançar essa meta dentro desse tempo?"},
