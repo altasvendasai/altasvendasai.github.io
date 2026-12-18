@@ -102,7 +102,7 @@ window.DIAG = {
     {id:"ferramentas_ia", grupo:"Seu atendimento", tipo:"longo", q:"Você usa alguma ferramenta de inteligência artificial na empresa? Qual, e pra quê?",
       ajuda:"Ex.: ChatGPT pra escrever posts, Canva com IA pra artes, robô no WhatsApp. Se não usa, escreve que não usa."},
     {id:"tempo_resposta", grupo:"Seu atendimento", tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder um cliente novo?",
-      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Só no fim do dia ou no outro dia"]},
+      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só vejo no outro dia"]},
     {id:"objecao", grupo:"Seu atendimento", tipo:"longo", q:"Quando o cliente não compra, o que ele costuma dizer?",
       ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
 
@@ -209,7 +209,7 @@ window.DIAG = {
       ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
     Object.assign({}, pega("contatos_dia"), {grupo:A}),
     {id:"tempo_resposta", grupo:A, tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder?",
-      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Só no fim do dia ou no outro dia"]},
+      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só vejo no outro dia"]},
     {id:"destino", grupo:A, tipo:"escolha", outro:true, q:"Quando o cliente decide comprar, pra onde a IA deve levar ele?",
       ops:["Pra uma pessoa da equipe","Pra página de vendas ou link de pagamento","Pra agenda marcar horário"]},
     {id:"quem_assume", grupo:A, tipo:"texto", q:"Em quais dias e horários tem alguém pra assumir quando o cliente pede uma pessoa?", ph:"Ex.: segunda a sábado, das 9h às 18h"},
