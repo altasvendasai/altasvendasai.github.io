@@ -107,7 +107,7 @@ window.DIAG = {
       ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
 
     {id:"horarios", grupo:"Seus números", tipo:"texto", q:"Em quais dias e horários a empresa atende?", ph:"Ex.: segunda a sábado, das 9h às 18h"},
-    {id:"vendas_mes", grupo:"Seus números", tipo:"escolha", q:"Quantas vendas ou atendimentos a empresa faz por MÊS, em média?",
+    {id:"vendas_mes", grupo:"Seus números", tipo:"escolha", q:"Quantas vendas a empresa faz por MÊS, em média?",
       ajuda:"Some o mês inteiro. Ex.: 3 por semana = cerca de 12 por mês.",
       ops:["Até 20","De 21 a 50","De 51 a 150","Mais de 150"]},
     {id:"contatos_dia", grupo:"Seus números", tipo:"escolha", q:"Quantas pessoas novas chamam a empresa no WhatsApp por DIA?",
