@@ -84,7 +84,7 @@ window.DIVISAO = (function(){
     const L = document.getElementById("div-lucro"), neg = c.lucro !== null && c.lucro < 0;
     L.dataset.neg = neg ? "1" : "";
     document.getElementById("lucro-nome").textContent = neg ? "Prejuízo" : "Lucro";
-    document.getElementById("lucro-valor").textContent = c.lucro === null ? (["total", ...CUSTOS].some(id => marca(d, id)) ? "Não dá pra saber" : "–") : `${brl(Math.abs(c.lucro))} (${pct(Math.abs(c.lucro), c.total)})`;
+    document.getElementById("lucro-valor").textContent = c.lucro === null ? "–" : `${brl(Math.abs(c.lucro))} (${pct(Math.abs(c.lucro), c.total)})`;
     let e = "", t = "";
     if(!c.total || !c.algum) t = "";
     else if(c.resto > 0) t = `<b>${brl(c.resto)} sem destino</b>${PARTES.some(p => marca(d, p.id)) ? "Aí dentro está o que você não sabe ou não separa." : "Sabe pra onde vai esse dinheiro?"}`;
