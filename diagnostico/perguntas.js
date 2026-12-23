@@ -62,40 +62,62 @@ window.DIAG = {
 
   // Modelo EMPRESAS EM GERAL: /diagnostico/empresas/
   perguntasEmpresas: [
-    // Você e a empresa
-    {id:"nome", grupo:"Você e a empresa", tipo:"texto", q:"Qual é o seu nome?", ph:"Como você prefere ser chamado"},
-    {id:"negocio", grupo:"Você e a empresa", tipo:"texto", q:"Qual é o nome da sua empresa?", ph:"Ex.: Studio Bella, Center Calçados, Clínica Vida"},
-    {id:"whatsapp", grupo:"Você e a empresa", tipo:"tel", q:"Qual é o seu WhatsApp?", ph:"(51) 9 9999-9999", ajuda:"É por ele que a gente fala com você."},
-    {id:"instagram", grupo:"Você e a empresa", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@suaempresa"},
-    {id:"site", grupo:"Você e a empresa", tipo:"texto", q:"E o site da empresa?", ph:"www.suaempresa.com.br", semResposta:"Não tenho site"},
-    {id:"momento", grupo:"Você e a empresa", tipo:"escolha", q:"Como está o seu negócio hoje?",
+    // A ORDEM E OS BLOCOS DA TELA INICIAL saem daqui: cada "grupo" é um bloco (ver blocos.js).
+    // soSe: só aparece com aquela resposta · pulaSe: some com aquela resposta. Manter no mesmo bloco da pergunta que decide.
+
+    // Bloco 1: Seu negócio
+    {id:"nome", grupo:"Seu negócio", tipo:"texto", q:"Qual é o seu nome?", ph:"Como você prefere ser chamado"},
+    {id:"negocio", grupo:"Seu negócio", tipo:"texto", q:"Qual é o nome da sua empresa?", ph:"Ex.: Studio Bella, Center Calçados, Clínica Vida"},
+    {id:"whatsapp", grupo:"Seu negócio", tipo:"tel", q:"Qual é o seu WhatsApp?", ph:"(51) 9 9999-9999", ajuda:"É por ele que a gente fala com você."},
+    {id:"instagram", grupo:"Seu negócio", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@suaempresa"},
+    {id:"site", grupo:"Seu negócio", tipo:"texto", q:"E o site da empresa?", ph:"www.suaempresa.com.br", semResposta:"Não tenho site"},
+    {id:"tipo_produto", grupo:"Seu negócio", tipo:"escolha", outro:true, q:"O que você vende?",
+      ops:["Produto físico","Produto digital (curso, e-book, assinatura)","Serviço","Produto e serviço"]},
+    {id:"segmento", grupo:"Seu negócio", tipo:"escolha", outro:true, q:"Que tipo de negócio você tem?",
+      ops:["Loja online","Loja física","Loja física e online","Serviço com hora marcada (clínica, estética, salão)","Serviço sem hora marcada (manutenção, reforma, eventos)","Restaurante, lanchonete ou delivery","Negócio digital (curso, mentoria, conteúdo)"]},
+    {id:"servicos", grupo:"Seu negócio", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
+      ajuda:"Um por linha, com o preço. Ex.: Limpeza de pele R$ 180 · Tênis de corrida R$ 299 · Pizza grande R$ 65"},
+    {id:"vende_para", grupo:"Seu negócio", tipo:"escolha", q:"Pra quem você vende?",
+      ops:["Consumidor final (a pessoa que usa)","Outras empresas (B2B)","Os dois, mas mais pro consumidor final","Os dois, mas mais pra empresas"]},
+    {id:"nicho", grupo:"Seu negócio", tipo:"escolha", q:"Você tem um público definido?",
+      ops:["Sim, bem definido","Tenho uma ideia, mas atendo todo mundo","Não, atendo qualquer pessoa","Nunca pensei nisso"]},
+    {id:"cliente_quem", grupo:"Seu negócio", tipo:"longo", q:"Quem mais compra de você?",
+      ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
+    {id:"momento", grupo:"Seu negócio", tipo:"escolha", q:"Como está o seu negócio hoje?",
       ops:["Crescendo","Estagnado (vende sempre o mesmo)","Oscilando (um mês bom, outro ruim)","Caindo","Começando agora"]},
-    {id:"obstaculo", grupo:"Você e a empresa", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
+    {id:"obstaculo", grupo:"Seu negócio", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
       ops:["Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
-    // Suas vendas
-    {id:"tipo_produto", grupo:"Suas vendas", tipo:"escolha", outro:true, q:"O que você vende?",
-      ops:["Produto físico","Produto digital (curso, e-book, assinatura)","Serviço","Produto e serviço"]},
-    {id:"segmento", grupo:"Suas vendas", tipo:"escolha", outro:true, q:"Que tipo de negócio você tem?",
-      ops:["Loja online","Loja física","Loja física e online","Serviço com hora marcada (clínica, estética, salão)","Serviço sem hora marcada (manutenção, reforma, eventos)","Restaurante, lanchonete ou delivery","Negócio digital (curso, mentoria, conteúdo)"]},
-    {id:"servicos", grupo:"Suas vendas", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
-      ajuda:"Um por linha, com o preço. Ex.: Limpeza de pele R$ 180 · Tênis de corrida R$ 299 · Pizza grande R$ 65"},
-    {id:"vende_para", grupo:"Suas vendas", tipo:"escolha", q:"Pra quem você vende?",
-      ops:["Consumidor final (a pessoa que usa)","Outras empresas (B2B)","Os dois, mas mais pro consumidor final","Os dois, mas mais pra empresas"]},
-    {id:"nicho", grupo:"Suas vendas", tipo:"escolha", q:"Você tem um público definido?",
-      ops:["Sim, bem definido","Tenho uma ideia, mas atendo todo mundo","Não, atendo qualquer pessoa","Nunca pensei nisso"]},
-    {id:"cliente_quem", grupo:"Suas vendas", tipo:"longo", q:"Quem mais compra de você?",
-      ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
-    {id:"como_compra", grupo:"Suas vendas", tipo:"escolha", outro:true, q:"Hoje, como o cliente costuma comprar de você?",
+    // Bloco 2: Seus clientes e vendas
+    {id:"origem", grupo:"Seus clientes e vendas", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",
+      ops:["Indicação","Instagram","Google","Anúncio pago","Passam em frente"]},
+    {id:"captacao", grupo:"Seus clientes e vendas", tipo:"longo", q:"O que você faz hoje pra atrair clientes novos?",
+      ajuda:"Ex.: posto no Instagram 3 vezes por semana, peço indicação, faço anúncio, parceria com outras empresas."},
+    {id:"anuncio", grupo:"Seus clientes e vendas", tipo:"escolha", q:"Você já fez anúncio pago, ou já contratou alguém pra fazer?",
+      ops:["Nunca fiz","Já fiz eu mesmo","Já contratei alguém (agência ou gestor)","Já fiz das duas formas"]},
+    {id:"anuncio_exp", grupo:"Seus clientes e vendas", tipo:"longo", q:"Como foi essa experiência com anúncio?",
+      ajuda:"O que deu certo e o que não deu. Se nunca fez, é só escrever que nunca fez.", pulaSe:{id:"anuncio", valor:"Nunca fiz"}},
+    {id:"pagina_vendas", grupo:"Seus clientes e vendas", tipo:"texto", q:"Se tiver página de vendas, catálogo ou link onde o cliente compra, cola aqui o endereço.", ph:"www.… ou link do catálogo", semResposta:"Não tenho página de vendas"},
+    {id:"como_compra", grupo:"Seus clientes e vendas", tipo:"escolha", outro:true, q:"Hoje, como o cliente costuma comprar de você?",
       ops:["Pelo WhatsApp","Na loja ou no local","Pelo site ou link de pagamento","Marca horário e paga no atendimento"]},
-    {id:"processo_vendas", grupo:"Suas vendas", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
+    {id:"processo_vendas", grupo:"Seus clientes e vendas", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
       ajuda:"Conta o caminho do cliente: como ele chega, quem atende, o que acontece até ele pagar e o que você faz depois."},
-    {id:"retorno", grupo:"Suas vendas", tipo:"escolha", q:"O cliente costuma comprar de novo?",
+    {id:"vendas_mes", grupo:"Seus clientes e vendas", tipo:"escolha", q:"Quantas vendas a empresa faz por MÊS, em média?",
+      ajuda:"Some o mês inteiro. Ex.: 3 por semana = cerca de 12 por mês.",
+      ops:["Até 20","De 21 a 50","De 51 a 150","Mais de 150"]},
+    {id:"objecao", grupo:"Seus clientes e vendas", tipo:"longo", q:"Quando o cliente não compra, o que ele costuma dizer?",
+      ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
+    {id:"retorno", grupo:"Seus clientes e vendas", tipo:"escolha", q:"O cliente costuma comprar de novo?",
       ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
+    {id:"lista", grupo:"Seus clientes e vendas", tipo:"escolha", q:"Quantos contatos de clientes antigos você tem no WhatsApp?",
+      ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000"]},
 
-    // Seus números
-
-    // Seu atendimento
+    // Bloco 3: Seu atendimento
+    {id:"horarios", grupo:"Seu atendimento", tipo:"texto", q:"Em quais dias e horários a empresa atende?", ph:"Ex.: segunda a sábado, das 9h às 18h"},
+    {id:"contatos_dia", grupo:"Seu atendimento", tipo:"escolha", q:"Quantas pessoas novas chamam a empresa no WhatsApp por DIA?",
+      ops:["Até 5","De 6 a 20","De 21 a 50","Mais de 50"]},
+    {id:"tempo_resposta", grupo:"Seu atendimento", tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder um cliente novo?",
+      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só vejo no outro dia"]},
     {id:"equipe", grupo:"Seu atendimento", tipo:"escolha", q:"Quantas pessoas trabalham no atendimento e nas vendas hoje, contando com você?",
       ops:["Só eu","2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"]},
     {id:"equipe_funcoes", grupo:"Seu atendimento", tipo:"longo", q:"Quem faz o quê? Conta rapidinho a função de cada um nas vendas.",
@@ -106,22 +128,10 @@ window.DIAG = {
       ajuda:"Ex.: mensagem automática no WhatsApp Business, robô de atendimento, resposta automática no Instagram.", pulaSe:{id:"atendimento_tipo", valor:"Totalmente manual, a gente responde tudo"}},
     {id:"ferramentas_ia", grupo:"Seu atendimento", tipo:"longo", q:"Você usa alguma ferramenta de inteligência artificial na empresa? Qual, e pra quê?",
       ajuda:"Ex.: ChatGPT pra escrever posts, Canva com IA pra artes, robô no WhatsApp. Se não usa, escreve que não usa."},
-    {id:"tempo_resposta", grupo:"Seu atendimento", tipo:"escolha", q:"Hoje, em quanto tempo vocês costumam responder um cliente novo?",
-      ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só vejo no outro dia"]},
-    {id:"objecao", grupo:"Seu atendimento", tipo:"longo", q:"Quando o cliente não compra, o que ele costuma dizer?",
-      ajuda:"Ex.: tá caro · vou pensar · depois te falo · some sem responder"},
 
-    {id:"horarios", grupo:"Seus números", tipo:"texto", q:"Em quais dias e horários a empresa atende?", ph:"Ex.: segunda a sábado, das 9h às 18h"},
-    {id:"vendas_mes", grupo:"Seus números", tipo:"escolha", q:"Quantas vendas a empresa faz por MÊS, em média?",
-      ajuda:"Some o mês inteiro. Ex.: 3 por semana = cerca de 12 por mês.",
-      ops:["Até 20","De 21 a 50","De 51 a 150","Mais de 150"]},
-    {id:"contatos_dia", grupo:"Seus números", tipo:"escolha", q:"Quantas pessoas novas chamam a empresa no WhatsApp por DIA?",
-      ops:["Até 5","De 6 a 20","De 21 a 50","Mais de 50"]},
-
-    // Seu financeiro
+    // Bloco 4: Seu financeiro
     {id:"fin_controle", grupo:"Seu financeiro", tipo:"escolha", outro:true, q:"Como você controla o dinheiro da empresa?",
       ops:["Não controlo, olho o saldo do banco","De cabeça ou no caderno","Em planilha","Em aplicativo ou sistema","Outra pessoa cuida disso pra mim"]},
-    // aparecem conforme a resposta de fin_controle (soSe)
     {id:"fin_app_custo", grupo:"Seu financeiro", tipo:"texto", q:"Quanto você paga por mês nessa ferramenta?", ph:"Ex.: R$ 50", semResposta:"É grátis",
       soSe:{id:"fin_controle", valor:"Em aplicativo ou sistema"}},
     {id:"fin_pessoa_sistema", grupo:"Seu financeiro", tipo:"texto", q:"Que sistema essa pessoa usa?", ph:"Ex.: planilha, Conta Azul, caderno", semResposta:"Não sei",
@@ -133,7 +143,6 @@ window.DIAG = {
     {id:"fin_divisao", grupo:"Seu financeiro", tipo:"divisao", q:"Pra onde vai o dinheiro da empresa?",
       ajuda:"Pensa num mês normal. Valor aproximado já serve.",
       erro:"Coloca pelo menos quanto entra por mês, ou marca \"Não sei\"."},
-    // quem não sabe o valor responde por faixa
     {id:"faturamento", grupo:"Seu financeiro", tipo:"escolha", q:"Quanto a empresa fatura por MÊS, em média?",
       ops:["Até R$ 5 mil","De R$ 5 mil a 20 mil","De R$ 20 mil a 50 mil","De R$ 50 mil a 100 mil","Mais de R$ 100 mil"],
       soSe:{id:"fin_divisao", contem:"Entra por mês: não sei"}},
@@ -158,18 +167,7 @@ window.DIAG = {
       ops:["Até R$ 5 mil","De R$ 5 mil a 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","De R$ 60 mil a 100 mil","Mais de R$ 100 mil"]},
     {id:"estrategia_meta", grupo:"Seu financeiro", tipo:"longo", q:"Qual é a sua estratégia pra alcançar essa meta?", semResposta:"Não tenho uma estratégia definida"},
 
-    // Sua divulgação
-    {id:"origem", grupo:"Sua divulgação", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",
-      ops:["Indicação","Instagram","Google","Anúncio pago","Passam em frente"]},
-    {id:"captacao", grupo:"Sua divulgação", tipo:"longo", q:"O que você faz hoje pra atrair clientes novos?",
-      ajuda:"Ex.: posto no Instagram 3 vezes por semana, peço indicação, faço anúncio, parceria com outras empresas."},
-    {id:"pagina_vendas", grupo:"Sua divulgação", tipo:"texto", q:"Se tiver página de vendas, catálogo ou link onde o cliente compra, cola aqui o endereço.", ph:"www.… ou link do catálogo", semResposta:"Não tenho página de vendas"},
-    {id:"anuncio", grupo:"Sua divulgação", tipo:"escolha", q:"Você já fez anúncio pago, ou já contratou alguém pra fazer?",
-      ops:["Nunca fiz","Já fiz eu mesmo","Já contratei alguém (agência ou gestor)","Já fiz das duas formas"]},
-    {id:"anuncio_exp", grupo:"Sua divulgação", tipo:"longo", q:"Como foi essa experiência com anúncio?",
-      ajuda:"O que deu certo e o que não deu. Se nunca fez, é só escrever que nunca fez.", pulaSe:{id:"anuncio", valor:"Nunca fiz"}},
-    {id:"lista", grupo:"Sua divulgação", tipo:"escolha", q:"Quantos contatos de clientes antigos você tem no WhatsApp?",
-      ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000"]},
+    // Bloco 5: Pra fechar
     {id:"experiencia_antes", grupo:"Pra fechar", tipo:"longo", q:"Você já contratou consultoria, mentoria ou curso pra sua empresa? Como foi a experiência?",
       ajuda:"Se nunca contratou, é só escrever que não."},
     {id:"se_nada_mudar", grupo:"Pra fechar", tipo:"longo", q:"Se nada mudar nos próximos 12 meses, o que acontece com a sua empresa e com a sua vida?"},
