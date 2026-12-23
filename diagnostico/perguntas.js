@@ -73,27 +73,27 @@ window.DIAG = {
     {id:"obstaculo", grupo:"Você e a empresa", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
       ops:["Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
-    // O que você vende
-    {id:"tipo_produto", grupo:"O que você vende", tipo:"escolha", outro:true, q:"O que você vende é produto físico, produto digital ou serviço?",
+    // Suas vendas
+    {id:"tipo_produto", grupo:"Suas vendas", tipo:"escolha", outro:true, q:"O que você vende?",
       ops:["Produto físico","Produto digital (curso, e-book, assinatura)","Serviço","Produto e serviço"]},
-    {id:"segmento", grupo:"O que você vende", tipo:"escolha", outro:true, q:"Que tipo de negócio você tem?",
+    {id:"segmento", grupo:"Suas vendas", tipo:"escolha", outro:true, q:"Que tipo de negócio você tem?",
       ops:["Loja online","Loja física","Loja física e online","Serviço com hora marcada (clínica, estética, salão)","Serviço sem hora marcada (manutenção, reforma, eventos)","Restaurante, lanchonete ou delivery","Negócio digital (curso, mentoria, conteúdo)"]},
-    {id:"servicos", grupo:"O que você vende", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
+    {id:"servicos", grupo:"Suas vendas", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
       ajuda:"Um por linha, com o preço. Ex.: Limpeza de pele R$ 180 · Tênis de corrida R$ 299 · Pizza grande R$ 65"},
-    {id:"vende_para", grupo:"O que você vende", tipo:"escolha", q:"Você vende pra quem: consumidor final ou outras empresas?",
+    {id:"vende_para", grupo:"Suas vendas", tipo:"escolha", q:"Pra quem você vende?",
       ops:["Consumidor final (a pessoa que usa)","Outras empresas (B2B)","Os dois, mas mais pro consumidor final","Os dois, mas mais pra empresas"]},
-    {id:"cliente_quem", grupo:"O que você vende", tipo:"longo", q:"Quem é o cliente que mais compra de você?",
+    {id:"cliente_quem", grupo:"Suas vendas", tipo:"longo", q:"Quem mais compra de você?",
       ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
-    {id:"nicho", grupo:"O que você vende", tipo:"escolha", q:"Você atende um público específico ou qualquer pessoa?",
-      ops:["Tenho um público bem definido","Tenho uma ideia, mas atendo todo mundo","Atendo qualquer pessoa","Nunca pensei nisso"]},
-    {id:"margem", grupo:"O que você vende", tipo:"escolha", q:"De cada venda, quanto mais ou menos sobra de lucro pra você?",
+    {id:"nicho", grupo:"Suas vendas", tipo:"escolha", q:"Você tem um público definido?",
+      ops:["Sim, bem definido","Tenho uma ideia, mas atendo todo mundo","Não, atendo qualquer pessoa","Nunca pensei nisso"]},
+    {id:"margem", grupo:"Suas vendas", tipo:"escolha", q:"De cada venda, quanto mais ou menos sobra de lucro pra você?",
       ajuda:"Ex.: vende por R$ 100 e gasta R$ 60 com produto, material e taxa → sobram R$ 40, ou seja, 40%.",
       ops:["Menos de 20%","De 20% a 40%","De 40% a 60%","Mais de 60%","Não sei"]},
-    {id:"como_compra", grupo:"O que você vende", tipo:"escolha", outro:true, q:"Hoje, como o cliente costuma comprar de você?",
+    {id:"como_compra", grupo:"Suas vendas", tipo:"escolha", outro:true, q:"Hoje, como o cliente costuma comprar de você?",
       ops:["Pelo WhatsApp","Na loja ou no local","Pelo site ou link de pagamento","Marca horário e paga no atendimento"]},
-    {id:"processo_vendas", grupo:"O que você vende", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
+    {id:"processo_vendas", grupo:"Suas vendas", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
       ajuda:"Conta o caminho do cliente: como ele chega, quem atende, o que acontece até ele pagar e o que você faz depois."},
-    {id:"retorno", grupo:"O que você vende", tipo:"escolha", q:"O cliente costuma comprar de novo?",
+    {id:"retorno", grupo:"Suas vendas", tipo:"escolha", q:"O cliente costuma comprar de novo?",
       ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
 
     // Seus números
@@ -137,14 +137,14 @@ window.DIAG = {
       pulaSe:{id:"outra_renda", valor:["Tenho outra renda, mas não coloco na empresa","Não, a empresa é a minha única renda"]}},
 
     // Seu financeiro
-    {id:"fin_controle", grupo:"Seu financeiro", tipo:"escolha", outro:true, q:"Como você controla o dinheiro da empresa hoje?",
+    {id:"fin_controle", grupo:"Seu financeiro", tipo:"escolha", outro:true, q:"Como você controla o dinheiro da empresa?",
       ops:["Não controlo, olho o saldo do banco","De cabeça ou no caderno","Em planilha","Em aplicativo ou sistema","Outra pessoa cuida disso pra mim"]},
-    {id:"fin_separa", grupo:"Seu financeiro", tipo:"escolha", q:"O dinheiro da empresa é separado do seu dinheiro pessoal?",
+    {id:"fin_separa", grupo:"Seu financeiro", tipo:"escolha", q:"Você separa o dinheiro da empresa do pessoal?",
       ops:["Sim, tudo separado","Mais ou menos, às vezes mistura","Não, é tudo junto"]},
-    {id:"fin_sobra", grupo:"Seu financeiro", tipo:"escolha", q:"Você sabe quanto sobrou de lucro no mês passado?",
+    {id:"fin_sobra", grupo:"Seu financeiro", tipo:"escolha", q:"Você sabe o seu lucro do mês passado?",
       ajuda:"Lucro é o que fica depois de pagar todas as contas da empresa.",
       ops:["Sim, sei o valor certo","Tenho uma ideia","Não sei","Não sobrou, faltou"]},
-    {id:"fin_dificuldade", grupo:"Seu financeiro", tipo:"longo", q:"O que mais te incomoda no financeiro da empresa hoje?",
+    {id:"fin_dificuldade", grupo:"Seu financeiro", tipo:"longo", q:"O que mais te incomoda no seu financeiro?",
       ajuda:"Ex.: esqueço de anotar os gastos · não sei pra onde vai o dinheiro · misturo com as contas de casa · conta que vence e eu não lembro."},
 
     // Sua divulgação
