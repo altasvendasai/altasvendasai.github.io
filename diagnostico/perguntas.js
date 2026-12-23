@@ -84,7 +84,7 @@ window.DIAG = {
     {id:"cliente_quem", grupo:"Seu negócio", tipo:"longo", q:"Quem mais compra de você?",
       ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
     {id:"momento", grupo:"Seu negócio", tipo:"escolha", q:"Como está o seu negócio hoje?",
-      ops:["Crescendo","Estagnado (vende sempre o mesmo)","Oscilando (um mês bom, outro ruim)","Caindo","Começando agora"]},
+      ops:["Crescendo","Estagnado (todo mês vende mais ou menos a mesma coisa)","Oscilando (um mês bom, outro ruim)","Caindo","Começando agora"]},
     {id:"obstaculo", grupo:"Seu negócio", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
       ops:["Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
