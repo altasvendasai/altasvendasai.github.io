@@ -68,8 +68,6 @@ window.DIAG = {
     {id:"whatsapp", grupo:"Você e a empresa", tipo:"tel", q:"Qual é o seu WhatsApp?", ph:"(51) 9 9999-9999", ajuda:"É por ele que a gente fala com você."},
     {id:"instagram", grupo:"Você e a empresa", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@suaempresa"},
     {id:"site", grupo:"Você e a empresa", tipo:"texto", q:"E o site da empresa?", ph:"www.suaempresa.com.br", semResposta:"Não tenho site"},
-    {id:"segmento", grupo:"Você e a empresa", tipo:"escolha", outro:true, q:"O que a sua empresa faz?",
-      ops:["Vende produtos (loja física ou online)","Presta serviço com hora marcada (clínica, estética, salão, consultório)","Presta serviço sem hora marcada (manutenção, reforma, eventos)","Restaurante, lanchonete ou delivery"]},
     {id:"momento", grupo:"Você e a empresa", tipo:"escolha", q:"Qual frase descreve melhor o momento da sua empresa?",
       ops:["Estou começando e ainda vendo pouco","Vendo, mas o faturamento sobe e desce","Vendo bem, mas trabalho demais pra isso","Vendo bem e quero crescer mais rápido"]},
     {id:"obstaculo", grupo:"Você e a empresa", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
@@ -78,8 +76,8 @@ window.DIAG = {
     // O que você vende
     {id:"tipo_produto", grupo:"O que você vende", tipo:"escolha", outro:true, q:"O que você vende é produto físico, produto digital ou serviço?",
       ops:["Produto físico","Produto digital (curso, e-book, assinatura)","Serviço","Produto e serviço"]},
-    {id:"loja_online", grupo:"O que você vende", tipo:"escolha", q:"O seu negócio é uma loja online?",
-      ops:["Sim, vendo só pela internet","Tenho loja online e também atendo no local","Não, vendo só no local","Não tenho loja online, mas quero ter"]},
+    {id:"segmento", grupo:"O que você vende", tipo:"escolha", outro:true, q:"Que tipo de negócio você tem?",
+      ops:["Loja online","Loja física","Loja física e online","Serviço com hora marcada (clínica, estética, salão)","Serviço sem hora marcada (manutenção, reforma, eventos)","Restaurante, lanchonete ou delivery","Negócio digital (curso, mentoria, conteúdo)"]},
     {id:"servicos", grupo:"O que você vende", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
       ajuda:"Um por linha, com o preço. Ex.: Limpeza de pele R$ 180 · Tênis de corrida R$ 299 · Pizza grande R$ 65"},
     {id:"vende_para", grupo:"O que você vende", tipo:"escolha", q:"Você vende pra quem: consumidor final ou outras empresas?",
@@ -248,6 +246,6 @@ window.DIAG = {
   ];
   // Form Reunião Completo (/diagnostico/completo/): a página principal (20 dias grátis) já manda
   // empresa, o que vende, objetivo, faturamento, base de contatos, canais, tráfego pago, gasto e meta.
-  DIAG.perguntasCompleto = tira(["negocio","whatsapp","segmento","prioridade","faturamento","lista","origem","anuncio","investimento","vender_agora","meta","ano_passado"])
+  DIAG.perguntasCompleto = tira(["negocio","whatsapp","prioridade","faturamento","lista","origem","anuncio","investimento","vender_agora","meta","ano_passado"])
     .map(p => p.grupo === "A Black Friday" ? Object.assign({}, p, {grupo:"Pra começar"}) : p);
 })();
