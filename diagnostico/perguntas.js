@@ -68,8 +68,8 @@ window.DIAG = {
     {id:"whatsapp", grupo:"Você e a empresa", tipo:"tel", q:"Qual é o seu WhatsApp?", ph:"(51) 9 9999-9999", ajuda:"É por ele que a gente fala com você."},
     {id:"instagram", grupo:"Você e a empresa", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@suaempresa"},
     {id:"site", grupo:"Você e a empresa", tipo:"texto", q:"E o site da empresa?", ph:"www.suaempresa.com.br", semResposta:"Não tenho site"},
-    {id:"momento", grupo:"Você e a empresa", tipo:"escolha", q:"Qual frase descreve melhor o momento da sua empresa?",
-      ops:["Estou começando e ainda vendo pouco","Vendo, mas o faturamento sobe e desce","Vendo bem, mas trabalho demais pra isso","Vendo bem e quero crescer mais rápido"]},
+    {id:"momento", grupo:"Você e a empresa", tipo:"escolha", q:"Como está o seu negócio hoje?",
+      ops:["Crescendo","Estagnado (vende sempre o mesmo)","Oscilando (um mês bom, outro ruim)","Caindo","Começando agora"]},
     {id:"obstaculo", grupo:"Você e a empresa", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
       ops:["Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
@@ -156,7 +156,7 @@ window.DIAG = {
       ajuda:"Ex.: esqueço de anotar os gastos · não sei pra onde vai o dinheiro · misturo com as contas de casa · conta que vence e eu não lembro."},
     {id:"meta", grupo:"Seu financeiro", tipo:"escolha", q:"Daqui a 6 meses, quanto você quer que a empresa fature por MÊS?",
       ops:["Até R$ 5 mil","De R$ 5 mil a 10 mil","De R$ 10 mil a 30 mil","De R$ 30 mil a 60 mil","De R$ 60 mil a 100 mil","Mais de R$ 100 mil"]},
-    {id:"estrategia_meta", grupo:"Seu financeiro", tipo:"longo", q:"Conte aqui pra nós: qual estratégia você está usando hoje pra alcançar essa meta dentro desse tempo?"},
+    {id:"estrategia_meta", grupo:"Seu financeiro", tipo:"longo", q:"Qual é a sua estratégia pra alcançar essa meta?", semResposta:"Não tenho uma estratégia definida"},
 
     // Sua divulgação
     {id:"origem", grupo:"Sua divulgação", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",

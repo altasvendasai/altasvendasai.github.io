@@ -166,7 +166,9 @@ function telaPergunta(){
   } else if(p.tipo==="divisao"){
     campo = DIVISAO.campo(p, st);
   } else if(p.tipo==="longo"){
-    campo = `<textarea id="f" placeholder="${esc(p.ph||"Escreva aqui…")}">${esc(v)}</textarea>`;
+    const sem = p.semResposta && v === p.semResposta;
+    campo = `<textarea id="f" placeholder="${esc(p.ph||"Escreva aqui…")}" ${sem?"disabled":""}>${sem?"":esc(v)}</textarea>` +
+      (p.semResposta ? `<label class="sem"><input type="checkbox" id="semR" ${sem?"checked":""}> ${esc(p.semResposta)}</label>` : "");
   } else {
     const ehOutro = p.outro && v && !p.ops.includes(v);
     campo = `<div class="ops" role="radiogroup" aria-label="${esc(p.q)}">` +
