@@ -19,6 +19,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../../ferramenta/estilo.css?v=1">
+<style>
+/* letras do corpo mais escuras e firmes */
+.lead,.card p,.passos li,.faq p,.opcao span{color:#26332E;font-weight:500}
+.lista li{font-weight:500}
+.lead b,.card p b,.passos b,.lista b{font-weight:700;color:var(--texto)}
+.selo{color:#44514B;font-weight:500}
+.hero .sub{color:#E3ECE8;font-weight:500}
+main .card p{font-size:16px;line-height:24px}
+/* linha do tempo do pagamento */
+.card.tempo{margin-bottom:32px;margin-top:16px}
+.tempo-nome{margin-top:16px!important}
+.tempo-linha{list-style:none;margin:12px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tempo-linha::before{content:"";position:absolute;left:12.5%;right:12.5%;top:7px;height:2px;background:#BFE6CF}
+.tempo-linha li{position:relative;text-align:center;padding-top:24px;font-size:14px;line-height:20px}
+.tempo-linha li::before{content:"";position:absolute;top:0;left:50%;margin-left:-8px;width:16px;height:16px;border-radius:999px;background:var(--card);border:2px solid var(--verde)}
+.tempo-linha li.presente::before{background:var(--vivo)}
+.tempo-linha span,.tempo-linha b{display:block}
+.tempo-linha li.presente b{color:var(--verde)}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -31,7 +50,7 @@
     </nav>
     <p class="eyebrow">App Falcon · Gestão e Automação</p>
     <h1>Pegue as rédeas da sua empresa de volta.</h1>
-    <p class="sub">Clientes, vendas, dinheiro e rotina organizados em um lugar só. Você enxerga onde a venda trava, decide com clareza e sabe o que fazer hoje.</p>
+    <p class="sub">Clientes, vendas, dinheiro e bons hábitos organizados em um lugar só. Você enxerga onde a venda trava, decide com clareza e sabe o que fazer hoje.</p>
     <div class="hero-acoes"><a class="btn btn-principal" href="#planos">Quero otimizar e automatizar minhas vendas</a></div>
   </div>
 </header>
@@ -56,33 +75,48 @@
   <h2>A culpa não é sua. Ninguém decide bem no escuro.</h2>
   <p class="lead">Ensinaram você a vender mais: mais anúncio, mais canal, mais curso. Quase ninguém ensinou a organizar o que já entra.</p>
   <p class="lead">Aí cada fornecedor cuida de um pedaço e ninguém enxerga o todo. Quando a venda cai, não dá pra saber se o problema é o anúncio, o atendimento, o preço ou a falta de retorno. Então você gasta de novo, e ela trava no mesmo lugar.</p>
-  <div class="card realce"><p><b>Antes de colocar mais dinheiro pra vender, você precisa enxergar onde a venda está parando.</b></p></div>
+  <div class="card realce">
+    <p><b>Não adianta investir em marketing sem um bom processo de vendas.</b></p>
+    <p>Primeiro você mapeia a jornada completa do cliente, etapa por etapa, desde a captação. Só assim dá pra saber exatamente onde a venda morre.</p>
+  </div>
 </section>
 
 <section class="wrap revela">
   <p class="eyebrow">Quem criou o Falcon</p>
-  <h2>Eu criei o Falcon porque eu mesmo precisava dele</h2>
-  <p class="lead">Meu nome é Elton. Um dia o meu cachorro, o Pitter, foi atropelado. Eu não tinha de onde tirar o dinheiro. Precisei fazer uma vaquinha com os amigos e usar os meus cartões de crédito.</p>
-  <p class="lead">Eu trabalhava e anotava. Só que era em caderno e planilha, tudo espalhado. Perdia tempo procurando, perdia tempo fazendo conta. E entendi uma coisa: <b>mais importante do que registrar é saber como organizar.</b></p>
-  <p class="lead">Então juntei em um lugar só o que aprendi em 9 anos de marketing e comunicação e em 1 ano trabalhando com planejamento financeiro. Primeiro pra mim: minha rotina, meus clientes, minhas vendas e meu dinheiro.</p>
-  <p class="lead">Ainda não cheguei onde quero. Mas hoje eu sei pra onde o meu dinheiro vai, estou formando a minha reserva e, se acontecer um imprevisto, tenho de onde tirar.</p>
-  <div class="card realce"><p><b>Agora eu quero que você consiga fazer na sua empresa e na sua vida o que eu comecei a fazer na minha.</b></p></div>
+  <h2>Eu trabalhava 14 horas por dia e não sabia pra onde o dinheiro ia</h2>
+  <p class="lead">Meu nome é Elton. Na hora de declarar o imposto de renda, vi tudo o que eu tinha movimentado no ano e fiquei chocado: <b>eu não fazia ideia de onde tinha ido mais da metade daquele dinheiro.</b></p>
+  <p class="lead">Eu vivia correndo atrás pra pagar as contas e o cartão de crédito. No fim de semana e no fim do ano, gastava sem controle. Depois, corria atrás do prejuízo. Quando o meu cachorro, o Pitter, foi atropelado, precisei fazer uma vaquinha com os amigos.</p>
+  <p class="lead">Tentei caderno e planilha, mas ficava tudo espalhado. Foi aí que entendi: <b>mais importante do que registrar é saber como organizar.</b> Então juntei em um lugar só o que aprendi em 9 anos de marketing e comunicação e em 1 ano trabalhando com planejamento financeiro. Primeiro, pra mim.</p>
+  <h3 style="margin-top:32px">O que mudou desde então</h3>
+  <ul class="lista">
+    <li>Vejo quanto ganhei, quanto gastei e quanto guardei, na semana e no mês. Isso é muito satisfatório.</li>
+    <li>Todo dinheiro que entra tem destino certo, alinhado com os meus objetivos.</li>
+    <li>Estou vendo o meu dinheiro crescer e me protegendo de imprevistos.</li>
+    <li>Quando o dinheiro trava em algum processo de venda, tenho clareza pra fazer o ajuste certo.</li>
+    <li>Parei de perder tempo registrando, procurando e calculando. E parei de desperdiçar dinheiro.</li>
+  </ul>
+  <p class="lead"><b>Dinheiro sem destino é como areia: escorre pelos dedos.</b></p>
+  <div class="card realce">
+    <h3>Hoje eu sou o meu próprio banco</h3>
+    <p>Quando preciso de dinheiro emprestado, entro na minha reserva e pego o empréstimo comigo mesmo. Juros de banco? Nunca mais.</p>
+    <p><b>Quero que você consiga fazer isso na sua empresa e na sua vida.</b></p>
+  </div>
 </section>
 
-<section class="destaque"><p class="frase" id="frase">Organização traz clareza. Clareza traz decisão. Decisão vira ação.</p></section>
+<section class="destaque"><p class="frase" id="frase">Organização traz clareza. Clareza traz melhores decisões. E boas decisões viram boas ações.</p></section>
 
 <section class="wrap revela">
   <p class="eyebrow">O método do Falcon</p>
   <h2>Quatro passos pra sair do improviso</h2>
   <ol class="passos">
-    <li><b>Organização.</b> Você traz tudo pra dentro: clientes, serviços, produtos, contas, compromissos e metas.</li>
-    <li><b>Clareza.</b> Você vê quanto entrou, quanto sobrou, em que etapa cada cliente está e quem espera retorno.</li>
+    <li><b>Organização.</b> Você traz tudo pra dentro do app Falcon: clientes, serviços, produtos, contas, compromissos e metas.</li>
+    <li><b>Clareza.</b> Você vê quanto entrou, quanto sobrou, em que etapa cada cliente está, quem espera retorno e onde a venda trava.</li>
     <li><b>Decisão.</b> Com tudo na frente, você sabe o que arrumar primeiro.</li>
     <li><b>Ação.</b> O que precisa ser feito vira tarefa: a fazer, fazendo e feito.</li>
   </ol>
   <div class="card realce">
     <h3>O nosso compromisso com você</h3>
-    <p>Usando todos os dias, em 30 dias você tem a empresa organizada em um lugar só e sabe pra onde o dinheiro vai e onde os clientes estão parando.</p>
+    <p>Fazendo a sua parte, em 30 dias você tem o sistema configurado: clientes, agenda e dinheiro no lugar, e tudo pronto pra receber os dados das suas vendas, inclusive os resultados das campanhas de anúncio.</p>
     <p>A sua parte é criar o hábito de registrar. A nossa é deixar isso simples.</p>
   </div>
 </section>
@@ -92,15 +126,39 @@
   <h2>O que hoje está espalhado passa a ter um lugar</h2>
   <div class="grade g3">
     <div class="card"><h3>Nenhum cliente esquecido</h3><p>Um quadro mostra cada cliente, do primeiro contato ao pós-venda, e quem precisa de retorno hoje.</p></div>
-    <div class="card"><h3>Dinheiro da empresa e de casa</h3><p>O que entrou, o que saiu e quanto sobrou, sem misturar um com o outro.</p></div>
-    <div class="card"><h3>Gastos anotados sozinhos</h3><p>Com o Mercado Pago conectado, ganhos e gastos entram automaticamente. O Falcon apenas visualiza: ele não movimenta o seu dinheiro.</p></div>
+    <div class="card"><h3>Dinheiro da empresa e de casa</h3><p>O que entrou, o que saiu e quanto sobrou, sem misturar um com o outro. E o que você colocou do seu bolso na empresa fica registrado.</p></div>
+    <div class="card"><h3>Balanço da semana e do mês</h3><p>Quanto você ganhou, quanto gastou e quanto guardou, sem precisar fazer conta.</p></div>
+    <div class="card"><h3>Gastos anotados sozinhos</h3><p>Com o Mercado Pago conectado, ganhos e gastos entram automaticamente. O Falcon apenas visualiza e te atualiza.</p></div>
     <div class="card"><h3>Anúncios em palavras simples</h3><p>A gente conecta a Meta e o Google, e você entende o resultado sem abrir o gerenciador de anúncios.</p></div>
     <div class="card"><h3>Agenda que se preenche</h3><p>Um link com seus serviços e horários, onde o cliente marca sozinho.</p></div>
     <div class="card"><h3>Vendas e estoque</h3><p>Registrou a venda, o estoque baixa junto. E você vê o que falta receber.</p></div>
     <div class="card"><h3>Mais de um negócio</h3><p>Cada fonte de renda com os seus clientes, vendas e dinheiro, no mesmo app.</p></div>
     <div class="card"><h3>Um assistente que entende você</h3><p>Escreva “Quem eu atendo amanhã?” ou “Paguei 120 de luz”. Ele responde ou prepara o registro, e você confirma.</p></div>
-    <div class="card"><h3>Você também entra na conta</h3><p>Rotina, metas, atividade física e desafios, porque a empresa depende de você estar bem.</p></div>
+    <div class="card"><h3>Bons hábitos</h3><p>Tarefas, compromissos, metas e atividade física, com lembrete e o seu desempenho na semana.</p></div>
+    <div class="card"><h3>Desafios entre amigos</h3><p>Pra se divertir e competir com os amigos da comunidade ou com a sua equipe: treino, leitura e outros hábitos, com ranking.</p></div>
+    <div class="card"><h3>A fazer, fazendo e feito</h3><p>As atividades do trabalho em um quadro. Você vê o que está parado e o que já andou.</p></div>
   </div>
+</section>
+
+<section class="wrap revela">
+  <p class="eyebrow">A ordem certa</p>
+  <h2>Primeiro a casa em ordem. Depois, o crescimento.</h2>
+  <ol class="passos">
+    <li><b>Estrutura de marketing.</b> A sua marca, a sua oferta e o caminho que o cliente percorre até comprar.</li>
+    <li><b>Financeiro.</b> Pra onde o dinheiro vai, o que é da empresa e o que é seu.</li>
+    <li><b>Vendas.</b> Só então o foco vai pro fluxo constante e crescente de vendas.</li>
+  </ol>
+</section>
+
+<section class="wrap revela">
+  <p class="eyebrow">Mentoria</p>
+  <h2>Um mentor junto com você, até andar com as próprias pernas</h2>
+  <p class="lead">O Falcon é a ferramenta. Na mentoria, você tem alguém do seu lado pra usar ela do jeito certo.</p>
+  <div class="grade g2">
+    <div class="card"><h3>O castelo da sua marca</h3><p>Você constrói o negócio como um castelo: sobe andar por andar, e cada andar é uma etapa da sua marca. Assim, nenhuma ponta fica solta.</p></div>
+    <div class="card"><h3>Os números que quase ninguém calcula</h3><p>Seu pró-labore, o capital de giro, o salário da empresa e quanto custa a sua hora. Você define tudo isso com o mentor.</p></div>
+  </div>
+  <p class="selo" style="margin-top:16px">A mentoria é contratada à parte e apresentada no fim do diagnóstico. Você decide.</p>
 </section>
 
 <section class="wrap revela">
@@ -129,6 +187,28 @@
     <div class="card"><h3>Chama você na hora certa</h3><p>Só quando o cliente precisa falar com uma pessoa.</p></div>
     <div class="card"><h3>Organiza as conversas</h3><p>Um quadro por etapas, do novo contato até a venda feita.</p></div>
   </div>
+</section>
+
+<section class="wrap revela">
+  <p class="eyebrow">O que vem por aí</p>
+  <h2>Aonde a gente quer chegar</h2>
+  <p class="lead">Conforme ficarem prontas, essas ferramentas entram no Falcon:</p>
+  <div class="grade g3">
+    <div class="card"><h3>Sua equipe conectada</h3><p>Cada pessoa com o seu próprio acesso, trabalhando na mesma empresa.</p></div>
+    <div class="card"><h3>Balanço anual e custo da sua hora</h3><p>O ano inteiro em uma tela, com pró-labore, capital de giro e o valor da sua hora calculados no app.</p></div>
+    <div class="card"><h3>Marketplaces e redes sociais</h3><p>Mais canais de venda dentro do mesmo lugar.</p></div>
+    <div class="card"><h3>Gargalo apontado pela IA</h3><p>Ela avisa em que etapa os clientes mais travam.</p></div>
+    <div class="card"><h3>Educação financeira</h3><p>Metas, reserva, carro, casa, milhas, previdência e como funcionam os investimentos.</p></div>
+    <div class="card"><h3>Open Finance</h3><p>Suas contas de vários bancos num lugar só. Pode ter um custo à parte.</p></div>
+  </div>
+  <p class="selo" style="margin-top:16px">Conteúdo educativo. Não é recomendação de investimento.</p>
+</section>
+
+<section class="wrap revela">
+  <p class="eyebrow">Mais do que um app</p>
+  <h2>Uma comunidade de gente com garra, começando pelo Sul</h2>
+  <p class="lead">A época é difícil pra quem empreende. Sozinho, pesa mais. No Falcon você troca ideia com outros empreendedores sobre o que está funcionando.</p>
+  <p class="lead"><b>Empresa organizada fortalece a família. Famílias fortes fortalecem o nosso estado.</b> O objetivo é a empresa depender cada vez menos de você, pra sobrar tempo pra viver.</p>
 </section>
 
 <section class="wrap revela" id="planos">
@@ -168,7 +248,26 @@
   <div class="card realce" style="margin-bottom:32px">
     <h3>Oferta de lançamento: pague 1 mês e ganhe 2</h3>
     <p>Você paga o primeiro mês e os 2 meses seguintes do Falcon ficam por nossa conta. São 3 meses pra criar o hábito e colocar a casa em ordem. <b>Vale só até [data a definir].</b></p>
-    <p>No plano com a IA, nesses 2 meses você paga só os R$ 97 dela.</p>
+  </div>
+  <div class="card tempo">
+    <h3>Como fica o pagamento, mês a mês</h3>
+    <p class="tempo-nome"><b>Só o Falcon</b></p>
+    <ol class="tempo-linha">
+      <li><span>Mês 1</span><b>R$ 120</b></li>
+      <li class=presente><span>Mês 2</span><b>Grátis</b></li>
+      <li class=presente><span>Mês 3</span><b>Grátis</b></li>
+      <li><span>Mês 4</span><b>R$ 120</b></li>
+    </ol>
+    <p class="tempo-total">Em 4 meses: <b>R$ 240</b> em vez de R$ 480. Do mês 4 em diante, valor normal.</p>
+    <p class="tempo-nome"><b>Falcon + IA no WhatsApp</b></p>
+    <ol class="tempo-linha">
+      <li><span>Mês 1</span><b>R$ 217</b></li>
+      <li class=presente><span>Mês 2</span><b>R$ 97</b></li>
+      <li class=presente><span>Mês 3</span><b>R$ 97</b></li>
+      <li><span>Mês 4</span><b>R$ 217</b></li>
+    </ol>
+    <p class="tempo-total">Em 4 meses: <b>R$ 628</b> em vez de R$ 868. Do mês 4 em diante, valor normal.</p>
+    <p>No plano com a IA, o presente é o Falcon. Nos meses 2 e 3, você paga só a IA.</p>
   </div>
   <h3>Escolha o seu plano</h3>
   <div class="opcoes" role="radiogroup" aria-label="Plano">
@@ -182,6 +281,12 @@
   <p class="selo" style="text-align:center">O botão abre o nosso WhatsApp pra gente te mandar o pagamento.<br>7 dias de garantia · sem fidelidade<br>Nos dois juntos, você faz um pagamento só e recebe uma nota de cada serviço.</p>
 </section>
 
+<section class="wrap revela final">
+  <p class="lead">Daqui a 30 dias, a sua empresa pode estar igual. Ou pode estar organizada.</p>
+  <h2>Pegue as rédeas de volta.</h2>
+  <a class="btn btn-principal" href="#planos">Quero otimizar e automatizar minhas vendas</a>
+</section>
+
 <section class="wrap revela">
   <p class="eyebrow">Dúvidas</p>
   <h2>Perguntas frequentes</h2>
@@ -189,43 +294,13 @@
     <details><summary>E se eu usar só nos primeiros dias?</summary><p>É o medo mais comum, e é por isso que o Falcon tenta pedir pouco de você. Os lembretes chamam, o assistente anota quando você escreve do seu jeito e, com o Mercado Pago conectado, os gastos entram sozinhos. Comece pelo básico: clientes e dinheiro.</p></details>
     <details><summary>Não sou bom com tecnologia. Vou conseguir?</summary><p>O Falcon foi feito em palavras simples, sem os termos complicados das plataformas de anúncio. Você também recebe tutorial de como usar.</p></details>
     <details><summary>Isso vai me dar retorno ou é só mais um gasto?</summary><p>O Falcon sozinho não vende por você. Ele mostra o cliente que ficou sem resposta, a conta que falta receber e o gasto que você não via. O retorno vem do que você faz com isso.</p></details>
-    <details><summary>É seguro colocar meus dados ali?</summary><p>A conexão com o Mercado Pago é só de leitura: o Falcon não movimenta o seu dinheiro. E, se quiser sair, você pode excluir a sua conta.</p></details>
+    <details><summary>É seguro colocar meus dados ali?</summary><p>Você decide o que conectar e pode excluir a sua conta quando quiser. No Mercado Pago, o Falcon apenas visualiza e te atualiza.</p></details>
     <details><summary>Dá pra assinar só uma das ferramentas?</summary><p>O ideal é ter as duas, porque uma completa a outra. Mas dá pra assinar só o Falcon e incluir a IA de atendimento depois. A IA não é vendida sozinha.</p></details>
     <details><summary>Já respondi o diagnóstico. O que muda?</summary><p>Assinando, o seu passa pra frente na fila.</p></details>
     <details><summary>Preciso de um chip só pra IA?</summary><p>Sim. A IA de atendimento precisa de um número de WhatsApp exclusivo, em um chip da operadora de sua preferência. O chip é por sua conta. Pra usar só o Falcon, não precisa.</p></details>
     <details><summary>Preciso fazer a mentoria?</summary><p>Não. Ela é apresentada no fim do diagnóstico e você decide.</p></details>
     <details><summary>Por que duas notas?</summary><p>São dois serviços, de duas empresas.</p></details>
   </div>
-</section>
-
-<section class="wrap revela">
-  <p class="eyebrow">O que vem por aí</p>
-  <h2>Aonde a gente quer chegar</h2>
-  <p class="lead">Conforme ficarem prontas, essas ferramentas entram no Falcon:</p>
-  <div class="grade g3">
-    <div class="card"><h3>Sua equipe conectada</h3><p>Cada pessoa com o seu próprio acesso, trabalhando na mesma empresa.</p></div>
-    <div class="card"><h3>Um mentor junto com você</h3><p>Ele acompanha a sua gestão, etapa por etapa, até você andar com as próprias pernas.</p></div>
-    <div class="card"><h3>Marketplaces e redes sociais</h3><p>Mais canais de venda dentro do mesmo lugar.</p></div>
-    <div class="card"><h3>Gargalo apontado pela IA</h3><p>Ela avisa em que etapa os clientes mais travam.</p></div>
-    <div class="card"><h3>Educação financeira</h3><p>Metas, reserva, carro, casa, milhas, previdência e como funcionam os investimentos.</p></div>
-    <div class="card"><h3>Open Finance</h3><p>Suas contas de vários bancos num lugar só. Pode ter um custo à parte.</p></div>
-  </div>
-  <p class="selo" style="margin-top:16px">Conteúdo educativo. Não é recomendação de investimento.</p>
-</section>
-
-<section class="wrap revela">
-  <p class="eyebrow">Mais do que um app</p>
-  <h2>Uma comunidade de gente com garra, começando pelo Sul</h2>
-  <p class="lead">A época é difícil pra quem empreende. Sozinho, pesa mais. No Falcon você troca ideia com outros empreendedores sobre o que está funcionando.</p>
-  <p class="lead"><b>Empresa organizada fortalece a família. Famílias fortes fortalecem o nosso estado.</b> O objetivo é a empresa depender cada vez menos de você, pra sobrar tempo pra viver.</p>
-</section>
-
-
-
-<section class="wrap revela final">
-  <p class="lead">Daqui a 30 dias, a sua empresa pode estar igual. Ou pode estar organizada.</p>
-  <h2>Pegue as rédeas de volta.</h2>
-  <a class="btn btn-principal" href="#planos">Quero otimizar e automatizar minhas vendas</a>
 </section>
 
 </main>
