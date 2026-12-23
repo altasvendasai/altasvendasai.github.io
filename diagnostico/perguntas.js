@@ -82,6 +82,8 @@ window.DIAG = {
       ops:["Sim, vendo só pela internet","Tenho loja online e também atendo no local","Não, vendo só no local","Não tenho loja online, mas quero ter"]},
     {id:"servicos", grupo:"O que você vende", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
       ajuda:"Um por linha, com o preço. Ex.: Limpeza de pele R$ 180 · Tênis de corrida R$ 299 · Pizza grande R$ 65"},
+    {id:"vende_para", grupo:"O que você vende", tipo:"escolha", q:"Você vende pra quem: consumidor final ou outras empresas?",
+      ops:["Consumidor final (a pessoa que usa)","Outras empresas (B2B)","Os dois, mas mais pro consumidor final","Os dois, mas mais pra empresas"]},
     {id:"cliente_quem", grupo:"O que você vende", tipo:"longo", q:"Quem é o cliente que mais compra de você?",
       ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
     {id:"nicho", grupo:"O que você vende", tipo:"escolha", q:"Você atende um público específico ou qualquer pessoa?",
