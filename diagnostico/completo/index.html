@@ -111,6 +111,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.DIAG_MODELO = "completo"; window.DIAG_FORM = "Form Reunião Completo";</script>
 <script src="../perguntas.js?v=30"></script>
+<script src="../divisao.js?v=1"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // BLOCO 5: CONFIG E ESTADO
@@ -162,6 +163,8 @@ function telaPergunta(){
     const sem = p.semResposta && v === p.semResposta;
     campo = `<input id="f" type="${p.tipo==="tel"?"tel":"text"}" inputmode="${p.tipo==="tel"?"tel":"text"}" placeholder="${esc(p.ph||"")}" value="${sem?"":esc(v)}" ${sem?"disabled":""} autocomplete="${p.id==="nome"?"given-name":p.tipo==="tel"?"tel":"off"}">` +
       (p.semResposta ? `<label class="sem"><input type="checkbox" id="semR" ${sem?"checked":""}> ${esc(p.semResposta)}</label>` : "");
+  } else if(p.tipo==="divisao"){
+    campo = DIVISAO.campo(p, st);
   } else if(p.tipo==="longo"){
     campo = `<textarea id="f" placeholder="${esc(p.ph||"Escreva aqui…")}">${esc(v)}</textarea>`;
   } else {
@@ -183,6 +186,7 @@ function telaPergunta(){
   </section>`;
   progresso();
 
+  if(p.tipo==="divisao") DIVISAO.liga(p, st, salvar);
   const f = document.getElementById("f");
   if(f){ setTimeout(()=>f.focus(), 60);
     f.addEventListener("input", () => { st.r[p.id] = p.tipo==="tel" ? mascara(f.value) : f.value; if(p.tipo==="tel") f.value = st.r[p.id]; salvar(); });
@@ -215,7 +219,7 @@ function valido(p){
   if(TESTE) return "";
   const v = String(st.r[p.id]??"").trim();
   if(p.opcional) return "";
-  if(!v) return p.semResposta ? `Escreve a resposta ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
+  if(!v) return p.erro ? p.erro : p.semResposta ? `Escreve a resposta ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
   if(p.id==="whatsapp" && v.replace(/\D/g,"").length < 10) return "Confere o número com DDD.";
   return "";
 }
