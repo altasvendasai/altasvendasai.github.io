@@ -1,6 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 // TIPO "divisao": uma tela que divide o faturamento do mês
-// (gastos, pró-labore, reinvestimento, caixa) e mostra se a conta fecha.
+// em gastos e pró-labore, mostra o LUCRO, e divide o lucro em
+// reinvestimento e reserva. Mostra se a conta fecha.
 // Os números ficam em st.d; a resposta vai pro painel como texto pronto.
 // ═══════════════════════════════════════════════════════════════
 window.DIVISAO = (function(){
@@ -9,8 +10,9 @@ window.DIVISAO = (function(){
     {id:"fixo",     nome:"Gastos fixos",                   dica:"aluguel, salários, internet"},
     {id:"prolabore",nome:"Pró-labore",                     dica:"o seu salário"},
     {id:"reinveste",nome:"Reinvestimento",                 dica:"anúncio, equipamento, curso"},
-    {id:"caixa",    nome:"Caixa da empresa",               dica:"o que fica guardado"}
+    {id:"caixa",    nome:"Reserva da empresa",             dica:"o que fica guardado, sem gastar"}
   ];
+  // o lucro aparece depois dos custos; o que vem depois sai do lucro
   const CUSTOS = ["variavel","fixo","prolabore"];
 
   const css = document.createElement("style");
@@ -22,6 +24,11 @@ window.DIVISAO = (function(){
 .div-linha input[type=text]{margin:0;padding:.7rem .8rem;text-align:right}
 .div-total{background:var(--tinta);color:#fff;border-radius:14px;border:0;padding:.8rem .8rem .8rem 1rem;margin-bottom:.3rem}
 .div-total small{color:var(--cinza-claro)}
+.div-lucro{display:flex;justify-content:space-between;align-items:center;gap:.7rem;background:rgba(37,211,102,.14);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0 .9rem;font-weight:800}
+.div-lucro small{display:block;font-weight:500;font-size:.8rem;color:var(--cinza)}
+.div-lucro b{font-size:1.15rem;white-space:nowrap;color:var(--verde-escuro)}
+.div-lucro[data-neg="1"]{background:#FDECEA}.div-lucro[data-neg="1"] b{color:#B42318}
+.div-sub{font-size:.92rem;font-weight:800;margin-top:.2rem}
 .div-res{margin-top:.9rem;border-radius:14px;padding:.8rem 1rem;background:var(--branco);border:1.5px solid var(--linha);font-size:.95rem;font-weight:600}
 .div-res b{display:block;font-size:1.1rem;font-weight:800}
 .div-res[data-e=certo]{border-color:var(--verde)}
@@ -48,27 +55,34 @@ window.DIVISAO = (function(){
       <label for="div-${id}">${nome} <span class="div-pct" id="pct-${id}"></span><small>${dica}</small></label>
       <input id="div-${id}" data-div="${id}" type="text" inputmode="decimal" placeholder="R$" autocomplete="off" value="${mascara(d[id]||"")}" ${sem?"disabled":""}></div>`;
     return `<div id="divisao" class="${sem?"div-off":""}">${linha("total","Quanto entra por mês","tudo que a empresa recebe","div-total")}
-      ${PARTES.map(x => linha(x.id, x.nome, x.dica)).join("")}
+      ${PARTES.filter(x => CUSTOS.includes(x.id)).map(x => linha(x.id, x.nome, x.dica)).join("")}
+      <div class="div-lucro" id="div-lucro" aria-live="polite"><span><span id="lucro-nome">Lucro</span><small>o que sobra depois de pagar tudo</small></span><b id="lucro-valor"></b></div>
+      <p class="div-sub">Do lucro, quanto vai pra:</p>
+      ${PARTES.filter(x => !CUSTOS.includes(x.id)).map(x => linha(x.id, x.nome, x.dica)).join("")}
       <div class="div-res" id="div-res" aria-live="polite"></div></div>
       <label class="sem"><input type="checkbox" id="div-sem" ${sem?"checked":""}> ${p.semResposta}</label>`;
   }
 
   function resposta(d){
     const c = conta(d); if(!c.total) return "";
-    const partes = PARTES.map(p => { const v = num(d[p.id]); return p.nome + ": " + (v === null ? "não informou" : `${brl(v)} (${pct(v, c.total)})`); });
+    const parte = p => { const v = num(d[p.id]); return p.nome + ": " + (v === null ? "não informou" : `${brl(v)} (${pct(v, c.total)})`); };
+    const lista = custo => PARTES.filter(p => CUSTOS.includes(p.id) === custo).map(parte);
     const fim = c.resto > 0 ? "Sem destino: " + brl(c.resto) : c.resto < 0 ? "Saiu a mais do que entrou: " + brl(-c.resto) : "A conta fecha";
-    return [`Entra por mês: ${brl(c.total)}`, ...partes, ...(c.lucro === null ? [] : [`Lucro: ${brl(c.lucro)}`]), fim].join(" · ");
+    return [`Entra por mês: ${brl(c.total)}`, ...lista(true), c.lucro === null ? "Lucro: não dá pra calcular" : `Lucro: ${brl(c.lucro)} (${pct(c.lucro, c.total)})`, ...lista(false), fim].join(" · ");
   }
 
   function pinta(d){
     const c = conta(d), el = document.getElementById("div-res");
     PARTES.forEach(p => { const v = num(d[p.id]); document.getElementById("pct-" + p.id).textContent = v !== null && c.total ? pct(v, c.total) : ""; });
-    const lucro = c.lucro === null ? "" : `Lucro do mês: ${brl(c.lucro)}`;
+    const L = document.getElementById("div-lucro"), neg = c.lucro !== null && c.lucro < 0;
+    L.dataset.neg = neg ? "1" : "";
+    document.getElementById("lucro-nome").textContent = neg ? "Prejuízo" : "Lucro";
+    document.getElementById("lucro-valor").textContent = c.lucro === null ? "–" : `${brl(Math.abs(c.lucro))} (${pct(Math.abs(c.lucro), c.total)})`;
     let e = "", t = "Começa por quanto entra no mês.";
     if(c.total && !c.algum) t = `Agora divide ${brl(c.total)} nas linhas de cima.`;
-    else if(c.total && c.resto > 0) t = `<b>${brl(c.resto)} sem destino</b>${lucro}`;
-    else if(c.total && c.resto < 0){ e = "passou"; t = `<b>Saiu ${brl(-c.resto)} a mais do que entrou</b>${lucro}`; }
-    else if(c.total){ e = "certo"; t = `<b>A conta fechou ✓</b>${lucro}`; }
+    else if(c.total && c.resto > 0) t = `<b>${brl(c.resto)} sem destino</b>Sabe pra onde vai esse dinheiro?`;
+    else if(c.total && c.resto < 0){ e = "passou"; t = `<b>Saiu ${brl(-c.resto)} a mais do que entrou</b>`; }
+    else if(c.total){ e = "certo"; t = `<b>A conta fechou ✓</b>`; }
     el.dataset.e = e; el.innerHTML = t;
   }
 
