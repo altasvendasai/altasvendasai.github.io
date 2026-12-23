@@ -138,6 +138,17 @@ window.DIAG = {
         "Sim, mas só de vez em quando":"Em que situações você precisa colocar dinheiro de fora na empresa? Conta como foi a última vez."}},
       pulaSe:{id:"outra_renda", valor:["Tenho outra renda, mas não coloco na empresa","Não, a empresa é a minha única renda"]}},
 
+    // Seu financeiro
+    {id:"fin_controle", grupo:"Seu financeiro", tipo:"escolha", outro:true, q:"Como você controla o dinheiro da empresa hoje?",
+      ops:["Não controlo, olho o saldo do banco","De cabeça ou no caderno","Em planilha","Em aplicativo ou sistema","Outra pessoa cuida disso pra mim"]},
+    {id:"fin_separa", grupo:"Seu financeiro", tipo:"escolha", q:"O dinheiro da empresa é separado do seu dinheiro pessoal?",
+      ops:["Sim, tudo separado","Mais ou menos, às vezes mistura","Não, é tudo junto"]},
+    {id:"fin_sobra", grupo:"Seu financeiro", tipo:"escolha", q:"Você sabe quanto sobrou de lucro no mês passado?",
+      ajuda:"Lucro é o que fica depois de pagar todas as contas da empresa.",
+      ops:["Sim, sei o valor certo","Tenho uma ideia","Não sei","Não sobrou, faltou"]},
+    {id:"fin_dificuldade", grupo:"Seu financeiro", tipo:"longo", q:"O que mais te incomoda no financeiro da empresa hoje?",
+      ajuda:"Ex.: esqueço de anotar os gastos · não sei pra onde vai o dinheiro · misturo com as contas de casa · conta que vence e eu não lembro."},
+
     // Sua divulgação
     {id:"origem", grupo:"Sua divulgação", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",
       ops:["Indicação","Instagram","Google","Anúncio pago","Passam em frente"]},
