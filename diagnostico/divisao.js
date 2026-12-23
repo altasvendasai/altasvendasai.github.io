@@ -9,7 +9,7 @@ window.DIVISAO = (function(){
     {id:"variavel", nome:"Produtos, materiais e impostos", dica:"o que aumenta quando vende mais"},
     {id:"fixo",     nome:"Gastos fixos",                   dica:"aluguel, salários, internet"},
     {id:"prolabore",nome:"Pró-labore",                     dica:"o seu salário"},
-    {id:"reinveste",nome:"Reinvestimento",                 dica:"anúncio, equipamento, curso"},
+    {id:"reinveste",nome:"Reinvestimento",                 dica:"anúncio, equipamento, ferramentas, cursos, mentorias"},
     {id:"caixa",    nome:"Reserva da empresa",             dica:"o que fica guardado, sem gastar"}
   ];
   // o lucro aparece depois dos custos; o que vem depois sai do lucro
