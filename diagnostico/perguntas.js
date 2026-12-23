@@ -86,7 +86,7 @@ window.DIAG = {
     {id:"momento", grupo:"Seu negócio", tipo:"escolha", q:"Como está o seu negócio hoje?",
       ops:["Crescendo","Estagnado (todo mês vende mais ou menos a mesma coisa)","Oscilando (um mês bom, outro ruim)","Caindo","Começando agora"]},
     {id:"obstaculo", grupo:"Seu negócio", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
-      ops:["Vendo muito, mas estou sobrecarregado e parece que não compensa","Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
+      ops:["Vendo muito, mas estou sobrecarregado, e parece que tanto esforço, no fim das contas, não compensa","Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
     // Bloco 2: Seus clientes e vendas
     {id:"origem", grupo:"Seus clientes e vendas", tipo:"escolha", outro:true, q:"Hoje, de onde vem a maioria dos seus clientes?",
