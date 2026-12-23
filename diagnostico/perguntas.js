@@ -76,8 +76,16 @@ window.DIAG = {
       ops:["Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
     // O que você vende
+    {id:"tipo_produto", grupo:"O que você vende", tipo:"escolha", outro:true, q:"O que você vende é produto físico, produto digital ou serviço?",
+      ops:["Produto físico","Produto digital (curso, e-book, assinatura)","Serviço","Produto e serviço"]},
+    {id:"loja_online", grupo:"O que você vende", tipo:"escolha", q:"O seu negócio é uma loja online?",
+      ops:["Sim, vendo só pela internet","Tenho loja online e também atendo no local","Não, vendo só no local","Não tenho loja online, mas quero ter"]},
     {id:"servicos", grupo:"O que você vende", tipo:"longo", q:"Quais são os 3 produtos ou serviços que mais vendem, e o preço de cada um?",
       ajuda:"Um por linha, com o preço. Ex.: Limpeza de pele R$ 180 · Tênis de corrida R$ 299 · Pizza grande R$ 65"},
+    {id:"cliente_quem", grupo:"O que você vende", tipo:"longo", q:"Quem é o cliente que mais compra de você?",
+      ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
+    {id:"nicho", grupo:"O que você vende", tipo:"escolha", q:"Você atende um público específico ou qualquer pessoa?",
+      ops:["Tenho um público bem definido","Tenho uma ideia, mas atendo todo mundo","Atendo qualquer pessoa","Nunca pensei nisso"]},
     {id:"margem", grupo:"O que você vende", tipo:"escolha", q:"De cada venda, quanto mais ou menos sobra de lucro pra você?",
       ajuda:"Ex.: vende por R$ 100 e gasta R$ 60 com produto, material e taxa → sobram R$ 40, ou seja, 40%.",
       ops:["Menos de 20%","De 20% a 40%","De 40% a 60%","Mais de 60%","Não sei"]},
