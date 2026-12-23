@@ -139,6 +139,13 @@ window.DIAG = {
     // Seu financeiro
     {id:"fin_controle", grupo:"Seu financeiro", tipo:"escolha", outro:true, q:"Como você controla o dinheiro da empresa?",
       ops:["Não controlo, olho o saldo do banco","De cabeça ou no caderno","Em planilha","Em aplicativo ou sistema","Outra pessoa cuida disso pra mim"]},
+    // aparecem conforme a resposta de fin_controle (soSe)
+    {id:"fin_app_custo", grupo:"Seu financeiro", tipo:"texto", q:"Quanto você paga por mês nessa ferramenta?", ph:"Ex.: R$ 50", semResposta:"É grátis",
+      soSe:{id:"fin_controle", valor:"Em aplicativo ou sistema"}},
+    {id:"fin_pessoa_sistema", grupo:"Seu financeiro", tipo:"texto", q:"Que sistema essa pessoa usa?", ph:"Ex.: planilha, Conta Azul, caderno", semResposta:"Não sei",
+      soSe:{id:"fin_controle", valor:"Outra pessoa cuida disso pra mim"}},
+    {id:"fin_pessoa_custo", grupo:"Seu financeiro", tipo:"texto", q:"Quanto você paga por mês pra essa pessoa?", ph:"Ex.: R$ 400", semResposta:"Não pago nada",
+      soSe:{id:"fin_controle", valor:"Outra pessoa cuida disso pra mim"}},
     {id:"fin_separa", grupo:"Seu financeiro", tipo:"escolha", q:"Você separa o dinheiro da empresa do pessoal?",
       ops:["Sim, tudo separado","Mais ou menos, às vezes mistura","Não, é tudo junto"]},
     {id:"fin_sobra", grupo:"Seu financeiro", tipo:"escolha", q:"Você sabe o seu lucro do mês passado?",

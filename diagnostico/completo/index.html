@@ -215,13 +215,16 @@ function valido(p){
   if(TESTE) return "";
   const v = String(st.r[p.id]??"").trim();
   if(p.opcional) return "";
-  if(!v) return p.semResposta ? `Escreve o endereço ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
+  if(!v) return p.semResposta ? `Escreve a resposta ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
   if(p.id==="whatsapp" && v.replace(/\D/g,"").length < 10) return "Confere o número com DDD.";
   return "";
 }
 
 // pula pergunta condicional (ex.: "Quem faz o quê?" só pra quem tem equipe)
-function pula(i){ const q = P[i]; return !!(q && q.pulaSe && [].concat(q.pulaSe.valor).includes(st.r[q.pulaSe.id])); }
+// soSe: só aparece com aquela resposta · pulaSe: some com aquela resposta
+function pula(i){ const q = P[i]; if(!q) return false;
+  if(q.soSe && ![].concat(q.soSe.valor).includes(st.r[q.soSe.id])) return true;
+  return !!(q.pulaSe && [].concat(q.pulaSe.valor).includes(st.r[q.pulaSe.id])); }
 // pergunta que muda conforme a resposta anterior
 function textoDe(p){ return (p.qPor && p.qPor.textos[st.r[p.qPor.id]]) || p.q; }
 function avancar(){
