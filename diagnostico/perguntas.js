@@ -85,7 +85,8 @@ window.DIAG = {
       ajuda:"Conta quem é essa pessoa e o que ela quer resolver quando te procura. Ex.: mulheres de 30 a 50 anos que querem tratar manchas · donos de oficina que precisam de peça rápido."},
     {id:"momento", grupo:"Seu negócio", tipo:"escolha", q:"Como está o seu negócio hoje?",
       ops:["Crescendo","Estagnado (todo mês vende mais ou menos a mesma coisa)","Oscilando (um mês bom, outro ruim)","Caindo","Começando agora"]},
-    {id:"obstaculo", grupo:"Seu negócio", tipo:"escolha", q:"Qual é o maior obstáculo da sua empresa hoje?",
+    {id:"obstaculo", grupo:"Seu negócio", tipo:"varias", q:"Quais são os maiores obstáculos da sua empresa hoje?", erro:"Marca pelo menos uma opção.",
+      ajuda:"Pode marcar mais de uma.",
       ops:["Vendo muito, mas estou sobrecarregado, e parece que tanto esforço, no fim das contas, não compensa","Trabalho muito e o resultado é pouco","Não sei quanto vou faturar no mês que vem","Sobra pouco lucro em cada venda","O cliente chega, mas tenho dificuldade de fechar","Não consigo atrair clientes bons o suficiente","Tenho receio de vender ou de aparecer"]},
 
     // Bloco 2: Seus clientes e vendas
@@ -98,7 +99,8 @@ window.DIAG = {
     {id:"anuncio_exp", grupo:"Seus clientes e vendas", tipo:"longo", q:"Como foi essa experiência com anúncio?",
       ajuda:"O que deu certo e o que não deu. Se nunca fez, é só escrever que nunca fez.", pulaSe:{id:"anuncio", valor:"Nunca fiz"}},
     {id:"pagina_vendas", grupo:"Seus clientes e vendas", tipo:"texto", q:"Se tiver página de vendas, catálogo ou link onde o cliente compra, cola aqui o endereço.", ph:"www.… ou link do catálogo", semResposta:"Não tenho página de vendas"},
-    {id:"como_compra", grupo:"Seus clientes e vendas", tipo:"escolha", outro:true, q:"Hoje, como o cliente costuma comprar de você?",
+    {id:"como_compra", grupo:"Seus clientes e vendas", tipo:"varias", outro:true, q:"Como o cliente costuma comprar de você?", erro:"Marca pelo menos uma opção.",
+      ajuda:"Pode marcar mais de uma.",
       ops:["Pelo WhatsApp","Na loja ou no local","Pelo site ou link de pagamento","Marca horário e paga no atendimento"]},
     {id:"processo_vendas", grupo:"Seus clientes e vendas", tipo:"longo", q:"Como é o seu processo de vendas, do primeiro contato até a venda? E quais são os próximos passos depois da venda?",
       ajuda:"Conta o caminho do cliente: como ele chega, quem atende, o que acontece até ele pagar e o que você faz depois."},
