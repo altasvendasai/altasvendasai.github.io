@@ -63,7 +63,8 @@ window.DIAG = {
   // Modelo EMPRESAS EM GERAL: /diagnostico/empresas/
   perguntasEmpresas: [
     // A ORDEM E OS BLOCOS DA TELA INICIAL saem daqui: cada "grupo" é um bloco (ver blocos.js).
-    // soSe: só aparece com aquela resposta · pulaSe: some com aquela resposta. Manter no mesmo bloco da pergunta que decide.
+    // soSe: só aparece com aquela resposta. Manter no mesmo bloco da pergunta que decide.
+    // semPergunta: aparece também quando a pergunta que decide não está no formulário (já foi respondida antes).
 
     // Bloco 1: Seu negócio
     {id:"nome", grupo:"Seu negócio", tipo:"texto", q:"Qual é o seu nome?", ph:"Como você prefere ser chamado"},
@@ -71,6 +72,7 @@ window.DIAG = {
     {id:"whatsapp", grupo:"Seu negócio", tipo:"tel", q:"Qual é o seu WhatsApp?", ph:"(51) 9 9999-9999", ajuda:"É por ele que a gente fala com você."},
     {id:"instagram", grupo:"Seu negócio", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@suaempresa"},
     {id:"site", grupo:"Seu negócio", tipo:"texto", q:"E o site da empresa?", ph:"www.suaempresa.com.br", semResposta:"Não tenho site"},
+    {id:"pagina_vendas", grupo:"Seu negócio", tipo:"texto", q:"Se tiver página de vendas, catálogo ou link onde o cliente compra, cola aqui o endereço.", ph:"www.… ou link do catálogo", semResposta:"Não tenho página de vendas"},
     {id:"tipo_produto", grupo:"Seu negócio", tipo:"escolha", outro:true, q:"O que você vende?",
       ops:["Produto físico","Produto digital (curso, e-book, assinatura)","Serviço","Produto e serviço"]},
     {id:"segmento", grupo:"Seu negócio", tipo:"escolha", outro:true, q:"Que tipo de negócio você tem?",
@@ -96,9 +98,8 @@ window.DIAG = {
       ajuda:"Ex.: posto no Instagram 3 vezes por semana, peço indicação, faço anúncio, parceria com outras empresas."},
     {id:"anuncio", grupo:"Seus clientes e vendas", tipo:"escolha", q:"Você já fez anúncio pago, ou já contratou alguém pra fazer?",
       ops:["Nunca fiz","Já fiz eu mesmo","Já contratei alguém (agência ou gestor)","Já fiz das duas formas"]},
-    {id:"anuncio_exp", grupo:"Seus clientes e vendas", tipo:"longo", q:"Como foi essa experiência com anúncio?",
-      ajuda:"O que deu certo e o que não deu. Se nunca fez, é só escrever que nunca fez.", pulaSe:{id:"anuncio", valor:"Nunca fiz"}},
-    {id:"pagina_vendas", grupo:"Seus clientes e vendas", tipo:"texto", q:"Se tiver página de vendas, catálogo ou link onde o cliente compra, cola aqui o endereço.", ph:"www.… ou link do catálogo", semResposta:"Não tenho página de vendas"},
+    {id:"anuncio_exp", grupo:"Seus clientes e vendas", tipo:"longo", q:"Como foi a sua experiência com anúncio pago?",
+      ajuda:"O que deu certo e o que não deu.", soSe:{id:"anuncio", valor:["Já fiz eu mesmo","Já contratei alguém (agência ou gestor)","Já fiz das duas formas"], semPergunta:true}},
     {id:"como_compra", grupo:"Seus clientes e vendas", tipo:"varias", outro:true, q:"Como o cliente costuma comprar de você?", erro:"Marca pelo menos uma opção.",
       ajuda:"Pode marcar mais de uma.",
       ops:["Pelo WhatsApp","Na loja ou no local","Pelo site ou link de pagamento","Marca horário e paga no atendimento"]},
@@ -123,11 +124,11 @@ window.DIAG = {
     {id:"equipe", grupo:"Seu atendimento", tipo:"escolha", q:"Quantas pessoas trabalham no atendimento e nas vendas hoje, contando com você?",
       ops:["Só eu","2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"]},
     {id:"equipe_funcoes", grupo:"Seu atendimento", tipo:"longo", q:"Quem faz o quê? Conta rapidinho a função de cada um nas vendas.",
-      ajuda:"Ex.: eu fecho as vendas, a recepcionista responde o WhatsApp e agenda.", pulaSe:{id:"equipe", valor:"Só eu"}},
+      ajuda:"Ex.: eu fecho as vendas, a recepcionista responde o WhatsApp e agenda.", soSe:{id:"equipe", valor:["2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"], semPergunta:true}},
     {id:"atendimento_tipo", grupo:"Seu atendimento", tipo:"escolha", q:"Como é o atendimento dos clientes hoje?",
       ops:["Totalmente manual, a gente responde tudo","Parte automático, parte manual","Quase tudo automático"]},
     {id:"automacao", grupo:"Seu atendimento", tipo:"longo", q:"Como funciona a sua automação e que ferramenta você usa?",
-      ajuda:"Ex.: mensagem automática no WhatsApp Business, robô de atendimento, resposta automática no Instagram.", pulaSe:{id:"atendimento_tipo", valor:"Totalmente manual, a gente responde tudo"}},
+      ajuda:"Ex.: mensagem automática no WhatsApp Business, robô de atendimento, resposta automática no Instagram.", soSe:{id:"atendimento_tipo", valor:["Parte automático, parte manual","Quase tudo automático"], semPergunta:true}},
     {id:"ferramentas_ia", grupo:"Seu atendimento", tipo:"longo", q:"Você usa alguma ferramenta de inteligência artificial na empresa? Qual, e pra quê?",
       ajuda:"Ex.: ChatGPT pra escrever posts, Canva com IA pra artes, robô no WhatsApp. Se não usa, escreve que não usa."},
 
@@ -258,5 +259,6 @@ window.DIAG = {
   // Form Reunião Completo (/diagnostico/completo/): a página principal (20 dias grátis) já manda
   // empresa, o que vende, objetivo, faturamento, base de contatos, canais, tráfego pago, gasto e meta.
   DIAG.perguntasCompleto = tira(["negocio","whatsapp","prioridade","faturamento","lista","origem","anuncio","investimento","vender_agora","meta","ano_passado"])
-    .map(p => p.grupo === "A Black Friday" ? Object.assign({}, p, {grupo:"Pra começar"}) : p);
+    // aqui a pergunta de anúncio não aparece (vem da página), então a ajuda cobre quem nunca fez
+    .map(p => p.id === "anuncio_exp" ? Object.assign({}, p, {ajuda: p.ajuda + " Se nunca fez, é só escrever que nunca fez."}) : p);
 })();
