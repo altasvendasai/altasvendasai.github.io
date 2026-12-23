@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
 // TIPO "varias": a pessoa marca quantas opções quiser (outro:true abre campo livre).
+// sozinha:"Não uso nenhuma" = opção que não combina com as outras: marcar ela desmarca o resto, e vice-versa.
 // A resposta vai como texto, com as opções separadas por " · ".
 // ═══════════════════════════════════════════════════════════════
 window.VARIAS = (function(){
@@ -29,7 +30,9 @@ window.VARIAS = (function(){
     const guarda = () => { st.r[p.id] = bots.filter(on).map(b => b.dataset.v === "__outro" ? out.value.trim() : b.dataset.v).filter(Boolean).join(SEP); salvar(); };
     bots.forEach(b => b.onclick = () => {
       b.setAttribute("aria-checked", String(!on(b)));
-      if(b.dataset.v === "__outro"){ out.hidden = !on(b); if(on(b)) out.focus(); }
+      if(p.sozinha && on(b)) bots.forEach(x => { if(x !== b && (b.dataset.v === p.sozinha || x.dataset.v === p.sozinha)) x.setAttribute("aria-checked", "false"); });
+      if(out) out.hidden = !bots.some(x => x.dataset.v === "__outro" && on(x));
+      if(b.dataset.v === "__outro" && on(b)) out.focus();
       document.getElementById("erro").textContent = ""; guarda(); });
     if(out) out.addEventListener("input", guarda);
   }
