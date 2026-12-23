@@ -4,235 +4,294 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Falcon · Altas Vendas</title>
-<meta name="description" content="Clientes, agenda, vendas, dinheiro e rotina em um lugar só.">
+<meta name="description" content="Clientes, vendas, dinheiro e bons hábitos em um lugar só.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0A1411">
-<meta property="og:title" content="Sua empresa inteira na palma da mão">
-<meta property="og:description" content="Clientes, agenda, vendas, dinheiro e rotina em um lugar só.">
+<meta name="theme-color" content="#F5F7F6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../ferramenta/estilo.css?v=1">
+<style>
+:root{--s1:-4px 5px 3px rgba(12,66,42,.2),-8px 10px 14px -4px rgba(12,66,42,.3);--s2:-6px 8px 4px rgba(12,40,28,.26),-12px 16px 20px -6px rgba(12,40,28,.38);--sb:-3px 4px 3px rgba(20,83,45,.38),-6px 8px 12px -3px rgba(20,83,45,.36)}
+html{scroll-behavior:smooth;scroll-padding-top:88px}main{display:block;overflow-x:clip}
+section.wrap{padding-top:80px}
+.lead,.card p,.faq p,.opcao span,.mais p{color:#26332E;font-weight:500}.lead b{color:var(--texto);font-weight:700}.selo{color:#44514B;font-weight:500}.lista li{font-weight:500}
+.pilula{position:sticky;top:12px;z-index:40;margin:12px auto 0;width:calc(100% - 24px);max-width:1000px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid #C9DDD2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--s1)}
+.pilula .logo small{display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:#44514B}.pilula .btn{font-size:14px;line-height:20px;padding:12px 16px}
+.btn{border-radius:999px}.btn-principal,.btn-claro{box-shadow:var(--sb)}.btn-principal:active{transform:translate(-2px,3px) scale(.98);box-shadow:-1px 1px 2px rgba(20,83,45,.38)}.btn-claro{background:#fff;color:var(--texto);border:1px solid #C9DDD2}
+.card,.faq details,.opcao,.card.realce{box-shadow:var(--s1)}.card.realce{border-color:#A9DCBF}
+.topo-novo{display:grid;gap:40px;align-items:center;padding-top:40px;padding-bottom:48px}.topo-novo h1{font-size:36px;line-height:40px;letter-spacing:-.5px;text-wrap:balance;margin-bottom:16px}.topo-novo .lead{margin-bottom:24px}
+@media (min-width:860px){.topo-novo{grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:56px}.topo-novo h1{font-size:60px;line-height:1}}
+.hero-fone{text-align:center}.hero-fone button{margin-top:24px;font:600 12px/16px Manrope,sans-serif;color:#44514B;background:none;border:1px solid #C9DDD2;border-radius:999px;padding:8px 12px;cursor:pointer}
+/* cinturão de rolagem */
+.cinta{display:flex;overflow:hidden;background:var(--escuro);color:#EAF3EF;padding:16px 0;box-shadow:var(--s1)}.cinta ul{display:flex;flex:none;gap:32px;margin:0;padding:0 32px 0 0;list-style:none;animation:cinta 40s linear infinite}.cinta li{white-space:nowrap;font-weight:600;font-size:18px;line-height:24px;display:flex;align-items:center;gap:32px}.cinta li::after{content:"";width:8px;height:8px;border-radius:4px;background:var(--vivo)}
+.cinta.volta{background:none;color:var(--texto);box-shadow:none;padding:8px 0 24px}.cinta.volta ul{gap:12px;padding-right:12px;animation-direction:reverse}.cinta.volta li{background:#fff;border:1px solid #C9DDD2;border-radius:999px;padding:12px 24px;box-shadow:var(--s1);font-size:16px}.cinta.volta li::after{display:none}.cinta:hover ul{animation-play-state:paused}
+@keyframes cinta{to{transform:translateX(-100%)}}
+.vem{padding-top:80px;overflow:hidden}.vem .wrap{margin-bottom:8px}
+/* a bagunça se organiza */
+.bagunca{list-style:none;margin:32px 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.bagunca li{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:16px;box-shadow:var(--s1);font-size:24px;line-height:32px;transition:transform 1.1s 500ms var(--curva)}.bagunca b{display:block;font-size:16px;line-height:24px;text-wrap:balance}
+.bagunca li:nth-child(1){transform:translate(16px,40px) rotate(-9deg)}.bagunca li:nth-child(2){transform:translate(-12px,-16px) rotate(6deg)}.bagunca li:nth-child(3){transform:translate(-24px,48px) rotate(11deg)}.bagunca li:nth-child(4){transform:translate(24px,-24px) rotate(8deg)}.bagunca li:nth-child(5){transform:translate(8px,24px) rotate(-7deg)}.bagunca li:nth-child(6){transform:translate(-16px,-40px) rotate(-12deg)}
+.on .bagunca li{transform:none}@media (max-width:640px){.bagunca{grid-template-columns:1fr 1fr;gap:12px}.bagunca li{padding:12px}.bagunca b{font-size:14px;line-height:20px}}
+/* telas com setas dos lados */
+.carro-box{position:relative;margin-top:16px}.carro{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 24px 32px;scrollbar-width:none;overscroll-behavior-x:contain}.carro::-webkit-scrollbar{display:none}.carro figure{flex:0 0 272px;margin:0;scroll-snap-align:center}.carro figcaption{margin-top:24px;font-size:14px;line-height:20px;font-weight:500;color:#26332E}.carro figcaption b{display:block;font-size:16px;line-height:24px;color:var(--texto)}
+.seta{position:absolute;top:268px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #C9DDD2;background:rgba(255,255,255,.9);box-shadow:var(--s1);font:600 24px/1 Manrope,sans-serif;color:var(--texto);cursor:pointer;transition:transform 300ms var(--curva)}.seta:active{transform:scale(.94)}.esq{left:-8px}.dir{right:-8px}@media (min-width:1160px){.esq{left:-64px}.dir{right:-64px}}@media (max-width:640px){.carro{padding-inline:calc(50% - 136px)}}
+.seta:focus-visible,.hero-fone button:focus-visible,.carro:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+/* quem criou */
+.quem{display:grid;gap:32px;align-items:center}.quem img{width:100%;max-width:320px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:24px;box-shadow:var(--s2);margin-left:8px}.quem{grid-template-columns:minmax(0,1fr)}@media (min-width:860px){.quem{grid-template-columns:320px minmax(0,1fr);gap:56px}}
+.link-in{display:inline-block;margin-top:16px;font-weight:700;color:#0E6B39}
+.quem>*{min-width:0}.moral{grid-column:1/-1}.moral h3{font-size:24px;line-height:32px;margin-bottom:12px;text-wrap:balance}.feitos{list-style:none;padding:0;margin:24px 0;display:grid;gap:16px}@media (min-width:860px){.feitos{grid-template-columns:1fr 1.4fr 1.6fr}}
+.feitos li{background:#fff;border:1px solid #C9DDD2;border-radius:16px;padding:24px;box-shadow:var(--s1)}.feitos b{display:block;font-size:20px;line-height:28px;margin-bottom:4px;text-wrap:balance}.feitos .num{font-size:48px;line-height:1;color:#0E6B39}.feitos span{font-weight:500;color:#26332E}.amante{font-size:18px;line-height:28px;font-weight:500;margin:0 0 32px}
+.estante{list-style:none;margin:16px 0 0;padding:32px 0 0;display:flex;align-items:flex-end;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:8px solid #0B5D33}.estante::-webkit-scrollbar{display:none}
+.estante li{writing-mode:vertical-rl;transform:translateY(-32px);opacity:0;display:grid;place-items:center;text-align:center;flex:1 0 88px;padding:16px 0;border-radius:4px 4px 0 0;color:#fff;font-size:16px;line-height:28px;letter-spacing:.03em;font-weight:600;text-wrap:balance;transition:transform 700ms var(--curva),opacity 500ms var(--curva)}
+.estante li:nth-child(1){height:288px;background:#0E6B39}.estante li:nth-child(2){height:304px;background:#B45309}.estante li:nth-child(3){height:320px;background:#1E4E79}.estante li:nth-child(4){height:296px;background:#101614}.estante li:nth-child(5){height:280px;background:#6B21A8}.estante li:nth-child(6){height:272px;background:#0F766E}.estante li:nth-child(7){height:336px;background:#9F1D2D}.estante li:nth-child(8){height:352px;background:#7F1624}.estante li:nth-child(9){height:336px;background:#9F1D2D}
+.on .estante li{transform:none;opacity:1}.on .estante li:nth-child(1){transition-delay:120ms}.on .estante li:nth-child(2){transition-delay:240ms}.on .estante li:nth-child(3){transition-delay:360ms}.on .estante li:nth-child(4){transition-delay:480ms}.on .estante li:nth-child(5){transition-delay:600ms}.on .estante li:nth-child(6){transition-delay:720ms}.on .estante li:nth-child(7){transition-delay:840ms}.on .estante li:nth-child(8){transition-delay:960ms}.on .estante li:nth-child(9){transition-delay:1080ms}
+.mais summary{cursor:pointer;font-weight:700;color:#0E6B39;padding:8px 0}.mais p{font-size:16px;line-height:24px}
+/* quatro passos: a linha enche */
+.linha4{list-style:none;margin:32px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}.linha4::before,.linha4::after{content:"";position:absolute;left:24px;right:20%;top:22px;height:4px;border-radius:4px;background:#D5E4DB}.linha4::after{background:var(--vivo);transform:scaleX(0);transform-origin:left;transition:transform 2.2s 300ms var(--curva)}.on .linha4::after{transform:none}
+.linha4 i{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--vivo);color:#06231A;font-style:normal;font-weight:700;box-shadow:var(--sb);margin-bottom:12px}.linha4 b{display:block;font-size:18px;line-height:28px}.linha4 span{font-size:14px;line-height:20px;font-weight:500;color:#26332E}
+@media (max-width:640px){.linha4{grid-template-columns:1fr;gap:24px}.linha4 li{padding-left:64px;position:relative}.linha4 i{position:absolute;left:0;top:0}.linha4::before,.linha4::after{left:22px;right:auto;top:24px;bottom:48px;width:4px;height:auto}.linha4::after{transform:scaleY(0);transform-origin:top}}
+/* castelo que se constrói */
+.castelo-sec,.ia-sec{display:grid;gap:40px;align-items:center}@media (min-width:860px){.castelo-sec,.ia-sec{grid-template-columns:1fr 1fr;gap:64px}}
+.castelo{max-width:400px;width:100%;margin:0 auto;padding-left:8px;text-align:center}.andar{margin:0 auto 4px;border-radius:8px;padding:24px 12px;color:#fff;box-shadow:var(--s2)}.andar b{display:block;font-size:18px;line-height:28px}.andar span{font-size:14px;line-height:20px}.a1{background:#0B5D33;width:100%}.a2{background:#0E6B39;width:86%}.a3{background:#0D7A40;width:72%}.ameias{display:flex;justify-content:space-between;width:72%;margin:0 auto}.ameias i{width:14%;height:24px;background:#0D7A40;border-radius:4px 4px 0 0}
+.castelo>*{opacity:0;transform:translateY(-48px);transition:opacity 600ms var(--curva),transform 800ms var(--curva)}.on .castelo>*{opacity:1;transform:none}.on .a1{transition-delay:300ms}.on .a2{transition-delay:900ms}.on .a3{transition-delay:1500ms}.on .ameias{transition-delay:2000ms}
+/* conversa da IA */
+.conversa{background:#E3EFE8;border:1px solid #C9DDD2;border-radius:24px;padding:24px 16px;box-shadow:var(--s2);display:flex;flex-direction:column;gap:12px;margin-left:8px}.conversa p{margin:0;padding:12px 16px;border-radius:16px;max-width:84%;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity 500ms var(--curva),transform 500ms var(--curva)}.conversa .hora{align-self:center;font-size:12px;line-height:16px;padding:4px 12px;background:#fff}.cli{background:#fff}.ia{background:#C6F2D5;align-self:flex-end}.on .conversa p{opacity:1;transform:none}.on .conversa p:nth-child(2){transition-delay:500ms}.on .conversa p:nth-child(3){transition-delay:1500ms}.on .conversa p:nth-child(4){transition-delay:2600ms}.on .conversa p:nth-child(5){transition-delay:3600ms}
+@media (max-width:859px){.ia-sec>div:last-child{order:-1}}
+/* planos */
+.opcoes.duas{gap:16px}@media (min-width:860px){.opcoes.duas{grid-template-columns:1fr 1fr}}.oferta h3{font-size:20px}.regra{font-size:14px!important;line-height:20px!important}
+.tempo-linha[hidden]{display:none!important}.tempo-linha{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}.tempo-linha::before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:4px;background:#A9DCBF}.tempo-linha li{position:relative;text-align:center;padding-top:32px;font-size:14px;line-height:20px;font-weight:500}.tempo-linha li::before{content:"";position:absolute;top:0;left:50%;margin-left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--verde)}.tempo-linha .presente::before{content:"🎁";border:0;background:none;font-size:22px;line-height:26px}.tempo-linha b{display:block;font-size:16px;line-height:24px}.tempo-linha .presente b{color:#0B5D33}
+.btn-cheio{margin-top:32px;padding:16px;font-size:18px}.centro{text-align:center}.tudo{margin-top:16px;text-align:center}.tudo .grade{text-align:left}
+.parceiro{display:grid;gap:16px;align-items:center}@media (min-width:860px){.parceiro{grid-template-columns:1fr auto;gap:40px}}.card.parceiro p{font-size:16px;line-height:24px}
+.fim{padding-bottom:80px!important}.wpp{box-shadow:var(--s1)}@media (max-width:420px){.wpp span{display:inline}.wpp{padding:4px 12px 4px 4px}.wpp svg{width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinta{overflow-x:auto}.cinta ul,.trilho .viva *{animation:none!important}.bagunca li,.castelo>*,.conversa p,.estante li{transform:none!important;opacity:1!important;transition:none!important}}
+
+.fone{width:272px;height:552px;margin:0 auto;border-radius:40px;padding:8px;background:#101614;box-shadow:var(--s2)}
+.fone-tela{position:relative;height:100%;border-radius:32px;overflow:hidden;background:#080c16}
+.trilho{display:flex;height:100%;transition:transform 700ms var(--curva)}
+.t{position:relative;flex:0 0 100%;width:100%;height:100%;overflow:hidden;color:#eef1f8;font-size:12px;line-height:16px;font-weight:500;text-align:left}
+.t::before{content:"09:41";position:relative;z-index:3;display:block;height:24px;background:#7c3aed;color:#fff;font-size:11px;line-height:24px;padding-left:20px}
+.t b{font-weight:700}.t small{display:block;font-size:11px;line-height:15px;color:#a0a9c4}.t i,.t em,.t u,.t s{font-style:normal;text-decoration:none}.t p{margin:0;color:inherit}
+.t-top{position:relative;z-index:2;display:flex;align-items:center;gap:8px;background:#141a2e;padding:12px;font-size:14px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.t-v{width:24px;height:24px;border-radius:50%;background:#252d4c;display:grid;place-items:center}
+.l-h{display:flex;justify-content:space-between;padding:0 12px 8px;font-size:13px}.l-h span{color:#a0a9c4}
+.l-c{position:relative;margin:0 12px 8px;background:#141a2e;border:1px solid rgba(255,255,255,.07);border-left:4px solid #64748b;border-radius:12px;padding:8px 12px}.l-c>i{position:absolute;right:12px;top:8px}.l-c p{margin:4px 0 8px;font-weight:700}.l-c>div{display:flex;gap:8px;font-weight:700;font-size:11px}.l-c u{background:#16a34a;border-radius:8px;padding:8px;flex:1;text-align:center}.l-c s{border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:8px}
+.t-ab{display:grid;grid-template-columns:1fr 1fr;margin:0 12px 8px;background:#141a2e;border-radius:12px;padding:4px;text-align:center}.t-ab>*{padding:8px;border-radius:8px}.t-ab b{background:#7c3aed}
+.f-c{margin:0 12px 8px;background:#121318;border:1px solid rgba(245,158,11,.5);border-left:4px solid #f59e0b;border-radius:12px;padding:12px}.f-t{display:flex;justify-content:space-between;align-items:center}.f-t span{text-align:right;color:#a0a9c4;font-size:11px}.f-t strong{display:block;color:#22c55e;font-size:14px}
+.g{display:flex;justify-content:space-between;align-items:flex-end;margin:12px 0}.g-c{width:64px;text-align:center;padding:8px 4px;border:1px solid transparent;border-radius:8px}.g-c.on{border-color:#7c3aed;background:rgba(124,58,237,.16)}.g-c>div{height:88px;display:flex;gap:4px;align-items:flex-end;justify-content:center}.g-c i{width:16px;background:#4ade80;border-radius:4px 4px 0 0;transform-origin:bottom}.g-c .v{background:#f87171}.t .g-c small{font-size:10px;line-height:12px;margin-top:4px}
+.f-l{display:flex;justify-content:space-between;margin-bottom:4px}.ok{color:#22c55e}.no{color:#f87171}.f-reg{position:absolute;left:0;right:0;bottom:0;background:#141a2e;border-top:2px solid #f59e0b;border-radius:16px 16px 0 0;padding:16px;font-weight:700;font-size:14px;text-align:center}
+.k-ab{display:flex;gap:8px;padding:0 12px 8px;white-space:nowrap}.k-ab>*{padding:8px 12px;border-radius:8px;background:#141a2e;border-left:4px solid #db2777}.k-ab b{background:#facc15;color:#1a1a1a;border:0}.k-ab span+span{border-color:#16a34a}
+.k-pt{display:flex;gap:4px;justify-content:center;margin-bottom:8px}.k-pt i{width:4px;height:4px;border-radius:50%;background:#4b5573}.k-pt .on{background:#fff}
+.k-col{margin:0 12px;background:#141a2e;border-radius:12px;padding:12px 8px 8px}.k-c{position:relative;border-radius:12px;padding:12px;margin-bottom:8px;color:#fff}.k-c span{display:inline-block;background:rgba(0,0,0,.28);border-radius:8px;padding:0 8px;font-weight:700;font-size:11px}.k-c i{position:absolute;right:12px;top:8px;color:#facc15;font-size:16px}.k-c b{display:block;margin:4px 0;font-size:13px}.t .k-c small{color:#fff}
+.h-c{display:flex;gap:12px;align-items:center;margin:0 12px 8px;background:#141a2e;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px}.h-c>i{width:36px;height:36px;flex:none;border-radius:8px;background:#2c2b4d;display:grid;place-items:center;font-size:20px}.h-c>div{flex:1}.h-c b{font-size:13px}
+.c-n{padding:0 12px 8px;font-size:14px}.c-w{margin:0 12px 8px;background:#25d366;color:#fff;border-radius:8px;padding:8px;text-align:center;font-weight:700;color:#06231A}.c-b{margin:0 12px 8px;background:#141a2e;border-radius:8px;padding:8px;text-align:center;color:#b9a3ff;font-weight:700}.c-h{display:block;padding:8px 12px;font-size:13px}
+.c-p{margin:0 12px 8px;background:#141a2e;border-left:4px solid #7c3aed;border-radius:12px;padding:12px}.bar{height:4px;border-radius:4px;background:#252d4c;margin:8px 0}.bar i{display:block;width:40%;height:100%;background:#7c3aed;border-radius:4px;transform-origin:left}.t .c-p small b{color:#fff}.c-q{display:flex;gap:8px;margin:0 12px}.c-q span{flex:1;background:#141a2e;border-radius:12px;padding:8px 12px;font-size:14px}
+.r{padding:12px 12px 72px}.r-s{background:#1b1a31;border-radius:12px;text-align:center;padding:8px;margin-bottom:8px}.r-dia{display:flex;gap:8px;align-items:center;background:#141a2e;border-left:4px solid;border-radius:12px;padding:12px;margin-bottom:8px}.r-dia strong{margin-left:auto;color:#22c55e}
+.r-hoje{background:#1c2640;border:1px solid #60a5fa;border-left-width:4px;border-radius:12px 12px 0 0;padding:12px;display:flex;gap:8px;align-items:center}.r-hoje em{background:#7c3aed;border-radius:8px;padding:0 8px;font-size:11px;font-weight:700}.r-b{background:#1a1e36;padding:12px 8px;margin-bottom:8px;border-radius:0 0 12px 12px}
+.r-t{display:flex;gap:8px;align-items:center;background:#10152a;border-radius:12px;padding:8px;margin-top:8px}.r-t>i{width:28px;height:28px;flex:none;border-radius:50%;background:#20284a;display:grid;place-items:center}.r-t em{background:#2c2b4d;color:#b9a3ff;border-radius:4px;padding:0 4px;font-weight:700;font-size:11px}.t .r-t small{font-weight:700;font-size:10px}.t .am{color:#facc15}.t .az{color:#60a5fa}.t .rx{color:#b9a3ff}.t .lj{color:#fb923c}.t .vd{color:#34d399}
+.t-menu{z-index:2;position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;background:#2b1d10;padding:8px;font-size:10px;line-height:14px;text-align:center;color:#d9c08a}.t-menu b{background:#0b0b0d;border:2px solid #e2bd5c;border-radius:12px;padding:8px 12px;margin-top:-24px;color:#f3d885;font-size:12px}
+.z{display:flex;flex-direction:column;gap:8px;padding:0 12px}.z p{background:#141a2e;border-radius:12px;padding:8px 12px;max-width:88%}.z .eu{align-self:flex-end;background:#7c3aed}.z u{display:block;background:#7c3aed;border-radius:8px;text-align:center;font-weight:700;padding:8px;margin-top:8px}
+/* a tela da vez ganha vida */
+.trilho .viva .rola{animation:rola 3s 500ms var(--curva) both}.trilho .viva .g-c i{animation:cresce 800ms 300ms var(--curva) both}.trilho .viva .bar i{animation:enche 900ms 400ms var(--curva) both}
+.trilho .viva :is(.l-c,.k-c,.z p){animation:sobe 500ms var(--curva) both}.trilho .viva :is(.l-c,.k-c):nth-child(3){animation-delay:150ms}.trilho .viva :is(.l-c,.k-c):nth-child(4){animation-delay:300ms}.trilho .viva .z p:nth-child(2){animation-delay:600ms}.trilho .viva .z p:nth-child(3){animation-delay:1300ms}.trilho .viva .z p:nth-child(4){animation-delay:1900ms}
+@keyframes rola{0%,20%{transform:none}100%{transform:translateY(-140px)}}@keyframes cresce{from{transform:scaleY(0)}}@keyframes enche{from{transform:scaleX(0)}}@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+.toque{position:absolute;left:50%;bottom:96px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:rgba(255,255,255,.4);opacity:0}.toque.on{animation:toque 700ms var(--curva)}@keyframes toque{40%{opacity:1}100%{opacity:0;transform:translateX(-72px)}}
+</style>
+<meta property="og:title" content="Pegue as rédeas da sua empresa de volta">
+<meta property="og:description" content="Clientes, vendas, dinheiro e bons hábitos organizados em um lugar só.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://altasvendasai.github.io/falcon/">
-<meta property="og:image" content="https://altasvendasai.github.io/falcon/previa.jpg?v=1">
+<meta property="og:image" content="https://altasvendasai.github.io/falcon/previa.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../ferramenta/estilo.css?v=1">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<!-- === BLOCO 1: TOPO === -->
-<header class="hero">
-  <div class="wrap">
-    <nav class="topo" aria-label="Principal">
-      <a class="logo" href="#" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></i>ALTAS VENDAS</a>
-      <a class="btn btn-pequeno" href="#planos">Ver os planos</a>
-    </nav>
-    <p class="eyebrow">Falcon · gestão da empresa e da rotina</p>
-    <h1>Sua empresa inteira na palma da mão.</h1>
-    <p class="sub">Clientes, agenda, vendas, dinheiro e rotina em um lugar só. Você para de procurar informação em caderno, planilha e conversa de WhatsApp, e passa a enxergar onde a venda trava.</p>
-    <div class="hero-acoes"><a class="btn btn-principal" href="#planos">Quero otimizar e automatizar minhas vendas</a></div>
+<nav class="pilula" aria-label="Principal"><a class="logo" href="#" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></i><span>ALTAS VENDAS<small>Gestão e Automação</small></span></a><a class="btn btn-principal" href="#planos">Ver os planos</a></nav>
+<header class="wrap topo-novo">
+  <div>
+    <h1>Pegue as rédeas da sua empresa de volta.</h1>
+    <p class="lead">Clientes, vendas, dinheiro e bons hábitos organizados em um lugar só. Você enxerga onde a venda trava, decide com clareza e sabe o que fazer hoje.</p>
+    <a class="btn btn-principal" href="#planos">Quero otimizar e automatizar minhas vendas</a>
+    <p class="selo">7 dias de garantia · sem fidelidade</p>
   </div>
+  <div class="hero-fone"><div role="img" aria-label="Celular navegando pelas telas do Falcon"><div class="fone"><div class="fone-tela"><div class="trilho" id="trilho" aria-hidden="true"><div class="t viva"><div class="t-top"><span class="t-v">←</span>🧭 Gestão de Leads</div><div class="l-h"><b>🌱 Lead</b><span>4 · 🔔 3</span></div><div class="l-c"><b>Marina Alves</b><i>🔔</i><small>📝 Fez a triagem</small><p>💬 Chamar pra agendar</p><div><u>💬 Mandar mensagem</u><s>✓ Já chamei</s></div></div><div class="l-c"><b>Rafael Costa</b><i>🔔</i><small>📣 Veio do anúncio</small><p>💬 Responder o preço</p><div><u>💬 Mandar mensagem</u><s>✓ Já chamei</s></div></div><div class="l-c"><b>Joana Lima</b><i>🔔</i><small>📝 Fez a triagem</small><p>💬 Chamar pra agendar</p><div><u>💬 Mandar mensagem</u><s>✓ Já chamei</s></div></div></div><div class="t"><div class="t-top"><span class="t-v">←</span>📊 Controle financeiro</div><div class="t-ab"><b>Semana</b><span>Mês</span></div><div class="f-c"><div class="f-t"><b>Ganhos e gastos</b><span>Sobrou<strong>+R$ 835,00</strong></span></div><div class="g"><div class="g-c "><div><i style="height:74px"></i><i class="v" style="height:54px"></i></div><small>7/12 a 13/12</small></div><div class="g-c "><div><i style="height:40px"></i><i class="v" style="height:50px"></i></div><small>14/12 a 20/12</small></div><div class="g-c on"><div><i style="height:82px"></i><i class="v" style="height:46px"></i></div><small>21/12 a 27/12</small></div></div><div class="f-l"><span>Ganhos <b class="ok">R$ 2.480</b></span><span>Gastos <b class="no">R$ 1.345</b></span></div><small>🐷 Guardou na reserva <b>R$ 300,00</b></small></div><div class="f-c f-t"><b>💰 Saldo nas contas</b><b>R$ 4.120</b></div><div class="f-reg">Registrar Transação</div></div><div class="t"><div class="t-top"><span class="t-v">←</span>📌 Kanban</div><div class="k-ab"><b>⭐ Afazeres do dia</b><span>Loja</span><span>Pessoal</span></div><div class="k-pt"><i></i><i class="on"></i><i></i></div><div class="k-col"><div class="l-h"><b>Fazendo</b><span>3</span></div><div class="k-c" style="background:#b91c1c"><span>Loja</span><i>★</i><b>Preparar a promoção de janeiro</b><small>começou seg 21/12</small></div><div class="k-c" style="background:#1d4ed8"><span>Site</span><i>★</i><b>Fotografar os produtos novos</b><small>começou ter 22/12</small></div><div class="k-c" style="background:#15803d"><span>Pessoal</span><i>★</i><b>Marcar o dentista</b><small>começou qua 23/12</small></div></div></div><div class="t"><div class="t-top"><span class="t-v">←</span>🛍️ Minha loja</div><div class="rola"><div class="h-c"><i>📣</i><div><b>Campanhas</b><small>Os anúncios e os contatos que chegaram</small></div></div><div class="h-c"><i>🧭</i><div><b>Gestão de Leads</b><small>4 a caminho, até virar cliente</small></div></div><div class="h-c"><i>👥</i><div><b>Clientes</b><small>32 clientes · 🔔 2 pra fazer</small></div>🔔</div><div class="h-c"><i>📅</i><div><b>Agenda Online</b><small>Seu link de agendamento e horários</small></div></div><div class="h-c"><i>💰</i><div><b>Financeiro</b><small>Vendas, custos e lucro do mês</small></div></div><div class="h-c"><i>📦</i><div><b>Produtos</b><small>O que você vende</small></div></div><div class="h-c"><i>🧰</i><div><b>Serviços</b><small>Duração, preço e custo</small></div></div></div></div><div class="t"><div class="t-top"><span class="t-v">←</span>👥 Clientes</div><div class="c-n"><b>Marina Alves</b><small>✅ Cliente · 2 atendimentos</small></div><div class="c-w">Chamar no WhatsApp</div><div class="c-b">✏️ Editar contato</div><div class="c-b">🎟️ Gerar cupom</div><b class="c-h">💰 Atendimento e pagamentos</b><div class="c-p"><b>Pacote de 5 sessões</b><div class="bar"><i></i></div><small><b>2 de 5</b> feitas · faltam <b>3</b></small></div><div class="c-q"><span><small>Total pago</small><b>R$ 450</b></span><span><small>Lucro</small><b>R$ 310</b></span></div></div><div class="t"><div class="rola r"><div class="r-s"><b>4ª semana · 21 Dez → 27 Dez</b><small>Use as setas pra trocar de semana</small></div><div class="r-dia" style="border-left-color:#a78bfa"><b>Segunda</b> <small>21 Dez</small><strong>89%</strong><small>17/19</small></div><div class="r-dia" style="border-left-color:#f472b6"><b>Terça</b> <small>22 Dez</small><strong>82%</strong><small>14/17</small></div><div class="r-hoje"><b>Quarta</b> <small>23 Dez</small><em>HOJE</em></div><div class="r-b"><b>🌅 Manhã</b><div class="r-t"><i>👍</i><div>🧘 <em>06:30</em> <b>Alongamento</b><small class="am">RITUAL MATINAL</small></div></div><div class="r-t"><i>👍</i><div>💧  <b>Hidratação</b><small class="az">HIDRATAÇÃO</small></div></div><div class="r-t"><i>👍</i><div>💼 <em>09:00</em> <b>Responder clientes</b><small class="rx">TRABALHO</small></div></div></div><div class="r-b"><b>☀️ Tarde</b><div class="r-t"><i>👎</i><div>🥗 <em>13:00</em> <b>Almoço</b><small class="lj">ALIMENTAÇÃO</small></div></div><div class="r-t"><i>👎</i><div>🏋️ <em>18:00</em> <b>Treino</b><small class="vd">SAÚDE</small></div></div></div></div><div class="t-menu"><span>⚙️<br>Ajustes</span><span>🏠<br>Home</span><b>🔮<br>Ritual</b><span>📊<br>Desempenho</span><span>🦅<br>Hunters</span></div></div><div class="t"><div class="t-top"><span class="t-v">←</span>🦅 Assistente</div><div class="z"><p class="eu">Quem eu atendo amanhã?</p><p>Amanhã você tem 2: <b>Marina</b> às 14h e <b>Rafael</b> às 16h.</p><p class="eu">Paguei 120 de luz</p><p>Gasto de <b>R$ 120,00</b> em luz, hoje. Confirma?<u>Confirmar</u></p></div></div></div><span class="toque" id="toque"></span></div></div></div><button type="button" id="fone-pausa" aria-pressed="false">Pausar</button></div>
 </header>
+<div class="cinta "><ul><li>Gestão de Leads</li><li>Agenda online</li><li>Controle financeiro</li><li>Kanban de tarefas</li><li>Ficha do cliente</li><li>Campanhas da Meta e do Google</li><li>Vendas e estoque</li><li>Assistente com IA</li><li>Mercado Pago</li><li>Atividade física</li><li>Desafios entre amigos</li><li>Comunidade</li></ul><ul aria-hidden="true"><li>Gestão de Leads</li><li>Agenda online</li><li>Controle financeiro</li><li>Kanban de tarefas</li><li>Ficha do cliente</li><li>Campanhas da Meta e do Google</li><li>Vendas e estoque</li><li>Assistente com IA</li><li>Mercado Pago</li><li>Atividade física</li><li>Desafios entre amigos</li><li>Comunidade</li></ul></div>
 
-<!-- === BLOCO 2: CONTEÚDO === -->
 <main id="conteudo">
 <section class="wrap revela">
-  <p class="eyebrow">Isso acontece com você?</p>
-  <h2>A empresa anda, mas a informação está espalhada.</h2>
-  <ul class="lista">
-    <li>O cliente pediu orçamento e ninguém voltou a falar com ele.</li>
-    <li>O dinheiro entra, mas no fim do mês você não sabe pra onde foi.</li>
-    <li>O dinheiro da empresa e o de casa se misturam.</li>
-    <li>O dia termina e o mais importante ficou pra amanhã.</li>
-    <li>Aquele compromisso importante que você esqueceu totalmente.</li>
+  <p class="eyebrow">Pra quem é? Pra quem vende serviço ou produto</p>
+  <h2>Você faz dinheiro. Mas vive atucanado.</h2>
+  <ul class="bagunca">
+    <li>💸<b>O dinheiro entra e some</b></li><li>💬<b>O cliente pediu preço e ficou sem resposta</b></li><li>📣<b>Pagou tráfego e agência, e não viu resultado</b></li>
+    <li>📓<b>Metade no caderno, metade na cabeça</b></li><li>📅<b>Esqueceu um compromisso importante</b></li><li>🏃<b>Se você para, a empresa para</b></li>
   </ul>
-  <p class="lead">Isso não é falta de esforço. É falta de um lugar só pra ver tudo.</p>
+  <div class="card realce"><p><b>A culpa não é sua. Ninguém decide bem no escuro.</b></p><p>Não adianta investir em marketing sem enxergar, etapa por etapa, onde a venda trava quando ela não acontece.</p></div>
 </section>
 
-<section class="wrap revela">
-  <p class="eyebrow">Clientes e vendas</p>
-  <h2>Veja onde cada cliente está e o que falta pra fechar</h2>
-  <div class="grade g3">
-    <div class="card"><h3>Kanban de vendas</h3><p>Do primeiro contato ao pós-venda, com quem precisa de retorno hoje.</p></div>
-    <div class="card"><h3>Ficha do cliente</h3><p>Contato e histórico de atendimentos.</p></div>
-    <div class="card"><h3>Agenda online</h3><p>Um link seu, com seus serviços e horários, onde o cliente marca sozinho.</p></div>
-    <div class="card"><h3>Vendas e estoque</h3><p>Registre a venda, e o estoque baixa junto. Veja também o que falta receber.</p></div>
-    <div class="card"><h3>Campanhas</h3><p>A gente conecta os seus anúncios da Meta e do Google, e você acompanha cada negócio em palavras simples, sem abrir o gerenciador de anúncios.</p></div>
+<section class="destaque"><p class="frase" id="frase">Organização traz clareza. Clareza traz melhores decisões. E as melhores decisões trazem os melhores resultados.</p></section>
+
+<section class="wrap revela" id="por-dentro">
+  <p class="eyebrow">O app por dentro</p>
+  <h2>O que estava espalhado agora tem lugar</h2>
+  <div class="carro-box"><button class="seta esq" type="button" data-v="-1" aria-label="Tela anterior">‹</button><div class="carro" id="carro" tabindex="0" role="region" aria-label="Telas do Falcon"><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="t-top"><span class="t-v">←</span>🧭 Gestão de Leads</div><div class="l-h"><b>🌱 Lead</b><span>4 · 🔔 3</span></div><div class="l-c"><b>Marina Alves</b><i>🔔</i><small>📝 Fez a triagem</small><p>💬 Chamar pra agendar</p><div><u>💬 Mandar mensagem</u><s>✓ Já chamei</s></div></div><div class="l-c"><b>Rafael Costa</b><i>🔔</i><small>📣 Veio do anúncio</small><p>💬 Responder o preço</p><div><u>💬 Mandar mensagem</u><s>✓ Já chamei</s></div></div><div class="l-c"><b>Joana Lima</b><i>🔔</i><small>📝 Fez a triagem</small><p>💬 Chamar pra agendar</p><div><u>💬 Mandar mensagem</u><s>✓ Já chamei</s></div></div></div></div></div><figcaption><b>Seus clientes, etapa por etapa</b>Quem chamar hoje e a mensagem pronta.</figcaption></figure><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="t-top"><span class="t-v">←</span>📊 Controle financeiro</div><div class="t-ab"><b>Semana</b><span>Mês</span></div><div class="f-c"><div class="f-t"><b>Ganhos e gastos</b><span>Sobrou<strong>+R$ 835,00</strong></span></div><div class="g"><div class="g-c "><div><i style="height:74px"></i><i class="v" style="height:54px"></i></div><small>7/12 a 13/12</small></div><div class="g-c "><div><i style="height:40px"></i><i class="v" style="height:50px"></i></div><small>14/12 a 20/12</small></div><div class="g-c on"><div><i style="height:82px"></i><i class="v" style="height:46px"></i></div><small>21/12 a 27/12</small></div></div><div class="f-l"><span>Ganhos <b class="ok">R$ 2.480</b></span><span>Gastos <b class="no">R$ 1.345</b></span></div><small>🐷 Guardou na reserva <b>R$ 300,00</b></small></div><div class="f-c f-t"><b>💰 Saldo nas contas</b><b>R$ 4.120</b></div><div class="f-reg">Registrar Transação</div></div></div></div><figcaption><b>Seu dinheiro na semana</b>O que entrou, o que saiu e o que sobrou.</figcaption></figure><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="t-top"><span class="t-v">←</span>📌 Kanban</div><div class="k-ab"><b>⭐ Afazeres do dia</b><span>Loja</span><span>Pessoal</span></div><div class="k-pt"><i></i><i class="on"></i><i></i></div><div class="k-col"><div class="l-h"><b>Fazendo</b><span>3</span></div><div class="k-c" style="background:#b91c1c"><span>Loja</span><i>★</i><b>Preparar a promoção de janeiro</b><small>começou seg 21/12</small></div><div class="k-c" style="background:#1d4ed8"><span>Site</span><i>★</i><b>Fotografar os produtos novos</b><small>começou ter 22/12</small></div><div class="k-c" style="background:#15803d"><span>Pessoal</span><i>★</i><b>Marcar o dentista</b><small>começou qua 23/12</small></div></div></div></div></div><figcaption><b>A fazer, fazendo e feito</b>O que está parado aparece na hora.</figcaption></figure><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="t-top"><span class="t-v">←</span>🛍️ Minha loja</div><div class="rola"><div class="h-c"><i>📣</i><div><b>Campanhas</b><small>Os anúncios e os contatos que chegaram</small></div></div><div class="h-c"><i>🧭</i><div><b>Gestão de Leads</b><small>4 a caminho, até virar cliente</small></div></div><div class="h-c"><i>👥</i><div><b>Clientes</b><small>32 clientes · 🔔 2 pra fazer</small></div>🔔</div><div class="h-c"><i>📅</i><div><b>Agenda Online</b><small>Seu link de agendamento e horários</small></div></div><div class="h-c"><i>💰</i><div><b>Financeiro</b><small>Vendas, custos e lucro do mês</small></div></div><div class="h-c"><i>📦</i><div><b>Produtos</b><small>O que você vende</small></div></div><div class="h-c"><i>🧰</i><div><b>Serviços</b><small>Duração, preço e custo</small></div></div></div></div></div></div><figcaption><b>Tudo de cada negócio</b>Campanhas, clientes, agenda, produtos e lucro.</figcaption></figure><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="t-top"><span class="t-v">←</span>👥 Clientes</div><div class="c-n"><b>Marina Alves</b><small>✅ Cliente · 2 atendimentos</small></div><div class="c-w">Chamar no WhatsApp</div><div class="c-b">✏️ Editar contato</div><div class="c-b">🎟️ Gerar cupom</div><b class="c-h">💰 Atendimento e pagamentos</b><div class="c-p"><b>Pacote de 5 sessões</b><div class="bar"><i></i></div><small><b>2 de 5</b> feitas · faltam <b>3</b></small></div><div class="c-q"><span><small>Total pago</small><b>R$ 450</b></span><span><small>Lucro</small><b>R$ 310</b></span></div></div></div></div><figcaption><b>A ficha do cliente</b>Contato, compras, pagamentos e histórico.</figcaption></figure><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="rola r"><div class="r-s"><b>4ª semana · 21 Dez → 27 Dez</b><small>Use as setas pra trocar de semana</small></div><div class="r-dia" style="border-left-color:#a78bfa"><b>Segunda</b> <small>21 Dez</small><strong>89%</strong><small>17/19</small></div><div class="r-dia" style="border-left-color:#f472b6"><b>Terça</b> <small>22 Dez</small><strong>82%</strong><small>14/17</small></div><div class="r-hoje"><b>Quarta</b> <small>23 Dez</small><em>HOJE</em></div><div class="r-b"><b>🌅 Manhã</b><div class="r-t"><i>👍</i><div>🧘 <em>06:30</em> <b>Alongamento</b><small class="am">RITUAL MATINAL</small></div></div><div class="r-t"><i>👍</i><div>💧  <b>Hidratação</b><small class="az">HIDRATAÇÃO</small></div></div><div class="r-t"><i>👍</i><div>💼 <em>09:00</em> <b>Responder clientes</b><small class="rx">TRABALHO</small></div></div></div><div class="r-b"><b>☀️ Tarde</b><div class="r-t"><i>👎</i><div>🥗 <em>13:00</em> <b>Almoço</b><small class="lj">ALIMENTAÇÃO</small></div></div><div class="r-t"><i>👎</i><div>🏋️ <em>18:00</em> <b>Treino</b><small class="vd">SAÚDE</small></div></div></div></div><div class="t-menu"><span>⚙️<br>Ajustes</span><span>🏠<br>Home</span><b>🔮<br>Ritual</b><span>📊<br>Desempenho</span><span>🦅<br>Hunters</span></div></div></div></div><figcaption><b>Sua rotina e seus hábitos</b>O dia inteiro organizado, tanto no profissional quanto no pessoal.</figcaption></figure><figure><div class="fone"><div class="fone-tela"><div class=t aria-hidden=true><div class="t-top"><span class="t-v">←</span>🦅 Assistente</div><div class="z"><p class="eu">Quem eu atendo amanhã?</p><p>Amanhã você tem 2: <b>Marina</b> às 14h e <b>Rafael</b> às 16h.</p><p class="eu">Paguei 120 de luz</p><p>Gasto de <b>R$ 120,00</b> em luz, hoje. Confirma?<u>Confirmar</u></p></div></div></div></div><figcaption><b>Pergunte do seu jeito</b>O assistente responde ou registra pra você.</figcaption></figure></div><button class="seta dir" type="button" data-v="1" aria-label="Próxima tela">›</button></div>
+  <p class="selo">Telas do app com dados de exemplo.</p>
+</section>
+
+<section class="wrap revela quem">
+  <img src="../img/elton.jpg" alt="Elton Longaray, criador do Falcon" width="637" height="960">
+  <div>
+    <p class="eyebrow">Quem criou o Falcon</p>
+    <h2>Eu trabalhava 14 horas por dia e não sabia pra onde o dinheiro ia</h2>
+    <p class="lead">Sou o Elton Longaray. Na hora de declarar o imposto de renda, fiquei chocado: <b>eu não fazia ideia de onde tinha ido mais da metade do que movimentei.</b></p>
+    <p class="lead">Criei o Falcon pra mim. Hoje todo dinheiro que entra tem destino, e eu sou o meu próprio banco: quando preciso, empresto da minha reserva.</p>
+    <details class="mais"><summary>Ler a história inteira</summary>
+      <p>Eu vivia correndo atrás pra pagar as contas e o cartão de crédito. No fim de semana e no fim do ano, gastava sem controle. Depois, corria atrás do prejuízo. Quando o meu cachorro, o Pitter, foi atropelado, precisei fazer uma vaquinha com os amigos.</p>
+      <p>Tentei caderno e planilha, mas ficava tudo espalhado. Entendi que mais importante do que registrar é saber como organizar. Então juntei o que aprendi em 9 anos de vendas, marketing e comunicação e em 1 ano de planejamento financeiro.</p>
+      <p>Parei de perder tempo anotando, procurando e calculando. Dinheiro sem destino e sem acompanhar bem de perto é como areia: escorre pelos dedos.</p>
+    </details>
+    <a class="link-in" href="https://www.linkedin.com/in/elton-longaray-8533aa248" target="_blank" rel="noopener">Ver meu LinkedIn</a>
+  </div>
+  <div class="moral">
+    <h3>Quem vive de vendas, estuda gente e constrói tecnologia</h3>
+    <p class="lead">Não montei o Falcon lendo sobre o problema. Eu vivi o problema, estudei pra resolver e construí a solução.</p>
+    <ul class="feitos">
+      <li><b class="num">9 anos</b><span>de experiência em vendas</span></li>
+      <li><b>Inteligência Artificial e Machine Learning</b><span>Cursando na FIAP, a maior faculdade de tecnologia do Brasil</span></li>
+      <li><b>Dale Carnegie Course</b><span>Formado no curso internacional mais avançado de comunicação, liderança e inteligência emocional</span></li>
+    </ul>
+    <p class="amante">Amante de <b>tecnologia</b>, <b>filosofia</b>, <b>psicanálise</b>, <b>neurociência</b> e <b>neuromarketing</b>.</p>
+    <p class="eyebrow">Livros que me direcionam</p>
+    <ul class="estante" tabindex="0" aria-label="Livros que me direcionam"><li>O Princípio 80/20</li><li>O Milagre da Manhã</li><li>As Coisas que Você Só Vê Quando Desacelera</li><li>Quem Pensa Enriquece</li><li>Pai Rico, Pai Pobre</li><li>Picos e Vales</li><li>Como Fazer Amigos e Influenciar Pessoas</li><li>Como Falar em Público e Influenciar Pessoas no Mundo dos Negócios</li><li>Como Evitar Preocupações e Começar a Viver</li></ul>
   </div>
 </section>
 
 <section class="wrap revela">
-  <p class="eyebrow">Dinheiro</p>
-  <h2>O da empresa e o seu, sem misturar</h2>
-  <div class="grade g2">
-    <div class="card"><h3>Controle por negócio</h3><p>O que entrou, o que saiu e quanto sobrou.</p></div>
-    <div class="card"><h3>Financeiro pessoal</h3><p>Contas da casa, cofrinhos e quanto dá pra guardar, no mesmo lugar.</p></div>
-    <div class="card"><h3>Aportes</h3><p>Colocou dinheiro seu na empresa? Fica registrado quanto ela te deve.</p></div>
-    <div class="card"><h3>Integração com o Mercado Pago</h3><p>Seus gastos e ganhos são registrados automaticamente, sem você perder tempo anotando um por um. Pra isso, o Falcon apenas visualiza as suas transações: ele não movimenta o seu dinheiro.</p></div>
+  <p class="eyebrow">Como funciona</p>
+  <h2>Quatro passos pra sair do improviso</h2>
+  <ol class="linha4">
+    <li><i>1</i><b>Organização</b><span>Traga tudo pra dentro do Falcon.</span></li>
+    <li><i>2</i><b>Clareza</b><span>Veja quem espera retorno e onde a venda trava.</span></li>
+    <li><i>3</i><b>Decisão</b><span>Saiba exatamente onde agir.</span></li>
+    <li><i>4</i><b>Ação</b><span>A fazer, fazendo e feito.</span></li>
+  </ol>
+  <div class="card realce"><p><b>Cada empresa começa de um ponto diferente.</b> Tem quem já traga quase tudo pronto e tem quem precise construir do zero. O diagnóstico mostra o seu ponto de partida. A sua parte é criar o hábito de navegar, registrar e acompanhar.</p></div>
+</section>
+
+<section class="wrap revela castelo-sec">
+  <div>
+    <p class="eyebrow">Mentoria</p>
+    <h2>Construa a sua empresa como um castelo</h2>
+    <p class="lead"><b>Caso você não queira seguir sozinho, você tem a opção da mentoria.</b> Um mentor do seu lado, andar por andar, adaptado ao seu nicho, até você andar com as próprias pernas.</p>
+    <p class="selo">A mentoria é contratada à parte e apresentada no fim do diagnóstico.</p>
+  </div>
+  <div class="castelo" role="img" aria-label="Castelo de três andares: primeiro marketing, depois financeiro e por último vendas constantes">
+    <div class="ameias" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="andar a3"><b>3. Vendas constantes</b><span>Fluxo que cresce</span></div>
+    <div class="andar a2"><b>2. Financeiro</b><span>Pró-labore, capital de giro, custo da sua hora</span></div>
+    <div class="andar a1"><b>1. Estrutura de marketing</b><span>Marca, oferta e jornada do cliente</span></div>
   </div>
 </section>
 
-<section class="wrap revela">
-  <p class="eyebrow">Mais de um negócio</p>
-  <h2>Tem mais de uma empresa ou fonte de renda? Fica tudo ali.</h2>
-  <p class="lead">Cada negócio tem o seu espaço, com clientes, vendas e dinheiro separados. E você fala com o assistente do seu jeito, como numa conversa:</p>
-  <ul class="lista">
-    <li>“O que eu tenho hoje?”</li>
-    <li>“Quem eu atendo amanhã?”</li>
-    <li>“Paguei 120 de luz.”</li>
-  </ul>
-  <p class="lead">Ele entende, responde ou prepara o registro, e você confirma.</p>
-  <div class="card realce">
-    <h3>O que vem por aí</h3>
-    <p>Perguntar como estão as suas campanhas de WhatsApp, Meta e Google, ouvir o que dá pra melhorar e dar o comando pra IA fazer por você. E uma IA que conhece todos os seus negócios: é só perguntar.</p>
+<section class="wrap revela ia-sec">
+  <div class="conversa" aria-label="Exemplo de conversa com a IA de atendimento">
+    <p class="hora">Domingo, 22:47</p>
+    <p class="cli">Oi! Vocês têm horário essa semana?</p>
+    <p class="ia">Oi! Tenho sim 😊 Quinta às 15h ou sexta às 10h. Qual fica melhor?</p>
+    <p class="cli">🎤 Áudio · 0:06</p>
+    <p class="ia">Perfeito, quinta às 15h. Já deixei marcado pra você.</p>
+  </div>
+  <div>
+    <p class="eyebrow">O complemento</p>
+    <h2>Enquanto você dorme, a IA atende o seu WhatsApp</h2>
+    <ul class="lista"><li>Responde 24 horas e entende áudio</li><li>Tira dúvidas e agenda sozinha</li><li>Chama você quando precisa de uma pessoa</li></ul>
   </div>
 </section>
 
-<section class="wrap revela">
-  <p class="eyebrow">Spoiler</p>
-  <h2>O que vem depois</h2>
-  <p class="lead">Conforme ficarem prontas, essas ferramentas entram no Falcon:</p>
-  <div class="grade g3">
-    <div class="card"><h3>Planejamento financeiro</h3><p>Suas metas com prazo e quanto guardar por mês.</p></div>
-    <div class="card"><h3>Milhas e passagens</h3><p>Como acumular milhas e pagar menos pra viajar.</p></div>
-    <div class="card"><h3>Carro e casa</h3><p>Compare à vista, financiamento e consórcio antes de decidir.</p></div>
-    <div class="card"><h3>Previdência privada</h3><p>Entenda os tipos, as taxas e o que olhar antes de contratar.</p></div>
-    <div class="card"><h3>Investimentos</h3><p>Aprenda como funciona o mercado financeiro, do básico ao avançado.</p></div>
-    <div class="card"><h3>Open Finance</h3><p>Ver suas contas de vários bancos num lugar só. Também está nos planos, e pode ter um custo à parte.</p></div>
-  </div>
-  <p class="selo" style="margin-top:16px">Conteúdo educativo. Não é recomendação de investimento.</p>
-</section>
-
-<section class="wrap revela">
-  <p class="eyebrow">Sua rotina</p>
-  <h2>O dia organizado, sem depender da memória</h2>
-  <div class="grade g3">
-    <div class="card"><h3>Tarefas e compromissos</h3><p>Por dia e por semana, com lembrete.</p></div>
-    <div class="card"><h3>Kanban de tarefas</h3><p>A fazer, fazendo e feito.</p></div>
-    <div class="card"><h3>Desempenho</h3><p>Veja o que você cumpriu na semana.</p></div>
-  </div>
-</section>
-
-<section class="wrap revela">
-  <p class="eyebrow">Além disso, tem também</p>
-  <h2>Pra você, pra sua equipe e pra nossa comunidade</h2>
-  <div class="grade g3">
-    <div class="card"><h3>Atividade física</h3><p>Controle dos seus treinos e da sua evolução.</p></div>
-    <div class="card"><h3>Desafios</h3><p>Lance desafios pra sua equipe dentro da comunidade.</p></div>
-    <div class="card"><h3>Comunidade</h3><p>Um lugar pra trocar informação sobre as melhores ferramentas de IA e estratégias de mercado. O que funcionar pode entrar no nosso modelo.</p></div>
-  </div>
-</section>
-
-<section class="wrap revela">
-  <p class="eyebrow">Automação de WhatsApp</p>
-  <h2>O complemento do Falcon: uma IA atendendo o seu WhatsApp</h2>
-  <p class="lead"><b>O Falcon organiza a empresa. A automação cuida do atendimento.</b> Juntos, eles cobrem da primeira mensagem do cliente até o dinheiro no fim do mês.</p>
-  <p class="lead">Sem a automação, isto continua acontecendo:</p>
-  <ul class="lista">
-    <li>o cliente chama de noite ou no fim de semana e fica sem resposta;</li>
-    <li>você para o trabalho toda hora pra responder a mesma pergunta;</li>
-    <li>o orçamento esfria porque ninguém voltou a falar.</li>
-  </ul>
-  <p class="lead">Com ela no atendimento:</p>
-  <div class="grade g3">
-    <div class="card"><h3>Atende 24 horas</h3><p>Responde na mesma hora, inclusive de madrugada e no fim de semana.</p></div>
-    <div class="card"><h3>Entende áudio</h3><p>O cliente manda um áudio e ela responde normalmente.</p></div>
-    <div class="card"><h3>Tira dúvidas</h3><p>Explica como funciona e conduz a conversa até o próximo passo.</p></div>
-    <div class="card"><h3>Agenda sozinha</h3><p>Olha os horários livres no seu Google Agenda e marca.</p></div>
-    <div class="card"><h3>Chama você na hora certa</h3><p>Só quando o cliente precisa falar com uma pessoa.</p></div>
-    <div class="card"><h3>Organiza as conversas</h3><p>Um quadro por etapas, do novo contato até a venda feita.</p></div>
-  </div>
+<section class="revela vem">
+  <div class="wrap"><p class="eyebrow">O que vem por aí</p><h2>O Falcon não para de crescer</h2></div>
+  <div class="cinta volta"><ul><li>Sua equipe conectada</li><li>O castelo dentro do app</li><li>Marketplaces</li><li>Redes sociais</li><li>Gargalo apontado pela IA</li><li>Balanço anual</li><li>Custo da sua hora</li><li>Educação financeira</li><li>Milhas e viagens</li><li>Open Finance</li></ul><ul aria-hidden="true"><li>Sua equipe conectada</li><li>O castelo dentro do app</li><li>Marketplaces</li><li>Redes sociais</li><li>Gargalo apontado pela IA</li><li>Balanço anual</li><li>Custo da sua hora</li><li>Educação financeira</li><li>Milhas e viagens</li><li>Open Finance</li></ul></div>
 </section>
 
 <section class="wrap revela" id="planos">
   <p class="eyebrow">Os planos</p>
-  <h2>Tudo o que você recebe</h2>
-  <div class="grade g2">
-    <div class="card"><h3>Falcon</h3>
-      <ul class="lista">
-        <li>Kanban de vendas e ficha do cliente</li>
-        <li>Agenda online pro cliente marcar sozinho</li>
-        <li>Vendas e estoque</li>
-        <li>Campanhas da Meta e do Google</li>
-        <li>Dinheiro da empresa e pessoal, separados</li>
-        <li>Integração com o Mercado Pago</li>
-        <li>Múltiplas fontes de renda no mesmo lugar</li>
-        <li>Tarefas, compromissos e desempenho</li>
-        <li>Atividade física, desafios e comunidade</li>
-      </ul>
-    </div>
-    <div class="card"><h3>IA de atendimento no WhatsApp</h3>
-      <ul class="lista">
-        <li>Atendimento 24 horas, que entende áudio</li>
-        <li>Tira dúvidas e agenda sozinha</li>
-        <li>Conversas organizadas por etapas</li>
-        <li>1.500 conversas e 1.000 contatos por mês</li>
-        <li>1 WhatsApp e 1 usuário. Se precisar de mais, a gente ajusta</li>
-        <li><b>Você vai precisar de um chip só pra IA, da operadora que preferir</b></li>
-      </ul>
-    </div>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>Em qualquer plano</h3>
-    <ul class="lista">
-      <li>Prioridade na fila do diagnóstico do processo de vendas</li>
-      <li>Tutorial de como usar</li>
-    </ul>
-  </div>
-  <div class="card realce" style="margin-bottom:32px">
-    <h3>Bônus de quem entra na mentoria</h3>
-    <p>Você paga 1 mês e ganha os 2 meses seguintes do Falcon. Se não fizer sentido pra você, é só cancelar a assinatura.</p>
-    <p>O bônus vale só pro Falcon. A mensalidade da IA continua normal.</p>
-  </div>
-  <h3>Escolha o seu plano</h3>
-  <div class="opcoes" role="radiogroup" aria-label="Plano">
+  <h2>Escolha como começar</h2>
+  <div class="opcoes duas" role="radiogroup" aria-label="Plano">
     <label class="opcao"><input type="radio" name="plano" value="dois" checked><div><b>Falcon + IA no WhatsApp</b><span>O ideal: a empresa organizada e o atendimento funcionando.</span></div><span class="valor">R$ 217/mês</span></label>
-    <label class="opcao"><input type="radio" name="plano" value="falcon"><div><b>Só o Falcon</b><span>Você pode incluir a IA depois.</span></div><span class="valor">R$ 120/mês</span></label>
+    <label class="opcao"><input type="radio" name="plano" value="falcon"><div><b>Só o Falcon</b><span>Dá R$ 4 por dia. Você pode incluir a IA depois.</span></div><span class="valor">R$ 120/mês</span></label>
   </div>
-  <div class="resumo" aria-live="polite">
-    <div class="total" style="border-top:0;padding-top:0"><span>Total por mês</span><span id="total">R$ 217</span></div>
+  <div class="card realce oferta">
+    <h3 id="oferta-t">Pague 1 mês e ganhe 2 do Falcon</h3>
+    <ol class="tempo-linha" id="tempo" aria-live="polite"></ol>
+    <p id="tempo-total"></p>
+    <p class="regra" id="regra"></p>
   </div>
   <button class="btn btn-principal btn-cheio" id="assinar" type="button">Assinar e virar prioridade</button>
-  <p class="selo" style="text-align:center">O botão abre o nosso WhatsApp pra gente te mandar o pagamento.<br>7 dias de garantia · sem fidelidade<br>Nos dois juntos, você faz um pagamento só e recebe uma nota de cada serviço.</p>
+  <p class="selo centro">Assinando, você passa pra frente na fila do diagnóstico. Cada um é feito um por um.<br>7 dias de garantia: não gostou, devolvemos 100%.</p>
+  <details class="mais tudo"><summary>Ver tudo o que vem em cada plano</summary>
+    <div class="grade g2"><div><h3>Falcon</h3><ul class="lista"><li>Gestão de Leads e ficha do cliente</li><li>Agenda online</li><li>Vendas, estoque e lucro</li><li>Campanhas da Meta e do Google</li><li>Dinheiro da empresa e pessoal, separados</li><li>Mais de uma fonte de renda no mesmo lugar</li><li>Tarefas, rotina, atividade física e desafios</li><li>Comunidade e tutorial</li></ul></div>
+    <div><h3>IA no WhatsApp</h3><ul class="lista"><li>Atendimento 24 horas</li><li>1.500 conversas e 1.000 contatos por mês</li><li>1 WhatsApp e 1 usuário. Se precisar de mais, a gente ajusta</li><li><b>Precisa de um chip só pra IA, da operadora que preferir</b></li></ul></div></div>
+  </details>
 </section>
 
 <section class="wrap revela">
-  <p class="eyebrow">Dúvidas</p>
-  <h2>Perguntas frequentes</h2>
-  <div class="faq">
-    <details><summary>Dá pra assinar só uma das ferramentas?</summary><p>O ideal é ter as duas, porque uma completa a outra. Mas dá pra assinar só o Falcon e incluir a IA de atendimento depois. A IA não é vendida sozinha.</p></details>
-    <details><summary>Já respondi o diagnóstico. O que muda?</summary><p>Assinando, o seu passa pra frente na fila.</p></details>
-    <details><summary>Vou aprender a usar?</summary><p>Sim. As ferramentas vêm com tutorial de como usar.</p></details>
-    <details><summary>Preciso de um chip só pra IA?</summary><p>Sim. A IA de atendimento precisa de um número de WhatsApp exclusivo, em um chip da operadora de sua preferência. O chip é por sua conta. Pra usar só o Falcon, não precisa.</p></details>
-    <details><summary>Preciso fazer a mentoria?</summary><p>Não. Ela é apresentada no fim do diagnóstico e você decide.</p></details>
-    <details><summary>Por que duas notas?</summary><p>São dois serviços, de duas empresas.</p></details>
-  </div>
+  <div class="card parceiro"><div><h3>Você também dá mentoria? Seja um parceiro.</h3><p>Use o Falcon sem mensalidade enquanto for parceiro. Em troca, 6% de cada mentoria que você vender fica com a plataforma. Não vendeu, não paga nada.</p>
+  <details class="mais"><summary>Como funciona</summary><p>Indicou um cliente pro Falcon? A primeira mensalidade dele é sua, já com a taxa do pagamento descontada, e cai direto na sua conta. Pra entrar, você responde algumas perguntas e a gente confirma a parceria.</p></details></div>
+  <button class="btn btn-claro" id="parceiro" type="button">Quero ser parceiro</button></div>
 </section>
 
+<section class="wrap revela fim">
+  <p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2>
+  <div class="faq"><details><summary>E se eu usar só nos primeiros dias?</summary><p>Comece pelo básico: clientes e dinheiro. Os lembretes chamam você, o assistente registra pela conversa e, com o Mercado Pago conectado, os gastos entram sozinhos.</p></details><details><summary>Não sou bom com tecnologia. Vou conseguir?</summary><p>Sim. O Falcon foi feito em palavras simples, e você recebe tutorial de como usar.</p></details><details><summary>Isso vai me dar retorno?</summary><p>O Falcon sozinho não vende por você. Ele mostra o cliente que ficou sem resposta, a conta que falta receber e o gasto que você não via. O retorno vem do que você faz com isso.</p></details><details><summary>É seguro colocar meus dados ali?</summary><p>Você decide o que conectar e pode excluir a sua conta quando quiser. No Mercado Pago, o Falcon apenas visualiza e te atualiza.</p></details><details><summary>Dá pra assinar só a IA de atendimento?</summary><p>Não. Ela é o complemento do Falcon. Mas dá pra assinar só o Falcon e incluir a IA depois.</p></details><details><summary>Preciso de um chip só pra IA?</summary><p>Sim. Um número de WhatsApp exclusivo, da operadora que preferir. O chip é por sua conta.</p></details><details><summary>Preciso fazer a mentoria?</summary><p>Não. Você pode seguir sozinho com o Falcon. Caso não queira, tem a opção da mentoria, apresentada no fim do diagnóstico.</p></details><details><summary>Por que duas notas?</summary><p>No plano com a IA, são dois serviços, de duas empresas. Você faz um pagamento só.</p></details></div>
+</section>
 </main>
-
-<footer class="wrap rodape">
-  <p>Programa de Aceleração Altas Vendas · Porto Alegre, RS</p>
-  <p><a href="../privacidade.html">Política de privacidade</a></p>
-</footer>
-<a class="wpp" data-msg="Oi! Estou vendo a página do Falcon e queria tirar uma dúvida." id="wpp" target="_blank" rel="noopener" aria-label="Tirar dúvidas com uma pessoa no WhatsApp">
+<footer class="wrap rodape"><p>Programa de Aceleração Altas Vendas · Porto Alegre, RS</p><p><a href="../privacidade.html">Política de privacidade</a></p></footer>
+<a class="wpp" data-msg="Oi! Estou vendo a página do Falcon e queria tirar uma dúvida." id="wpp" target="_blank" rel="noopener" aria-label="Dúvidas? Teste nossa IA no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
-  <span>Dúvidas? Fale com uma pessoa</span>
+  <span>Dúvidas? Teste nossa IA</span>
 </a>
 <script src="../ferramenta/comum.js?v=1"></script>
 <script>
-// === BLOCO 3: PLANOS (quando os links do Asaas existirem, colar em LINKS) ===
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = q => document.querySelector(q);
+const tr = $('#trilho'), toque = $('#toque'), bt = $('#fone-pausa'), ts = [...tr.children]; let i = 0, parado = calmo, visivel = true;
+const rotulo = () => { bt.textContent = parado ? 'Continuar' : 'Pausar'; bt.setAttribute('aria-pressed', parado); };
+bt.onclick = () => { parado = !parado; rotulo(); }; rotulo();
+if ('IntersectionObserver' in window) new IntersectionObserver(e => { visivel = e[0].isIntersecting; }).observe(tr.parentElement);
+setInterval(() => {
+  if (parado || document.hidden || !visivel) return;
+  toque.classList.remove('on'); void toque.offsetWidth; toque.classList.add('on');
+  setTimeout(() => { ts[i].classList.remove('viva'); i = (i + 1) % ts.length; tr.style.transform = `translateX(${-100 * i}%)`; ts[i].classList.add('viva'); }, 350);
+}, 4000);
+const carro = $('#carro'); document.querySelectorAll('.seta').forEach(b => b.onclick = () => carro.scrollBy({ left: 304 * b.dataset.v, behavior: calmo ? 'auto' : 'smooth' }));
+// Quando os links do Asaas existirem, colar em LINKS
 const LINKS = { falcon: '', dois: '' };
-const PLANOS = { falcon: ['Falcon', 120], dois: ['Falcon + IA de atendimento no WhatsApp', 217] };
-const plano = () => document.querySelector('input[name=plano]:checked').value;
-const atualizar = () => { document.getElementById('total').textContent = 'R$ ' + PLANOS[plano()][1]; };
-document.querySelectorAll('input[name=plano]').forEach(e => e.onchange = atualizar); atualizar();
-document.getElementById('assinar').onclick = () => {
-  const k = plano(), [nome, valor] = PLANOS[k];
-  if (LINKS[k]) { location.href = LINKS[k]; return; }
-  window.open('https://wa.me/' + AV_HUMANO + '?text=' + encodeURIComponent('Oi! Quero assinar e virar prioridade na fila do diagnóstico.\nPlano: ' + nome + ', R$ ' + valor + '/mês.\nMe manda o pagamento?'), '_blank', 'noopener');
+const PLANOS = { falcon: ['Falcon', 120, 0], dois: ['Falcon + IA de atendimento no WhatsApp', 217, 97] };
+const plano = () => $('input[name=plano]:checked').value;
+// A oferta vale 7 dias pra cada pessoa, contando da primeira vez que ela abre a página
+const OFERTA = (() => {
+  let ini = Date.now();
+  try { const g = Number(localStorage.getItem('falcon_primeira_visita')); if (g > 0 && g <= ini) ini = g; else localStorage.setItem('falcon_primeira_visita', ini); } catch (e) {}
+  const fim = new Date(ini); fim.setDate(fim.getDate() + 7); fim.setHours(23, 59, 59, 999);
+  return { dia: fim.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), vale: Date.now() <= fim };
+})();
+const pintar = () => {
+  const [, cheio, resto] = PLANOS[plano()];
+  if (!OFERTA.vale) {
+    $('#oferta-t').textContent = 'Sem fidelidade'; $('#tempo').hidden = true;
+    $('#tempo-total').innerHTML = `<b>R$ ${cheio} por mês.</b> Você cancela quando quiser.`;
+    $('#regra').textContent = `Sua semana pra pagar 1 mês e ganhar 2 do Falcon terminou em ${OFERTA.dia}. Agora ela vale só pra quem entra na mentoria.`;
+    return;
+  }
+  const m = [cheio, resto, resto, cheio];
+  $('#tempo').innerHTML = m.map((v, n) => `<li${n === 1 || n === 2 ? ' class="presente"' : ''}>Mês ${n + 1}<b>${v ? 'R$ ' + v : 'Grátis'}</b></li>`).join('');
+  $('#tempo-total').innerHTML = `Em 4 meses: <b>R$ ${m.reduce((a, b) => a + b)}</b> em vez de R$ ${cheio * 4}.` + (resto ? ' Nos meses 2 e 3, você paga só a IA.' : ' Do mês 4 em diante, valor normal.');
+  $('#regra').innerHTML = `Pra você, vale até <b>${OFERTA.dia}</b>. Depois, só pra quem entra na mentoria.`;
 };
+document.querySelectorAll('input[name=plano]').forEach(e => e.onchange = pintar); pintar();
+const zap = (n, t) => window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+$('#assinar').onclick = () => { const k = plano(); if (LINKS[k]) { location.href = LINKS[k]; return; } zap(AV_HUMANO, 'Oi! Quero assinar e virar prioridade na fila do diagnóstico.\nPlano: ' + PLANOS[k][0] + ', R$ ' + PLANOS[k][1] + '/mês.' + (OFERTA.vale ? '\nOferta: pago 1 mês e ganho 2 do Falcon (até ' + OFERTA.dia + ').' : '') + '\nMe manda o pagamento?'); };
+$('#parceiro').onclick = () => zap(AV_HUMANO, 'Oi! Dou mentoria e quero ser parceiro do Falcon. Pode me mandar as perguntas?');
+$('#wpp').href = 'https://wa.me/5551994687046?text=' + encodeURIComponent('Oi! Estou vendo a página do Falcon e queria tirar uma dúvida.');
 </script>
 </body>
 </html>

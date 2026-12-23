@@ -58,7 +58,7 @@ section.wrap{padding-top:80px}
 @media (max-width:859px){.ia-sec>div:last-child{order:-1}}
 /* planos */
 .opcoes.duas{gap:16px}@media (min-width:860px){.opcoes.duas{grid-template-columns:1fr 1fr}}.oferta h3{font-size:20px}.regra{font-size:14px!important;line-height:20px!important}
-.tempo-linha{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}.tempo-linha::before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:4px;background:#A9DCBF}.tempo-linha li{position:relative;text-align:center;padding-top:32px;font-size:14px;line-height:20px;font-weight:500}.tempo-linha li::before{content:"";position:absolute;top:0;left:50%;margin-left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--verde)}.tempo-linha .presente::before{content:"🎁";border:0;background:none;font-size:22px;line-height:26px}.tempo-linha b{display:block;font-size:16px;line-height:24px}.tempo-linha .presente b{color:#0B5D33}
+.tempo-linha[hidden]{display:none!important}.tempo-linha{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}.tempo-linha::before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:4px;background:#A9DCBF}.tempo-linha li{position:relative;text-align:center;padding-top:32px;font-size:14px;line-height:20px;font-weight:500}.tempo-linha li::before{content:"";position:absolute;top:0;left:50%;margin-left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--verde)}.tempo-linha .presente::before{content:"🎁";border:0;background:none;font-size:22px;line-height:26px}.tempo-linha b{display:block;font-size:16px;line-height:24px}.tempo-linha .presente b{color:#0B5D33}
 .btn-cheio{margin-top:32px;padding:16px;font-size:18px}.centro{text-align:center}.tudo{margin-top:16px;text-align:center}.tudo .grade{text-align:left}
 .parceiro{display:grid;gap:16px;align-items:center}@media (min-width:860px){.parceiro{grid-template-columns:1fr auto;gap:40px}}.card.parceiro p{font-size:16px;line-height:24px}
 .fim{padding-bottom:80px!important}.wpp{box-shadow:var(--s1)}@media (max-width:420px){.wpp span{display:inline}.wpp{padding:4px 12px 4px 4px}.wpp svg{width:32px;height:32px}}
@@ -213,13 +213,13 @@ section.wrap{padding-top:80px}
     <label class="opcao"><input type="radio" name="plano" value="falcon"><div><b>Só o Falcon</b><span>Dá R$ 4 por dia. Você pode incluir a IA depois.</span></div><span class="valor">R$ 120/mês</span></label>
   </div>
   <div class="card realce oferta">
-    <h3>Pague 1 mês e ganhe 2 do Falcon</h3>
+    <h3 id="oferta-t">Pague 1 mês e ganhe 2 do Falcon</h3>
     <ol class="tempo-linha" id="tempo" aria-live="polite"></ol>
     <p id="tempo-total"></p>
-    <p class="regra">Vale pra todos até <b>[data a definir]</b>. Depois, só pra quem entra na mentoria.</p>
+    <p class="regra" id="regra"></p>
   </div>
   <button class="btn btn-principal btn-cheio" id="assinar" type="button">Assinar e virar prioridade</button>
-  <p class="selo centro">Assinando, você passa pra frente na fila do diagnóstico. <b>Hoje tem 14 pessoas nela [número de exemplo].</b><br>7 dias de garantia: não gostou, devolvemos 100%.</p>
+  <p class="selo centro">Assinando, você passa pra frente na fila do diagnóstico. Cada um é feito um por um.<br>7 dias de garantia: não gostou, devolvemos 100%.</p>
   <details class="mais tudo"><summary>Ver tudo o que vem em cada plano</summary>
     <div class="grade g2"><div><h3>Falcon</h3><ul class="lista"><li>Gestão de Leads e ficha do cliente</li><li>Agenda online</li><li>Vendas, estoque e lucro</li><li>Campanhas da Meta e do Google</li><li>Dinheiro da empresa e pessoal, separados</li><li>Mais de uma fonte de renda no mesmo lugar</li><li>Tarefas, rotina, atividade física e desafios</li><li>Comunidade e tutorial</li></ul></div>
     <div><h3>IA no WhatsApp</h3><ul class="lista"><li>Atendimento 24 horas</li><li>1.500 conversas e 1.000 contatos por mês</li><li>1 WhatsApp e 1 usuário. Se precisar de mais, a gente ajusta</li><li><b>Precisa de um chip só pra IA, da operadora que preferir</b></li></ul></div></div>
@@ -259,14 +259,29 @@ const carro = $('#carro'); document.querySelectorAll('.seta').forEach(b => b.onc
 const LINKS = { falcon: '', dois: '' };
 const PLANOS = { falcon: ['Falcon', 120, 0], dois: ['Falcon + IA de atendimento no WhatsApp', 217, 97] };
 const plano = () => $('input[name=plano]:checked').value;
+// A oferta vale 7 dias pra cada pessoa, contando da primeira vez que ela abre a página
+const OFERTA = (() => {
+  let ini = Date.now();
+  try { const g = Number(localStorage.getItem('falcon_primeira_visita')); if (g > 0 && g <= ini) ini = g; else localStorage.setItem('falcon_primeira_visita', ini); } catch (e) {}
+  const fim = new Date(ini); fim.setDate(fim.getDate() + 7); fim.setHours(23, 59, 59, 999);
+  return { dia: fim.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' }), vale: Date.now() <= fim };
+})();
 const pintar = () => {
-  const [, cheio, resto] = PLANOS[plano()], m = [cheio, resto, resto, cheio];
+  const [, cheio, resto] = PLANOS[plano()];
+  if (!OFERTA.vale) {
+    $('#oferta-t').textContent = 'Sem fidelidade'; $('#tempo').hidden = true;
+    $('#tempo-total').innerHTML = `<b>R$ ${cheio} por mês.</b> Você cancela quando quiser.`;
+    $('#regra').textContent = `Sua semana pra pagar 1 mês e ganhar 2 do Falcon terminou em ${OFERTA.dia}. Agora ela vale só pra quem entra na mentoria.`;
+    return;
+  }
+  const m = [cheio, resto, resto, cheio];
   $('#tempo').innerHTML = m.map((v, n) => `<li${n === 1 || n === 2 ? ' class="presente"' : ''}>Mês ${n + 1}<b>${v ? 'R$ ' + v : 'Grátis'}</b></li>`).join('');
   $('#tempo-total').innerHTML = `Em 4 meses: <b>R$ ${m.reduce((a, b) => a + b)}</b> em vez de R$ ${cheio * 4}.` + (resto ? ' Nos meses 2 e 3, você paga só a IA.' : ' Do mês 4 em diante, valor normal.');
+  $('#regra').innerHTML = `Pra você, vale até <b>${OFERTA.dia}</b>. Depois, só pra quem entra na mentoria.`;
 };
 document.querySelectorAll('input[name=plano]').forEach(e => e.onchange = pintar); pintar();
 const zap = (n, t) => window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
-$('#assinar').onclick = () => { const k = plano(); if (LINKS[k]) { location.href = LINKS[k]; return; } zap(AV_HUMANO, 'Oi! Quero assinar e virar prioridade na fila do diagnóstico.\nPlano: ' + PLANOS[k][0] + ', R$ ' + PLANOS[k][1] + '/mês.\nMe manda o pagamento?'); };
+$('#assinar').onclick = () => { const k = plano(); if (LINKS[k]) { location.href = LINKS[k]; return; } zap(AV_HUMANO, 'Oi! Quero assinar e virar prioridade na fila do diagnóstico.\nPlano: ' + PLANOS[k][0] + ', R$ ' + PLANOS[k][1] + '/mês.' + (OFERTA.vale ? '\nOferta: pago 1 mês e ganho 2 do Falcon (até ' + OFERTA.dia + ').' : '') + '\nMe manda o pagamento?'); };
 $('#parceiro').onclick = () => zap(AV_HUMANO, 'Oi! Dou mentoria e quero ser parceiro do Falcon. Pode me mandar as perguntas?');
 $('#wpp').href = 'https://wa.me/5551994687046?text=' + encodeURIComponent('Oi! Estou vendo a página do Falcon e queria tirar uma dúvida.');
 </script>
