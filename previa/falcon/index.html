@@ -17,7 +17,11 @@ section.wrap{padding-top:80px}
 .lead,.card p,.faq p,.opcao span,.mais p{color:#26332E;font-weight:500}.lead b{color:var(--texto);font-weight:700}.selo{color:#44514B;font-weight:500}.lista li{font-weight:500}
 .pilula{position:sticky;top:12px;z-index:40;margin:12px auto 0;width:calc(100% - 24px);max-width:1000px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid #C9DDD2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--s1)}
 .pilula .logo small{display:block;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:#44514B}.pilula .btn{font-size:14px;line-height:20px;padding:12px 16px}
-.btn{border-radius:999px}.btn-principal,.btn-claro{box-shadow:var(--sb)}.btn-principal:active{transform:translate(-2px,3px) scale(.98);box-shadow:-1px 1px 2px rgba(20,83,45,.38)}.btn-claro{background:#fff;color:var(--texto);border:1px solid #C9DDD2}
+.btn{border-radius:999px}.btn-principal,.btn-claro{box-shadow:var(--sb)}.btn,.seta{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:none),(pointer:coarse){.btn-principal:hover{background:var(--vivo)}}
+.btn-principal:active,.btn-principal.afunda,.btn-claro:active,.btn-claro.afunda{transform:translate(-3px,5px) scale(.97);box-shadow:inset 0 3px 6px rgba(12,66,42,.4);transition-duration:50ms}.btn-principal:active,.btn-principal.afunda{background:#1FBF5A}.btn-claro:active,.btn-claro.afunda{background:#E3EFE8}
+.opcao{-webkit-tap-highlight-color:transparent}.opcao:focus-within{outline:none}.opcao:has(input:focus-visible){outline:2px solid var(--verde);outline-offset:2px}
+.btn-claro{background:#fff;color:var(--texto);border:1px solid #C9DDD2}
 .card,.faq details,.opcao,.card.realce{box-shadow:var(--s1)}.card.realce{border-color:#A9DCBF}
 .topo-novo{display:grid;gap:40px;align-items:center;padding-top:40px;padding-bottom:48px}.topo-novo h1{font-size:36px;line-height:40px;letter-spacing:-.5px;text-wrap:balance;margin-bottom:16px}.topo-novo .lead{margin-bottom:24px}
 @media (min-width:860px){.topo-novo{grid-template-columns:minmax(0,1fr) 300px;gap:64px;padding-top:56px}.topo-novo h1{font-size:60px;line-height:1}}
@@ -33,7 +37,7 @@ section.wrap{padding-top:80px}
 .on .bagunca li{transform:none}@media (max-width:640px){.bagunca{grid-template-columns:1fr 1fr;gap:12px}.bagunca li{padding:12px}.bagunca b{font-size:14px;line-height:20px}}
 /* telas com setas dos lados */
 .carro-box{position:relative;margin-top:16px}.carro{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 24px 32px;scrollbar-width:none;overscroll-behavior-x:contain}.carro::-webkit-scrollbar{display:none}.carro figure{flex:0 0 272px;margin:0;scroll-snap-align:center}.carro figcaption{margin-top:24px;font-size:14px;line-height:20px;font-weight:500;color:#26332E}.carro figcaption b{display:block;font-size:16px;line-height:24px;color:var(--texto)}
-.seta{position:absolute;top:268px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #C9DDD2;background:rgba(255,255,255,.9);box-shadow:var(--s1);font:600 24px/1 Manrope,sans-serif;color:var(--texto);cursor:pointer;transition:transform 300ms var(--curva)}.seta:active{transform:scale(.94)}.esq{left:-8px}.dir{right:-8px}@media (min-width:1160px){.esq{left:-64px}.dir{right:-64px}}@media (max-width:640px){.carro{padding-inline:calc(50% - 136px)}}
+.seta{position:absolute;top:268px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid #C9DDD2;background:rgba(255,255,255,.9);box-shadow:var(--s1);font:600 24px/1 Manrope,sans-serif;color:var(--texto);cursor:pointer;transition:transform 300ms var(--curva)}.seta:active,.seta.afunda{transform:translate(-2px,3px) scale(.92);box-shadow:inset 0 2px 5px rgba(12,66,42,.4);transition-duration:50ms}.esq{left:-8px}.dir{right:-8px}@media (min-width:1160px){.esq{left:-64px}.dir{right:-64px}}@media (max-width:640px){.carro{padding-inline:calc(50% - 136px)}}
 .seta:focus-visible,.hero-fone button:focus-visible,.carro:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 /* quem criou */
 .quem{display:grid;gap:32px;align-items:center}.quem img{width:100%;max-width:320px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 12%;border-radius:24px;box-shadow:var(--s2);margin-left:8px}.quem{grid-template-columns:minmax(0,1fr)}@media (min-width:860px){.quem{grid-template-columns:320px minmax(0,1fr);gap:56px}}
@@ -42,7 +46,7 @@ section.wrap{padding-top:80px}
 .feitos li{background:#fff;border:1px solid #C9DDD2;border-radius:16px;padding:24px;box-shadow:var(--s1)}.feitos b{display:block;font-size:20px;line-height:28px;margin-bottom:4px;text-wrap:balance}.feitos .num{font-size:48px;line-height:1;color:#0E6B39}.feitos span{font-weight:500;color:#26332E}.amante{font-size:18px;line-height:28px;font-weight:500;margin:0 0 32px}
 .estante{list-style:none;margin:16px 0 0;padding:32px 0 0;display:flex;align-items:flex-end;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:8px solid #0B5D33}.estante::-webkit-scrollbar{display:none}
 .estante li{writing-mode:vertical-rl;transform:translateY(-32px);opacity:0;display:grid;place-items:center;text-align:center;flex:1 0 88px;padding:16px 0;border-radius:4px 4px 0 0;color:#fff;font-size:16px;line-height:28px;letter-spacing:.03em;font-weight:600;text-wrap:balance;transition:transform 700ms var(--curva),opacity 500ms var(--curva)}
-.estante li:nth-child(1){height:288px;background:#0E6B39}.estante li:nth-child(2){height:304px;background:#B45309}.estante li:nth-child(3){height:320px;background:#1E4E79}.estante li:nth-child(4){height:296px;background:#101614}.estante li:nth-child(5){height:280px;background:#6B21A8}.estante li:nth-child(6){height:272px;background:#0F766E}.estante li:nth-child(7){height:336px;background:#9F1D2D}.estante li:nth-child(8){height:352px;background:#7F1624}.estante li:nth-child(9){height:336px;background:#9F1D2D}
+.estante li:nth-child(1){height:288px;background:#0E6B39}.estante li:nth-child(2){height:304px;background:#B45309}.estante li:nth-child(3){height:320px;background:#1E4E79}.estante li:nth-child(4){height:296px;background:#101614}.estante li:nth-child(5){height:280px;background:#6B21A8}.estante li:nth-child(6){height:272px;background:#0F766E}.estante li:nth-child(7){height:336px;background:#1D5FC4}.estante li:nth-child(8){height:352px;background:#F6C518;color:#101614}.estante li:nth-child(9){height:336px;background:#C41E2C}
 .on .estante li{transform:none;opacity:1}.on .estante li:nth-child(1){transition-delay:120ms}.on .estante li:nth-child(2){transition-delay:240ms}.on .estante li:nth-child(3){transition-delay:360ms}.on .estante li:nth-child(4){transition-delay:480ms}.on .estante li:nth-child(5){transition-delay:600ms}.on .estante li:nth-child(6){transition-delay:720ms}.on .estante li:nth-child(7){transition-delay:840ms}.on .estante li:nth-child(8){transition-delay:960ms}.on .estante li:nth-child(9){transition-delay:1080ms}
 .mais summary{cursor:pointer;font-weight:700;color:#0E6B39;padding:8px 0}.mais p{font-size:16px;line-height:24px}
 /* quatro passos: a linha enche */
@@ -209,8 +213,8 @@ section.wrap{padding-top:80px}
   <p class="eyebrow">Os planos</p>
   <h2>Escolha como começar</h2>
   <div class="opcoes duas" role="radiogroup" aria-label="Plano">
-    <label class="opcao"><input type="radio" name="plano" value="dois" checked><div><b>Falcon + IA no WhatsApp</b><span>O ideal: a empresa organizada e o atendimento funcionando.</span></div><span class="valor">R$ 217/mês</span></label>
-    <label class="opcao"><input type="radio" name="plano" value="falcon"><div><b>Só o Falcon</b><span>Dá R$ 4 por dia. Você pode incluir a IA depois.</span></div><span class="valor">R$ 120/mês</span></label>
+    <label class="opcao"><input type="radio" name="plano" value="dois" checked><div><b>Falcon + IA no WhatsApp</b><span>O ideal: a empresa organizada e o atendimento funcionando.</span></div><span class="valor">R$ 197/mês</span></label>
+    <label class="opcao"><input type="radio" name="plano" value="falcon"><div><b>Só o Falcon</b><span>Dá menos de R$ 4 por dia. Você pode incluir a IA depois.</span></div><span class="valor">R$ 100/mês</span></label>
   </div>
   <div class="card realce oferta">
     <h3 id="oferta-t">Pague 1 mês e ganhe 2 do Falcon</h3>
@@ -243,6 +247,7 @@ section.wrap{padding-top:80px}
   <span>Dúvidas? Teste nossa IA</span>
 </a>
 <script src="../../ferramenta/comum.js?v=1"></script>
+<script src="../../botoes.js?v=1"></script>
 <script>
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = q => document.querySelector(q);
 const tr = $('#trilho'), toque = $('#toque'), bt = $('#fone-pausa'), ts = [...tr.children]; let i = 0, parado = calmo, visivel = true;
@@ -257,7 +262,7 @@ setInterval(() => {
 const carro = $('#carro'); document.querySelectorAll('.seta').forEach(b => b.onclick = () => carro.scrollBy({ left: 304 * b.dataset.v, behavior: calmo ? 'auto' : 'smooth' }));
 // Quando os links do Asaas existirem, colar em LINKS
 const LINKS = { falcon: '', dois: '' };
-const PLANOS = { falcon: ['Falcon', 120, 0], dois: ['Falcon + IA de atendimento no WhatsApp', 217, 97] };
+const PLANOS = { falcon: ['Falcon', 100, 0], dois: ['Falcon + IA de atendimento no WhatsApp', 197, 97] };
 const plano = () => $('input[name=plano]:checked').value;
 // A oferta vale 7 dias pra cada pessoa, contando da primeira vez que ela abre a página
 const OFERTA = (() => {
