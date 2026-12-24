@@ -355,16 +355,26 @@ if (OFERTA.vale && saida.showModal) {
   if (OFERTA.vista) abrir(); // recarregou depois de ver: a dobra continua lá
   const avisar = () => { if (mostrou) return false; mostrou = true; OFERTA.ver(); abrir(); saida.showModal(); return true; };
   if (!mostrou) {
-    const abriu = Date.now();
-    // Só conta como saída: mouse solto, passando do topo, parado lá fora por 0,8 s e sem ter rolado a página agora há pouco
+    // Nada de aviso antes de a pessoa ver o preço
+    let viuPreco = false;
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { viuPreco = true; o.disconnect(); } }, { threshold: 1 }).observe($('#total'));
+    // Mouse passou do topo: avisa em 0,15 s. Se estava rolando, espera a rolagem parar. Voltou ou rolou de novo: cancela.
     let rolou = 0, espera = 0;
     addEventListener('scroll', () => { rolou = Date.now(); clearTimeout(espera); }, { passive: true });
     document.addEventListener('mouseover', () => clearTimeout(espera));
     document.addEventListener('mouseout', e => {
-      if (e.relatedTarget || e.clientY > 0 || e.buttons || Date.now() - abriu < 5000 || Date.now() - rolou < 1500) return;
-      clearTimeout(espera); espera = setTimeout(avisar, 800);
+      if (e.relatedTarget || e.clientY > 0 || e.buttons || !viuPreco) return;
+      clearTimeout(espera); espera = setTimeout(avisar, Math.max(150, 800 - (Date.now() - rolou)));
     });
-    document.addEventListener('pointerdown', e => { if (armado || e.pointerType === 'mouse') return; armado = true; history.pushState({ falcon: 1 }, ''); }, { passive: true });
+    // Foi pra outra aba: o aviso abre quando voltar (se não voltar, não conta como vista)
+    let foi = false;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) foi = viuPreco; else if (foi) avisar(); });
+    // Fechar a página: o navegador só deixa mostrar a caixa dele. Ficou: abre o nosso aviso.
+    addEventListener('beforeunload', e => {
+      if (mostrou || !viuPreco) return;
+      e.preventDefault(); e.returnValue = ''; setTimeout(avisar, 100);
+    });
+    document.addEventListener('pointerdown', e => { if (armado || !viuPreco || e.pointerType === 'mouse') return; armado = true; history.pushState({ falcon: 1 }, ''); }, { passive: true });
     addEventListener('popstate', () => { if (armado && !location.hash) avisar(); });
   }
   $('#saida-sim').onclick = () => { saida.close(); const d = abrir(); d.scrollIntoView(); d.focus({ preventScroll: true }); };
