@@ -230,7 +230,7 @@ section.wrap{padding-top:80px}
     <p class="pl-total" aria-live="polite">Total por mês: <b id="total">R$ 100</b></p>
   </div>
   <div class="card come"><p><b>Está inseguro, com o dinheiro curto ou ainda não sente falta de automatizar o WhatsApp?</b> Comece só pelo Falcon e inclua a IA de WhatsApp quando fizer sentido pra você.</p></div>
-  <button class="btn btn-principal btn-cheio" id="assinar" type="button">Assinar e virar prioridade</button>
+  <button class="btn btn-principal btn-cheio" id="assinar" type="button">Quero organizar minha vida agora</button>
   <p class="selo centro">7 dias de garantia: não gostou, devolvemos 100%. Sem fidelidade.</p>
   <details class="mais tudo"><summary>Ver tudo o que vem em cada plano</summary>
     <div class="grade g2"><div><h3>Falcon</h3><ul class="lista"><li>Gestão de Leads e ficha do cliente</li><li>Mensagens prontas pra enviar pelo WhatsApp com um toque</li><li>Agenda online</li><li>Vendas, estoque e lucro</li><li>Campanhas da Meta e do Google</li><li>Dinheiro da empresa e pessoal, separados</li><li>Mais de uma fonte de renda no mesmo lugar</li><li>Tarefas, rotina, atividade física e desafios</li><li>Comunidade e tutorial</li></ul></div>
@@ -356,7 +356,14 @@ if (OFERTA.vale && saida.showModal) {
   const avisar = () => { if (mostrou) return false; mostrou = true; OFERTA.ver(); abrir(); saida.showModal(); return true; };
   if (!mostrou) {
     const abriu = Date.now();
-    document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - abriu > 5000) avisar(); });
+    // Só conta como saída: mouse solto, passando do topo, parado lá fora por 0,8 s e sem ter rolado a página agora há pouco
+    let rolou = 0, espera = 0;
+    addEventListener('scroll', () => { rolou = Date.now(); clearTimeout(espera); }, { passive: true });
+    document.addEventListener('mouseover', () => clearTimeout(espera));
+    document.addEventListener('mouseout', e => {
+      if (e.relatedTarget || e.clientY > 0 || e.buttons || Date.now() - abriu < 5000 || Date.now() - rolou < 1500) return;
+      clearTimeout(espera); espera = setTimeout(avisar, 800);
+    });
     document.addEventListener('pointerdown', e => { if (armado || e.pointerType === 'mouse') return; armado = true; history.pushState({ falcon: 1 }, ''); }, { passive: true });
     addEventListener('popstate', () => { if (armado && !location.hash) avisar(); });
   }
