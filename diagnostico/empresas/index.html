@@ -110,7 +110,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>window.DIAG_MODELO = "empresas"; window.DIAG_FORM = "Form Reunião Empresas";</script>
-<script src="../perguntas.js?v=29"></script>
+<script src="../perguntas.js?v=30"></script>
+<script src="../divisao.js?v=1"></script>
+<script src="../varias.js?v=1"></script>
+<script src="../blocos.js?v=1"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // BLOCO 5: CONFIG E ESTADO
@@ -132,26 +135,21 @@ const salvar = () => { try{ localStorage.setItem(CHAVE, JSON.stringify(st)); }ca
 const app = document.getElementById("app");
 const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function progresso(){
-  const pct = st.i < 0 ? 0 : Math.round((st.i/P.length)*100);
-  document.getElementById("barra").style.width = pct + "%";
-  document.getElementById("contador").textContent = (TESTE ? "TESTE · " : "") + (st.i >= 0 ? `Pergunta ${st.i+1} de ${P.length}` : "");
-}
+const progresso = BLOCOS.progresso;
 
 // ═══════════════════════════════════════════════════════════════
 // BLOCO 6: TELAS
 // ═══════════════════════════════════════════════════════════════
 function telaIntro(){
-  const retomar = Object.keys(st.r).length > 0;
   const oi = nomeConhecido ? `Oi, ${esc(nomeConhecido)}! ` : "";
   app.innerHTML = `<section class="tela">
     <p class="eyebrow">Diagnóstico do seu negócio</p>
     <h1>${oi}Vamos montar <em>o seu</em> diagnóstico.</h1>
-    <p class="lead">${nomeConhecido ? "O que você já me contou no WhatsApp está guardado. Faltam só estas perguntas" : "São perguntas rápidas"}: ${P.length} no total, uns 8 minutos.</p>
-    <p class="lead">Com elas eu monto o seu diagnóstico e mostro por onde começar.</p>
-    <div class="nav"><span></span><button class="btn" id="go">${retomar ? "Continuar de onde parei" : "Começar"} →</button></div>
+    <p class="lead">${nomeConhecido ? "O que você já me contou no WhatsApp está guardado. " : ""}${BLOCOS.nomes().length > 1 ? `São ${BLOCOS.nomes().length} blocos, um de cada vez, na ordem.` : ""} Dá pra parar e continuar depois, neste mesmo aparelho.</p>
+    ${BLOCOS.lista()}
+    <div class="nav"><span></span><button class="btn" id="go">${BLOCOS.botao()}</button></div>
     <p class="rodape">Suas respostas ficam só entre nós.</p></section>`;
-  document.getElementById("go").onclick = () => { st.i = retomar ? Math.min(Math.max(st.i,0), P.length-1) : 0; salvar(); telaPergunta(); };
+  BLOCOS.ligaLista();
   progresso();
 }
 
@@ -162,8 +160,14 @@ function telaPergunta(){
     const sem = p.semResposta && v === p.semResposta;
     campo = `<input id="f" type="${p.tipo==="tel"?"tel":"text"}" inputmode="${p.tipo==="tel"?"tel":"text"}" placeholder="${esc(p.ph||"")}" value="${sem?"":esc(v)}" ${sem?"disabled":""} autocomplete="${p.id==="nome"?"given-name":p.tipo==="tel"?"tel":"off"}">` +
       (p.semResposta ? `<label class="sem"><input type="checkbox" id="semR" ${sem?"checked":""}> ${esc(p.semResposta)}</label>` : "");
+  } else if(p.tipo==="divisao"){
+    campo = DIVISAO.campo(p, st);
+  } else if(p.tipo==="varias"){
+    campo = VARIAS.campo(p, v);
   } else if(p.tipo==="longo"){
-    campo = `<textarea id="f" placeholder="${esc(p.ph||"Escreva aqui…")}">${esc(v)}</textarea>`;
+    const sem = p.semResposta && v === p.semResposta;
+    campo = `<textarea id="f" placeholder="${esc(p.ph||"Escreva aqui…")}" ${sem?"disabled":""}>${sem?"":esc(v)}</textarea>` +
+      (p.semResposta ? `<label class="sem"><input type="checkbox" id="semR" ${sem?"checked":""}> ${esc(p.semResposta)}</label>` : "");
   } else {
     const ehOutro = p.outro && v && !p.ops.includes(v);
     campo = `<div class="ops" role="radiogroup" aria-label="${esc(p.q)}">` +
@@ -178,11 +182,12 @@ function telaPergunta(){
     ${campo}
     <p class="erro" id="erro" role="alert"></p>
     <div class="nav"><button class="voltar" id="volta" type="button">← Voltar</button>
-      <button class="btn" id="seg" type="button">${st.i===P.length-1 ? "Enviar Respostas" : "Continuar →"}</button></div>
+      <button class="btn" id="seg" type="button">${BLOCOS.proxima() !== undefined ? "Continuar →" : BLOCOS.ultimo() ? "Enviar Respostas" : "Concluir bloco ✓"}</button></div>
     ${p.tipo==="longo" ? `<p class="dica">Escreve do seu jeito, como você falaria.</p>` : ""}
   </section>`;
   progresso();
 
+  if(p.tipo==="divisao") DIVISAO.liga(p, st, salvar);
   const f = document.getElementById("f");
   if(f){ setTimeout(()=>f.focus(), 60);
     f.addEventListener("input", () => { st.r[p.id] = p.tipo==="tel" ? mascara(f.value) : f.value; if(p.tipo==="tel") f.value = st.r[p.id]; salvar(); });
@@ -196,13 +201,14 @@ function telaPergunta(){
     const out = document.getElementById("outro");
     if(b.dataset.v==="__outro"){ out.hidden=false; out.focus(); st.r[p.id] = out.value.trim(); salvar(); return; }
     if(out) out.hidden = true;
-    st.r[p.id] = b.dataset.v; salvar(); setTimeout(avancar, 220);
+    st.r[p.id] = b.dataset.v; salvar(); setTimeout(() => { if(P[st.i] === p && document.getElementById("seg")) avancar(); }, 220);
   });
+  if(p.tipo==="varias") VARIAS.liga(p, st, salvar);
   const out = document.getElementById("outro");
   if(out){ out.addEventListener("input", () => { st.r[p.id] = out.value; salvar(); });
     out.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); avancar(); } }); }
   document.getElementById("seg").onclick = avancar;
-  document.getElementById("volta").onclick = () => { if(st.i===0){ st.i=-1; salvar(); telaIntro(); } else { let n = st.i - 1; while(n > 0 && pula(n)) n--; st.i = n; salvar(); telaPergunta(); } };
+  document.getElementById("volta").onclick = () => { const n = BLOCOS.anterior(); if(n === undefined) return telaIntro(); st.i = n; salvar(); telaPergunta(); };
 }
 
 function mascara(v){
@@ -211,25 +217,31 @@ function mascara(v){
   return `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;
 }
 
-function valido(p){
-  if(TESTE) return "";
+function valido(p){ return TESTE ? "" : faltando(p); }
+function faltando(p){
   const v = String(st.r[p.id]??"").trim();
   if(p.opcional) return "";
-  if(!v) return p.semResposta ? `Escreve o endereço ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
+  if(!v) return p.erro ? p.erro : p.semResposta ? `Escreve a resposta ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
   if(p.id==="whatsapp" && v.replace(/\D/g,"").length < 10) return "Confere o número com DDD.";
   return "";
 }
 
 // pula pergunta condicional (ex.: "Quem faz o quê?" só pra quem tem equipe)
-function pula(i){ const q = P[i]; return !!(q && q.pulaSe && [].concat(q.pulaSe.valor).includes(st.r[q.pulaSe.id])); }
+// soSe: só aparece com aquela resposta (valor) ou se ela tiver aquele trecho (contem) · pulaSe: some com aquela resposta
+function pula(i){ const q = P[i]; if(!q) return false;
+  if(q.soSe && !(q.soSe.semPergunta && !P.some(x => x.id === q.soSe.id))){ const v = String(st.r[q.soSe.id]??""); if(!(q.soSe.contem ? v.includes(q.soSe.contem) : [].concat(q.soSe.valor).includes(v))) return true; }
+  return !!(q.pulaSe && [].concat(q.pulaSe.valor).includes(st.r[q.pulaSe.id])); }
 // pergunta que muda conforme a resposta anterior
 function textoDe(p){ return (p.qPor && p.qPor.textos[st.r[p.qPor.id]]) || p.q; }
 function avancar(){
   const p = P[st.i], e = valido(p);
   if(e){ document.getElementById("erro").textContent = e; return; }
-  let n = st.i + 1; while(n < P.length && pula(n)) n++;
-  if(n < P.length){ st.i = n; salvar(); telaPergunta(); window.scrollTo({top:0}); }
-  else enviar();
+  const n = BLOCOS.proxima();
+  if(n !== undefined){ st.i = n; salvar(); telaPergunta(); return window.scrollTo({top:0}); }
+  BLOCOS.conclui(); salvar();
+  // só envia no fim do último bloco e com todos completos; senão volta pra tela inicial
+  if(BLOCOS.ultimo() && BLOCOS.atual() === undefined) return enviar();
+  telaIntro(); window.scrollTo({top:0});
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -292,7 +304,7 @@ function telaFinal(nome, jaEnviado){
     P = P.filter(p => !pular.has(p.id));
   }
   if(st.i >= P.length) st.i = P.length - 1;
-  if(st.i >= 0) telaPergunta(); else telaIntro();
+  BLOCOS.prepara(); telaIntro();
 })();
 </script>
 </body>
