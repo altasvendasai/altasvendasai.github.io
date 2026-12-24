@@ -61,7 +61,7 @@ section.wrap{padding-top:80px}
 .conversa{background:#E3EFE8;border:1px solid #C9DDD2;border-radius:24px;padding:24px 16px;box-shadow:var(--s2);display:flex;flex-direction:column;gap:12px;margin-left:8px}.conversa p{margin:0;padding:12px 16px;border-radius:16px;max-width:84%;font-weight:500;opacity:0;transform:translateY(16px);transition:opacity 500ms var(--curva),transform 500ms var(--curva)}.conversa .hora{align-self:center;font-size:12px;line-height:16px;padding:4px 12px;background:#fff}.cli{background:#fff}.ia{background:#C6F2D5;align-self:flex-end}.on .conversa p{opacity:1;transform:none}.on .conversa p:nth-child(2){transition-delay:500ms}.on .conversa p:nth-child(3){transition-delay:1500ms}.on .conversa p:nth-child(4){transition-delay:2600ms}.on .conversa p:nth-child(5){transition-delay:3600ms}
 @media (max-width:859px){.ia-sec>div:last-child{order:-1}}
 /* planos */
-.opcoes.duas{gap:16px}@media (min-width:860px){.opcoes.duas{grid-template-columns:1fr 1fr}}.oferta h3{font-size:20px}.regra{font-size:14px!important;line-height:20px!important}
+.preco-l{display:grid;gap:16px;margin-bottom:16px}.preco-l p{margin:0}.pl-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}.pl-topo h3{font-size:24px;line-height:32px;margin:4px 0 0}.etiqueta{display:inline-block;background:#DDF5E6;color:#14532D!important;font-weight:700!important;font-size:12px;line-height:16px;padding:4px 12px;border-radius:999px}.pl-valor{white-space:nowrap}.pl-valor b{font-size:36px;line-height:40px;color:var(--texto)}.pl-total{text-align:right}.pl-total b{font-size:20px;line-height:28px;color:var(--texto)}.preco-l .opcao{box-shadow:none;background:#F5F7F6}.etiqueta{white-space:nowrap}@media (max-width:520px){.preco-l .opcao{flex-wrap:wrap}.preco-l .opcao div{flex:1 1 180px}.preco-l .opcao .valor{margin-left:30px;flex-basis:100%}}.oferta h3{font-size:20px}.regra{font-size:14px!important;line-height:20px!important}
 .tempo-linha[hidden]{display:none!important}.tempo-linha{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}.tempo-linha::before{content:"";position:absolute;left:12.5%;right:12.5%;top:11px;height:4px;background:#A9DCBF}.tempo-linha li{position:relative;text-align:center;padding-top:32px;font-size:14px;line-height:20px;font-weight:500}.tempo-linha li::before{content:"";position:absolute;top:0;left:50%;margin-left:-13px;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--verde)}.tempo-linha .presente::before{content:"🎁";border:0;background:none;font-size:22px;line-height:26px}.tempo-linha b{display:block;font-size:16px;line-height:24px}.tempo-linha .presente b{color:#0B5D33}
 .btn-cheio{margin-top:32px;padding:16px;font-size:18px}.centro{text-align:center}.tudo{margin-top:16px;text-align:center}.tudo .grade{text-align:left}
 .parceiro{display:grid;gap:16px;align-items:center}@media (min-width:860px){.parceiro{grid-template-columns:1fr auto;gap:40px}}.card.parceiro p{font-size:16px;line-height:24px}
@@ -214,9 +214,11 @@ section.wrap{padding-top:80px}
 <section class="wrap revela" id="planos">
   <p class="eyebrow">Os planos</p>
   <h2>Escolha como começar</h2>
-  <div class="opcoes duas" role="radiogroup" aria-label="Plano">
-    <label class="opcao"><input type="radio" name="plano" value="dois" checked><div><b>Falcon + IA no WhatsApp</b><span>O ideal: a empresa organizada e o atendimento funcionando.</span></div><span class="valor">R$ 197/mês</span></label>
-    <label class="opcao"><input type="radio" name="plano" value="falcon"><div><b>Só o Falcon</b><span>Dá menos de R$ 4 por dia. Você pode incluir a IA depois.</span></div><span class="valor">R$ 100/mês</span></label>
+  <div class="card preco-l">
+    <div class="pl-topo"><div><p class="etiqueta">Preço de lançamento</p><h3>Falcon</h3></div><p class="pl-valor"><b>R$ 100</b>/mês</p></div>
+    <p><b>Em breve, R$ 147.</b> Quem assina agora mantém o Falcon em R$ 100 enquanto não cancelar.</p>
+    <label class="opcao"><input type="checkbox" id="com-ia"><div><b>Quero também a IA no meu WhatsApp</b><span>Atende 24 horas, entende áudio e agenda. Você também pode incluir depois.</span></div><span class="valor">+ R$ 97/mês</span></label>
+    <p class="pl-total" aria-live="polite">Total: <b id="total">R$ 100/mês</b></p>
   </div>
   <div class="card realce oferta">
     <h3 id="oferta-t">Pague 1 mês e ganhe 2 do Falcon</h3>
@@ -240,7 +242,7 @@ section.wrap{padding-top:80px}
 
 <section class="wrap revela fim">
   <p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2>
-  <div class="faq"><details><summary>E se eu usar só nos primeiros dias?</summary><p>Comece pelo básico: clientes e dinheiro. Os lembretes chamam você, o assistente registra pela conversa e, com o Mercado Pago conectado, os gastos entram sozinhos.</p></details><details><summary>Não sou bom com tecnologia. Vou conseguir?</summary><p>Sim. O Falcon foi feito em palavras simples, e você recebe tutorial de como usar.</p></details><details><summary>Isso vai me dar retorno?</summary><p>O Falcon sozinho não vende por você. Ele mostra o cliente que ficou sem resposta, a conta que falta receber e o gasto que você não via. O retorno vem do que você faz com isso.</p></details><details><summary>É seguro colocar meus dados ali?</summary><p>Você decide o que conectar e pode excluir a sua conta quando quiser. No Mercado Pago, o Falcon apenas visualiza e te atualiza.</p></details><details><summary>Dá pra assinar só a IA de atendimento?</summary><p>Não. Ela é o complemento do Falcon. Mas dá pra assinar só o Falcon e incluir a IA depois.</p></details><details><summary>Preciso de um chip só pra IA?</summary><p>Sim. Um número de WhatsApp exclusivo, da operadora que preferir. O chip é por sua conta.</p></details><details><summary>Preciso fazer a mentoria?</summary><p>Não. Você pode seguir sozinho com o Falcon. Caso não queira, tem a opção da mentoria, apresentada no fim do diagnóstico.</p></details><details><summary>Por que duas notas?</summary><p>No plano com a IA, são dois serviços, de duas empresas. Você faz um pagamento só.</p></details></div>
+  <div class="faq"><details><summary>E se eu usar só nos primeiros dias?</summary><p>Comece pelo básico: clientes e dinheiro. Os lembretes chamam você, o assistente registra pela conversa e, com o Mercado Pago conectado, os gastos entram sozinhos.</p></details><details><summary>Não sou bom com tecnologia. Vou conseguir?</summary><p>Sim. O Falcon foi feito em palavras simples, e você recebe tutorial de como usar.</p></details><details><summary>Isso vai me dar retorno?</summary><p>O Falcon sozinho não vende por você. Ele mostra o cliente que ficou sem resposta, a conta que falta receber e o gasto que você não via. O retorno vem do que você faz com isso.</p></details><details><summary>É seguro colocar meus dados ali?</summary><p>Você decide o que conectar e pode excluir a sua conta quando quiser. No Mercado Pago, o Falcon apenas visualiza e te atualiza.</p></details><details><summary>Dá pra assinar só a IA de atendimento?</summary><p>Não. Ela é o complemento do Falcon. Mas dá pra assinar só o Falcon e incluir a IA depois.</p></details><details><summary>Preciso de um chip só pra IA?</summary><p>Sim. Um número de WhatsApp exclusivo, da operadora que preferir. O chip é por sua conta.</p></details><details><summary>Assino antes ou depois de conhecer a mentoria?</summary><p>Pode assinar antes. A assinatura é do Falcon e a mentoria é contratada à parte: ela é apresentada no fim do diagnóstico, e você decide ali. Se entrar, a condição especial da mentoria passa a valer também na sua assinatura. Assinando antes, você não perde nada e ainda passa pra frente na fila.</p></details><details><summary>Preciso fazer a mentoria?</summary><p>Não. Você pode seguir sozinho com o Falcon. Caso não queira, tem a opção da mentoria, apresentada no fim do diagnóstico.</p></details><details><summary>Por que duas notas?</summary><p>No plano com a IA, são dois serviços, de duas empresas. Você faz um pagamento só.</p></details></div>
 </section>
 </main>
 <footer class="wrap rodape"><p>Programa de Aceleração Altas Vendas · Porto Alegre, RS</p><p><a href="../../privacidade.html">Política de privacidade</a></p></footer>
@@ -265,7 +267,7 @@ const carro = $('#carro'); document.querySelectorAll('.seta').forEach(b => b.onc
 // Quando os links do Asaas existirem, colar em LINKS
 const LINKS = { falcon: '', dois: '' };
 const PLANOS = { falcon: ['Falcon', 100, 0], dois: ['Falcon + IA de atendimento no WhatsApp', 197, 97] };
-const plano = () => $('input[name=plano]:checked').value;
+const plano = () => $('#com-ia').checked ? 'dois' : 'falcon';
 // A oferta vale 7 dias pra cada pessoa, contando da primeira vez que ela abre a página
 const OFERTA = (() => {
   let ini = Date.now();
@@ -275,18 +277,19 @@ const OFERTA = (() => {
 })();
 const pintar = () => {
   const [, cheio, resto] = PLANOS[plano()];
+  $('#total').textContent = `R$ ${cheio}/mês`;
   if (!OFERTA.vale) {
     $('#oferta-t').textContent = 'Sem fidelidade'; $('#tempo').hidden = true;
     $('#tempo-total').innerHTML = `<b>R$ ${cheio} por mês.</b> Você cancela quando quiser.`;
-    $('#regra').textContent = `Sua semana pra pagar 1 mês e ganhar 2 do Falcon terminou em ${OFERTA.dia}. Agora ela vale só pra quem entra na mentoria.`;
+    $('#regra').textContent = `Sua semana pra pagar 1 mês e ganhar 2 do Falcon terminou em ${OFERTA.dia}.`;
     return;
   }
   const m = [cheio, resto, resto, cheio];
   $('#tempo').innerHTML = m.map((v, n) => `<li${n === 1 || n === 2 ? ' class="presente"' : ''}>Mês ${n + 1}<b>${v ? 'R$ ' + v : 'Grátis'}</b></li>`).join('');
-  $('#tempo-total').innerHTML = `Em 4 meses: <b>R$ ${m.reduce((a, b) => a + b)}</b> em vez de R$ ${cheio * 4}.` + (resto ? ' Nos meses 2 e 3, você paga só a IA.' : ' Do mês 4 em diante, valor normal.');
-  $('#regra').innerHTML = `Pra você, vale até <b>${OFERTA.dia}</b>. Depois, só pra quem entra na mentoria.`;
+  $('#tempo-total').innerHTML = `Em 4 meses: <b>R$ ${m.reduce((a, b) => a + b)}</b> em vez de R$ ${cheio * 4}.` + (resto ? ' Nos meses 2 e 3, você paga só a IA.' : ' Do mês 4 em diante, R$ 100 por mês.');
+  $('#regra').innerHTML = `Pra você, vale até <b>${OFERTA.dia}</b>.`;
 };
-document.querySelectorAll('input[name=plano]').forEach(e => e.onchange = pintar); pintar();
+$('#com-ia').onchange = pintar; pintar();
 const zap = (n, t) => window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
 $('#assinar').onclick = () => { const k = plano(); if (LINKS[k]) { location.href = LINKS[k]; return; } zap(AV_HUMANO, 'Oi! Quero assinar e virar prioridade na fila do diagnóstico.\nPlano: ' + PLANOS[k][0] + ', R$ ' + PLANOS[k][1] + '/mês.' + (OFERTA.vale ? '\nOferta: pago 1 mês e ganho 2 do Falcon (até ' + OFERTA.dia + ').' : '') + '\nMe manda o pagamento?'); };
 $('#parceiro').onclick = () => zap(AV_HUMANO, 'Oi! Dou mentoria e quero ser parceiro do Falcon. Pode me mandar as perguntas?');
