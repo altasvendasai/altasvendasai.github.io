@@ -106,7 +106,7 @@ section.wrap{padding-top:80px}
 <header class="wrap topo-novo">
   <div>
     <h1>Controle a sua operação sem que ela controle você.</h1>
-    <p class="lead">Clientes, vendas, dinheiro e bons hábitos organizados em um lugar só. Você enxerga onde a venda trava, decide com clareza e sabe o que fazer hoje.</p>
+    <p class="lead">Compromissos, clientes, vendas e financeiro organizados em um lugar só, com IA embarcada. Você enxerga onde a venda trava, decide com clareza e sabe na hora o que fazer.</p>
     <a class="btn btn-principal" href="#planos">Quero otimizar e automatizar minhas vendas</a>
     <p class="selo">7 dias de garantia · sem fidelidade</p>
   </div>
@@ -249,7 +249,7 @@ section.wrap{padding-top:80px}
 </section>
 </main>
 <footer class="wrap rodape"><p>Programa de Aceleração Altas Vendas · Porto Alegre, RS</p><p><a href="../../privacidade.html">Política de privacidade</a></p></footer>
-<dialog class="saida" id="saida" aria-labelledby="saida-t"><h3 id="saida-t">Antes de sair: comece com R$ 50</h3><p>Você já entra no Falcon hoje e passa pra frente na fila do diagnóstico. Os outros R$ 50, só na entrega. E são 7 dias de garantia.</p><button class="btn btn-principal" id="saida-sim" type="button">Quero começar com R$ 50</button><button class="nao" id="saida-nao" type="button">Agora não</button></dialog>
+<dialog class="saida" id="saida" aria-labelledby="saida-t"><h3 id="saida-t">Super oferta: entre hoje por R$&nbsp;50</h3><p>Os outros R$&nbsp;50, você só paga quando receber o seu diagnóstico.</p><p><b>E você garante a proposta irrecusável que vamos fazer na entrega</b>, pra quem quer automatizar a empresa inteira. Ela é só pra quem assina até <b id="saida-dia"></b>.</p><button class="btn btn-principal" id="saida-sim" type="button">Garantir por R$&nbsp;50</button><button class="nao" id="saida-nao" type="button">Agora não</button></dialog>
 <a class="wpp" data-msg="Oi! Estou vendo a página do Falcon e queria tirar uma dúvida." id="wpp" target="_blank" rel="noopener" aria-label="Dúvidas? Teste nossa IA no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
   <span>Dúvidas? Teste nossa IA</span>
@@ -318,7 +318,7 @@ $('#com-ia').onchange = pintar; pintar();
 const zap = (n, t) => window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
 $('#assinar').onclick = () => { const k = plano(); if (LINKS[k]) { location.href = LINKS[k]; return; } zap(AV_HUMANO, 'Oi! Quero assinar e virar prioridade na fila do diagnóstico.\nPlano: ' + PLANOS[k][0] + ', R$ ' + PLANOS[k][1] + '/mês.' + (OFERTA.vale ? '\nCondição: R$ ' + (PLANOS[k][1] - METADE) + ' hoje e R$ ' + METADE + ' na entrega do diagnóstico (até ' + OFERTA.dia + ').' : '') + (VENDEDOR ? '\nIndicação: ' + VENDEDOR : '') + '\nMe manda o pagamento?'); };
 // Aviso de saída: uma vez por visita, só com a condição valendo. Computador: mouse saindo por cima. Celular: botão voltar.
-const saida = $('#saida');
+const saida = $('#saida'); $('#saida-dia').textContent = OFERTA.dia;
 if (OFERTA.vale && saida.showModal) {
   let mostrou = false, armado = false;
   try { mostrou = !!sessionStorage.getItem('falcon_saida'); } catch (e) {}
