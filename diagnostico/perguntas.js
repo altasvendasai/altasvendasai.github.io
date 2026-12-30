@@ -138,8 +138,8 @@ window.DIAG = {
     {id:"custo_fixos", grupo:"Teus custos do mês", tipo:"valor", q:"E com gastos fixos?", ajuda:"Aluguel, salários, internet, ferramentas.", ph:"R$ 0", semResposta:"Não sei"},
     {id:"custo_prolabore", grupo:"Teus custos do mês", tipo:"valor", q:"E o teu pró-labore?", ajuda:"O salário que tu tira da empresa.", ph:"R$ 0", semResposta:"Não sei"},
 
-    // Um foco só (Élton: não dá pra fazer os dois ao mesmo tempo). Quem marca produtos digitais vende pra quem quer aprender, então responde um bloco a mais
-    {id:"rumo", grupo:"Teu próximo passo", tipo:"escolha", q:"Em qual desses tu vai focar primeiro?", ajuda:"É um de cada vez: quando esse estiver andando bem, tu parte pro outro. Produto digital é o teu conhecimento virando curso, mentoria, aula ou e-book.",
+    // Quem marca produtos digitais (sozinho ou junto) vende pra quem quer aprender, então responde um bloco a mais
+    {id:"rumo", grupo:"Teu próximo passo", tipo:"varias", q:"O que tu quer pro teu negócio agora?", ajuda:"Pode marcar um ou os dois. Produto digital é o teu conhecimento virando curso, mentoria, aula ou e-book.",
       ops:["Aumentar e automatizar minhas vendas. Sair do operacional","Criar, vender e escalar meus próprios produtos digitais"]},
     ...[
       {id:"dig_ensina", tipo:"longo", q:"O que tu sabe fazer que outras pessoas pagariam pra aprender?", ajuda:"Pode ser uma técnica, um jeito de atender ou um caminho que deu certo pra ti."},
