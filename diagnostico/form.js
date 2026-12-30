@@ -62,7 +62,8 @@ window.FORM = (function(){
   let cfg, P, st;
   const salvar = () => CAIXA.poe(cfg.chave, st);
   const lista = v => [].concat(v || []);
-  const pula = p => !!(p.soSe && !lista(p.soSe.valor).includes(st.r[p.soSe.id]));
+  // soSe: só aparece com aquela resposta (valor) ou se a resposta tiver aquele trecho (contem, pra "varias")
+  const pula = p => { if(!p.soSe) return false; const v = String(st.r[p.soSe.id] ?? ""); return !(p.soSe.contem ? v.includes(p.soSe.contem) : lista(p.soSe.valor).includes(v)); };
   const visiveis = () => P.map((p, i) => i).filter(i => !pula(P[i]));
   const dinheiro = v => { const d = String(v).replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 9); return d ? "R$ " + Number(d).toLocaleString("pt-BR") : ""; };
   function telefone(v){
