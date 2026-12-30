@@ -180,6 +180,5 @@ window.FORM = (function(){
     if(c.ref) st.ref = c.ref; else if(!st.ref) st.ref = novoRef();
     return st;
   }
-  return {abre, intro, respostas, salvar, progresso, telefone,
-    limpa: () => { CAIXA.tira(cfg.chave); location.reload(); }};
+  return {abre, intro, respostas, salvar, progresso, telefone};
 })();
