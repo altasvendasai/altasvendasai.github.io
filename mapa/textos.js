@@ -5,6 +5,9 @@ const TX = {
   // === 1) AVISO DO TOPO ===
   aviso: "Como prometido, tu recebeu teu diagnóstico gratuito, na hora, sem falar com ninguém. Este mapa é outra coisa: foi feito por um humano que dedicou horas — talvez dias — analisando o teu processo pra montar o passo a passo completo. Nada mais justo que ter um valor. Aqui embaixo tem a prévia pra tu ler. Se fizer sentido, é só tocar no botão e comprar. Depois da compra, aqui dentro tá o passo a passo do que tu deve fazer pra botar o plano em ação.",
 
+  // === 2) CASTELO ===
+  castelo: "Todo negócio forte sobe na mesma ordem: marca, mecanismo de vendas, posicionamento, produtos e jornada. O que muda é o modelo, e este é o teu.",
+
   // === 4) OFERTA ===
   bonus: "1 mês de Falcon grátis",
   bonusDepois: "Depois, 2 meses pela metade do preço, sem cartão. É tipo linha pré-paga: pagou, entrou crédito, voltou a funcionar.",

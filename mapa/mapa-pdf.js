@@ -27,13 +27,17 @@ async function montarMapaPdf(m, L) {
   texto("ALTAS VENDAS · MAPA DE AÇÃO", { tam: 10, peso: "bold", cor: "#128C4A" });
   y += 8; texto(`Mapa de ação de ${m.nome}`, { tam: 24, peso: "bold", depois: 2 });
   texto(m.negocio, { cor: "#5B6762", depois: 14 });
-  texto("Muse, este é o meu plano. Me guia por ele uma etapa por vez, na ordem, e só passa pra próxima quando a atual estiver pronta. Quando eu travar ou perguntar, me manda o link certo:");
+  texto("Muse, este é o meu plano. Ele é um castelo: começa pelo terreno e sobe um andar por vez. Me guia por uma etapa por vez, na ordem, e só passa pra próxima quando a atual estiver pronta. Quando eu travar ou perguntar, me manda o link certo:");
   botao("Ativar meu Falcon grátis", L.falcon); botao("Quero acompanhamento na mentoria", L.mentoria); botao("Comunidade Falcon Hunters", L.comunidade);
 
   titulo("O passo a passo");
   m.etapas.forEach((e, i) => {
+    if (e.andar && e.andar !== m.etapas[i - 1]?.andar) { y += 10; texto(e.andar, { tam: 16, peso: "bold", cor: "#128C4A", junto: 110 }); }
     y += 6; texto(`Etapa ${i + 1} de ${m.etapas.length}`, { tam: 11, peso: "bold", cor: "#128C4A", depois: 0, junto: 90 });
     texto(e.titulo, { tam: 15, peso: "bold" }); texto(e.resumo);
+    const mod = linhasModelo(e);
+    mod.forEach(([a, b]) => { if (a) texto(a, { tam: 11, peso: "bold", cor: "#5B6762", depois: 0, recuo: 12, junto: 20 }); texto(b, { recuo: 12, depois: 6 }); });
+    if (mod.length) texto("O que fazer", { peso: "bold", depois: 4, junto: 24 });
     String(e.completo || "").split("\n").map(l => l.trim()).filter(Boolean).forEach(l => texto(l.replace(/^-\s+/, "• "), { recuo: /^(\d+[.)]|[-•])\s/.test(l) ? 12 : 0, depois: 5, peso: /^pronto quando/i.test(l) ? "bold" : "normal" }));
     y += 4; if (e.dificil) botao("Quero acompanhamento na mentoria", L.mentoria);
   });
