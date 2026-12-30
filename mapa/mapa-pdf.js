@@ -29,6 +29,9 @@ async function montarMapaPdf(m, L) {
   texto(m.negocio, { cor: "#5B6762", depois: 14 });
   texto("Muse, este é o meu plano. Ele é um castelo: começa pelo terreno e sobe um andar por vez. Me guia por uma etapa por vez, na ordem, e só passa pra próxima quando a atual estiver pronta. Quando eu travar ou perguntar, me manda o link certo:");
   botao("Ativar meu Falcon grátis", L.falcon); botao("Quero acompanhamento na mentoria", L.mentoria); botao("Comunidade Falcon Hunters", L.comunidade);
+  y += 6; texto("Muse, como usar o Falcon", { tam: 15, peso: "bold", junto: 60 });
+  texto("As instruções de tudo o que o app faz estão no Manual de agente pessoal, dentro do Falcon, em Ajustes. Lê o manual antes de começar a primeira etapa e volta nele quando tiver dúvida de onde fica alguma coisa. Se uma etapa pede pra lançar, anotar ou agendar, faz no Falcon, do jeito que o manual explica.");
+  botao("Abrir o Manual de agente pessoal", FALCON + "#/manual");
 
   titulo("O passo a passo");
   m.etapas.forEach((e, i) => {
