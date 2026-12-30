@@ -35,6 +35,23 @@ h3{font-size:1.1rem;line-height:1.35;font-weight:800}
 .modelo dd{font-size:1rem;color:var(--texto);margin:.1rem 0 0;overflow-wrap:anywhere}
 .modelo dd::first-letter{text-transform:uppercase}
 
+/* Material de apoio: fecha e abre, um quadro por assunto */
+.apoio{margin-top:1rem;border:1.5px solid var(--linha);border-radius:14px;overflow:hidden}
+.apoio summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem}
+.apoio summary::-webkit-details-marker{display:none}
+.apoio summary::after{content:"";flex:none;width:.55rem;height:.55rem;border:solid var(--verde);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.apoio[open] summary::after{transform:rotate(225deg)}
+.apoio summary b{display:block;font-size:1rem}
+.apoio summary small{display:block;font-size:.88rem;line-height:1.4;color:var(--cinza);margin-top:.15rem}
+.bloco{padding:.9rem 1rem;border-top:1px solid var(--linha)}
+.bloco h4{font-size:1rem;font-weight:800;color:#0E6B39;margin-bottom:.35rem}
+.bloco p{font-size:1rem;margin:.35rem 0;overflow-wrap:anywhere}
+.bloco ol,.bloco ul{padding-left:1.3rem;margin:.4rem 0}
+.bloco ul{list-style:disc}
+.bloco li{font-size:1rem;color:#33413B;margin:.4rem 0;padding-left:.15rem;overflow-wrap:anywhere}
+.bloco li::marker{color:var(--verde);font-weight:800}
+.oferta .tem{margin-bottom:1.1rem;font-size:1rem}
+
 /* === BLOCO 2B: CASTELO === */
 .castelo{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;margin:3.4rem 0 .6rem}
 .castelo a{position:relative;display:block;width:calc(100% - (var(--i) * 4.5%));background:var(--tinta);color:#fff;text-decoration:none;text-align:center;padding:.75rem .6rem;border-radius:5px}

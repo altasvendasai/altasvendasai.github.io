@@ -35,10 +35,13 @@ async function montarMapaPdf(m, L) {
     if (e.andar && e.andar !== m.etapas[i - 1]?.andar) { y += 10; texto(e.andar, { tam: 16, peso: "bold", cor: "#128C4A", junto: 110 }); }
     y += 6; texto(`Etapa ${i + 1} de ${m.etapas.length}`, { tam: 11, peso: "bold", cor: "#128C4A", depois: 0, junto: 90 });
     texto(e.titulo, { tam: 15, peso: "bold" }); texto(e.resumo);
-    const mod = linhasModelo(e);
+    const mod = linhasModelo(e), p = partes(e);
+    const linhas = t => String(t || "").split("\n").map(l => l.trim()).filter(Boolean).forEach(l => texto(l.replace(/^-\s+/, "• "), { recuo: /^(\d+[.)]|[-•])\s/.test(l) ? 12 : 0, depois: 5, peso: /^pronto quando/i.test(l) ? "bold" : "normal" }));
     mod.forEach(([a, b]) => { if (a) texto(a, { tam: 11, peso: "bold", cor: "#5B6762", depois: 0, recuo: 12, junto: 20 }); texto(b, { recuo: 12, depois: 6 }); });
     if (mod.length) texto("O que fazer", { peso: "bold", depois: 4, junto: 24 });
-    String(e.completo || "").split("\n").map(l => l.trim()).filter(Boolean).forEach(l => texto(l.replace(/^-\s+/, "• "), { recuo: /^(\d+[.)]|[-•])\s/.test(l) ? 12 : 0, depois: 5, peso: /^pronto quando/i.test(l) ? "bold" : "normal" }));
+    linhas(p.fazer);
+    if (p.blocos.length) { y += 6; texto("Como fazer, mastigado", { tam: 14, peso: "bold", cor: "#128C4A", depois: 4, junto: 60 }); }
+    p.blocos.forEach(b => { if (b.titulo) texto(b.titulo, { peso: "bold", depois: 3, junto: 24 }); linhas(b.texto); y += 3; });
     y += 4; if (e.dificil) botao("Quero acompanhamento na mentoria", L.mentoria);
   });
 
