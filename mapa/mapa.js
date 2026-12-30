@@ -26,7 +26,7 @@ async function chama(caminho, corpo) {
 const metade = t => { const p = t.split(" "); return p.slice(0, Math.ceil(p.length / 2)).join(" "); };
 let demoPago = Q.get("exemplo") === "pago";
 const LIGA = DEMO ? {
-  ver: async () => ({ nome: EXEMPLO.nome, negocio: EXEMPLO.negocio, pago: demoPago, etapas: demoPago ? EXEMPLO.etapas : EXEMPLO.etapas.map(e => ({ titulo: e.titulo, previa: metade(e.resumo) })) }),
+  ver: async () => ({ nome: EXEMPLO.nome, negocio: EXEMPLO.negocio, pago: demoPago, etapas: demoPago ? EXEMPLO.etapas : EXEMPLO.etapas.map(e => ({ titulo: e.titulo, andar: e.andar, previa: metade(e.resumo) })) }),
   criar: async () => ({ copia: "PIX-DE-EXEMPLO-NAO-PAGAR-00020126", qr: "" }),
   pago: async () => demoPago
 } : {
@@ -51,16 +51,49 @@ function passoHtml(texto) {
   }
   fecha(); return sai;
 }
+// Depois da linha "Material de apoio:" vem a explicação mastigada. "> Assunto" abre um bloco dela.
+function partes(e) {
+  const [fazer, ...resto] = String(e.completo || "").split(/^[ \t]*material de apoio[ \t]*:[ \t]*$/im), blocos = [];
+  for (const l of resto.join("\n").split("\n").map(x => x.trim()).filter(Boolean)) {
+    const t = l.match(/^>\s*(.+)$/);
+    if (t) blocos.push({ titulo: t[1], texto: "" });
+    else { if (!blocos.length) blocos.push({ titulo: "", texto: "" }); blocos[blocos.length - 1].texto += l + "\n"; }
+  }
+  return { fazer, blocos };
+}
+const apoioHtml = b => b.length ? `<details class="apoio"><summary><span><b>Como fazer, mastigado</b><small>${esc(b.map(x => x.titulo).filter(Boolean).slice(0, 3).join(", "))}${b.length > 3 ? " e mais" : ""}</small></span></summary>${b.map(x => `<div class="bloco">${x.titulo ? `<h4>${esc(x.titulo)}</h4>` : ""}${passoHtml(x.texto)}</div>`).join("")}</details>` : "";
+// "Rótulo: conteúdo" vira uma linha do quadro. Rótulo sem conteúdo não aparece.
+const linhasModelo = e => String(e.modelo || "").split("\n").map(l => l.trim()).filter(l => l && !/:$/.test(l)).map(l => { const i = l.indexOf(":"); return i > 0 ? [l.slice(0, i), l.slice(i + 1).trim()] : ["", l]; });
+const modeloHtml = e => { const l = linhasModelo(e); return l.length ? `<dl class="modelo">${l.map(([a, b]) => `<div>${a ? `<dt>${esc(a)}</dt>` : ""}<dd>${esc(b)}</dd></div>`).join("")}</dl>` : ""; };
+// Etapas seguidas do mesmo andar ficam juntas. Mapa sem andar continua numa lista só.
+function andares(m) {
+  const g = [];
+  m.etapas.forEach((e, i) => { const n = e.andar || ""; if (!g.length || g[g.length - 1].nome !== n) g.push({ nome: n, itens: [] }); g[g.length - 1].itens.push([e, i]); });
+  return g.map(x => { const i = x.nome.indexOf(":"); return { ...x, curto: i > 0 ? x.nome.slice(0, i) : x.nome, sobre: i > 0 ? x.nome.slice(i + 1).trim() : "" }; });
+}
+const quantas = n => `${n} ${n > 1 ? "etapas" : "etapa"}`;
+// O castelo desenhado: o primeiro andar fica embaixo, e tocar leva até ele
+const casteloHtml = g => `<nav class="castelo" aria-label="Andares do castelo"><span class="mastro" aria-hidden="true"></span>${g.map((a, i) => `<a href="#andar-${i}" style="--i:${i};--n:${g.length}"><b>${esc(a.curto)}</b><span>${esc(a.sobre)}</span></a>`).reverse().join("")}</nav>
+  <p class="nota">Começa por baixo e sobe um andar por vez. Toca num andar pra abrir.</p>`;
+function etapasHtml(m, cartao) {
+  const g = andares(m), lista = a => `<ol class="etapas">${a.itens.map(([e, i]) => cartao(e, i)).join("")}</ol>`;
+  if (!g.some(a => a.nome)) return g.map(lista).join("");
+  return casteloHtml(g) + g.map((a, i) => `<details class="andar" id="andar-${i}"${i ? "" : " open"}><summary><span><b>${esc(a.curto || "Mais etapas")}</b>${esc(a.sobre)}<small>${quantas(a.itens.length)}</small></span></summary>${lista(a)}</details>`).join("");
+}
+app.addEventListener("click", ev => {
+  const a = ev.target.closest(".castelo a"); if (!a) return;
+  ev.preventDefault(); const d = document.querySelector(a.getAttribute("href")); d.open = true; d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+});
 const topo = (sobre, titulo) => `<p class="negocio">${esc(sobre)}</p><h1>${esc(titulo)}</h1>`;
 
 // === BLOCO 3: ANTES DA COMPRA ===
 function telaPrevia(m) {
   app.innerHTML = `${topo(m.negocio, `${m.nome}, teu mapa de ação ficou pronto`)}
   <p class="aviso">${esc(TX.aviso)}</p>
-  <section class="sec"><h2>A prévia do teu mapa</h2>
-    <ol class="etapas">${m.etapas.map((e, i) => `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
-      <p class="corte">${esc(e.previa)}…</p><p class="trava">🔒 Abre depois da compra</p></li>`).join("")}</ol></section>
-  <section class="sec oferta" id="oferta"><h2>Mapa de ação completo</h2><p class="preco">R$ ${PRECO}</p>
+  <section class="sec"><h2>O castelo do teu negócio</h2><p class="lead">${esc(TX.castelo)}</p>
+    ${etapasHtml(m, (e, i) => `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
+      <p class="corte">${esc(e.previa)}…</p><p class="trava">🔒 Abre depois da compra</p></li>`)}</section>
+  <section class="sec oferta" id="oferta"><h2>Mapa de ação completo</h2><p class="preco">R$ ${PRECO}</p><p class="tem">${esc(TX.mapaTem)}</p>
     <div class="bonus"><b>+ Bônus: ${esc(TX.bonus)}</b><span>${esc(TX.bonusDepois)}</span><span>${esc(TX.bonusSo)}</span></div>
     <h3>O que tu recebe no Falcon grátis</h3>
     <ul class="recebe">${TX.recebe.map(r => `<li>${esc(r[0])}${r[1] ? `<small>${esc(r[1])}</small>` : ""}</li>`).join("")}</ul>
@@ -77,10 +110,10 @@ function telaMapa(m) {
   app.innerHTML = `${topo(m.negocio, `${m.nome}, teu mapa está liberado`)}
   <div class="pilha">${fora(L.falcon, "Ativar meu Falcon grátis")}<button class="btn escuro" id="muse">Compartilhar com o Muse</button></div>
   <p class="nota" id="muse-nota" role="status">Gera um PDF do mapa pra tu mandar no WhatsApp do Muse.</p>
-  <section class="sec"><h2>Teu passo a passo</h2>
-    <ol class="etapas">${m.etapas.map((e, i) => `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
-      <p>${esc(e.resumo)}</p><div class="passo">${passoHtml(e.completo)}</div>
-      ${e.dificil ? `<a class="btn claro" href="#mentoria">Quero acompanhamento na mentoria</a>` : ""}</li>`).join("")}</ol></section>
+  <section class="sec"><h2>O castelo do teu negócio</h2>
+    ${etapasHtml(m, (e, i) => { const p = partes(e); return `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
+      <p>${esc(e.resumo)}</p>${modeloHtml(e)}<div class="passo">${e.modelo ? "<b>O que fazer</b>" : ""}${passoHtml(p.fazer)}</div>${apoioHtml(p.blocos)}
+      ${e.dificil ? `<a class="btn claro" href="#mentoria">Quero acompanhamento na mentoria</a>` : ""}</li>`; })}</section>
   <section class="sec"><h2>Quando ligar a IA no WhatsApp</h2><p>São ${esc(TX.iaPreco)}. Vale a pena quando:</p>
     <ul class="sinais">${TX.iaSinais.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
     <p class="segura"><b>Ainda não bateu?</b> ${esc(TX.iaAinda)}</p></section>

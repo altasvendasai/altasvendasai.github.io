@@ -102,32 +102,59 @@ window.DIAG = {
       ops:["Vendas e clientes","Atendimento","Financeiro","Meu tempo"]}
   ],
 
+  // Saíram do formulário do mapa em 30/12/2026. Ficam só pro painel mostrar quem respondeu antes.
+  perguntasMapaAntigas: [
+    {id:"vende_para", grupo:"Perguntas antigas", q:"Pra quem tu vende?"},
+    {id:"captacao", grupo:"Perguntas antigas", q:"O que tu faz na prática pra atrair clientes?"},
+    {id:"ferramentas_uso", grupo:"Perguntas antigas", q:"Quais ferramentas tu já usa na empresa?"},
+    {id:"mentoria_antes", grupo:"Perguntas antigas", q:"Tu já fez mentoria, consultoria ou curso pra empresa? Como foi?"}
+  ],
+
   // MAPA DE AÇÃO: /diagnostico/mapa/ (só o que o diagnóstico na hora não perguntou)
   perguntasMapa: [
     {id:"negocio", grupo:"Tua empresa", tipo:"texto", q:"Qual é o nome da tua empresa?", ph:"Ex.: Studio Bella, Center Calçados"},
     {id:"instagram", grupo:"Tua empresa", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@tuaempresa", semResposta:"Não tenho Instagram"},
     {id:"site", grupo:"Tua empresa", tipo:"texto", q:"E o site ou a página de vendas?", ph:"www.tuaempresa.com.br", semResposta:"Não tenho"},
     {id:"servicos", grupo:"Tua empresa", tipo:"longo", q:"Quais produtos ou serviços tu vende, e o preço de cada um?", ajuda:"Um por linha, começando pelos que mais vendem. Ex.: Limpeza de pele R$ 180"},
-    {id:"vende_para", grupo:"Tua empresa", tipo:"escolha", q:"Pra quem tu vende?", ops:["Consumidor final","Outras empresas","Os dois"]},
     {id:"cliente_quem", grupo:"Tua empresa", tipo:"longo", q:"Quem é o teu cliente ideal?", ajuda:"Quem é essa pessoa e o que ela quer resolver quando te procura."},
 
-    {id:"captacao", grupo:"Teus clientes", tipo:"longo", q:"O que tu faz na prática pra atrair clientes?", ajuda:"Ex.: posto 3 vezes por semana, peço indicação, faço parceria."},
     {id:"anuncio", grupo:"Teus clientes", tipo:"escolha", q:"Tu faz anúncio pago?", ops:["Faço hoje","Já fiz, mas parei","Nunca fiz"]},
     {id:"anuncio_mes", grupo:"Teus clientes", tipo:"valor", q:"Quanto tu investe por mês em anúncio?", ph:"R$ 0", semResposta:"Não sei", soSe:{id:"anuncio", valor:"Faço hoje"}},
     {id:"objecao", grupo:"Teus clientes", tipo:"longo", q:"Quando o cliente não compra, o que tu mais ouve?", ajuda:"Ex.: tá caro · vou pensar · some sem responder"},
     {id:"recompra", grupo:"Teus clientes", tipo:"escolha", q:"O cliente costuma comprar de novo?", ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
     {id:"lista", grupo:"Teus clientes", tipo:"escolha", q:"Quantos contatos de clientes antigos tu tem?", ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000","Não sei"]},
 
+    {id:"tentou_antes", grupo:"Teus clientes", tipo:"longo", q:"O que o cliente já tentou antes de te achar?", ajuda:"Ex.: fez em casa · comprou mais barato e não gostou · foi em outro profissional.", semResposta:"Não sei"},
+    {id:"causa_problema", grupo:"Teus clientes", tipo:"longo", q:"Na tua opinião, por que o problema dele acontece?", ajuda:"O que tu enxerga e a maioria não vê."},
+
+    // Daqui saem os arquétipos, o mecanismo, a tese e as histórias do mapa
+    {id:"por_que_comecou", grupo:"Tua marca", tipo:"longo", q:"Por que tu começou esse negócio, e qual foi a maior dificuldade até aqui?", ajuda:"A história de verdade, do teu jeito."},
+    {id:"indigna", grupo:"Tua marca", tipo:"longo", q:"O que todo mundo do teu ramo faz e tu acha errado?", ajuda:"E como tu faz diferente."},
+    {id:"elogio", grupo:"Tua marca", tipo:"longo", q:"O que os clientes mais elogiam em ti?", ajuda:"Escreve com as palavras deles."},
+    {id:"como_entrega", grupo:"Tua marca", tipo:"longo", q:"Como tu entrega o teu serviço ou produto, passo a passo?", ajuda:"Do momento em que o cliente chega até ele sair satisfeito."},
+    {id:"melhores_resultados", grupo:"Tua marca", tipo:"longo", q:"Me conta teus 3 melhores resultados com clientes.", ajuda:"Como estava antes e como ficou. Não precisa dizer o nome.", semResposta:"Ainda não tenho resultados pra contar"},
+
+    {id:"lucro_cansa", grupo:"Teu trabalho", tipo:"longo", q:"Qual parte do teu negócio te dá mais lucro e te cansa menos? E qual tu largaria primeiro, se pudesse ver ela andando sem ti?"},
+    {id:"cobrar_mais", grupo:"Teu trabalho", tipo:"longo", q:"O que te impede de cobrar mais caro hoje?"},
+    {id:"melhor_oferta", grupo:"Teu trabalho", tipo:"longo", q:"Se um cliente dissesse \"dinheiro não é problema, quero o melhor que tu tem\", o que tu entregaria pra ele?"},
+
     {id:"contatos_dia", grupo:"Teu atendimento", tipo:"escolha", q:"Quantas pessoas novas te chamam por dia?", ops:["Menos de 1","De 1 a 5","De 6 a 20","De 21 a 50","Mais de 50"]},
     {id:"tempo_resposta", grupo:"Teu atendimento", tipo:"escolha", q:"Em quanto tempo tu responde um cliente novo?", ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só no outro dia"]},
     {id:"equipe", grupo:"Teu atendimento", tipo:"escolha", q:"Quantas pessoas trabalham na empresa, contando contigo?", ops:["Só eu","2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"]},
-    {id:"ferramentas_uso", grupo:"Teu atendimento", tipo:"longo", q:"Quais ferramentas tu já usa na empresa?", ajuda:"Ex.: WhatsApp Business, planilha, ChatGPT, Canva, sistema de vendas.", semResposta:"Não uso nenhuma"},
 
     {id:"custo_produtos", grupo:"Teus custos do mês", tipo:"valor", q:"Quanto tu gasta por mês com produtos e materiais?", ph:"R$ 0", semResposta:"Não sei"},
     {id:"custo_fixos", grupo:"Teus custos do mês", tipo:"valor", q:"E com gastos fixos?", ajuda:"Aluguel, salários, internet, ferramentas.", ph:"R$ 0", semResposta:"Não sei"},
     {id:"custo_prolabore", grupo:"Teus custos do mês", tipo:"valor", q:"E o teu pró-labore?", ajuda:"O salário que tu tira da empresa.", ph:"R$ 0", semResposta:"Não sei"},
 
-    {id:"mentoria_antes", grupo:"Pra fechar", tipo:"longo", q:"Tu já fez mentoria, consultoria ou curso pra empresa? Como foi?", semResposta:"Nunca fiz"},
+    // Élton: todo mapa arruma primeiro o negócio de hoje. A transição fica marcada como objetivo, junto com a meta de dinheiro.
+    {id:"objetivo_6m", grupo:"Teu objetivo", tipo:"escolha", q:"Além do dinheiro, qual é o teu objetivo pros próximos 6 meses?",
+      ops:["Aumentar e automatizar minhas vendas. Sair do operacional","Aumentar minhas vendas e, futuramente, fazer a transição pra produtos digitais ou outro negócio"]},
+    {id:"transicao", grupo:"Teu objetivo", tipo:"longo", q:"Que transição tu quer fazer?", ajuda:"Ex.: ensinar o que eu sei num curso, dar mentoria, abrir outra empresa.", semResposta:"Ainda não sei",
+      soSe:{id:"objetivo_6m", valor:"Aumentar minhas vendas e, futuramente, fazer a transição pra produtos digitais ou outro negócio"}},
+    {id:"semana_ideal", grupo:"Teu objetivo", tipo:"longo", q:"Imagina que daqui a 6 meses deu tudo certo. Me conta como seria a tua semana ideal.", ajuda:"Com rotina ou sem rotina, do teu jeito: que dias e horas tu trabalha, o que tu não faz mais e o que tu faz com o tempo que sobra."},
+    {id:"nao_topa", grupo:"Pra fechar", tipo:"longo", q:"O que tu não topa fazer de jeito nenhum?", ajuda:"Ex.: aparecer em vídeo, ligar pra cliente, dar aula.", semResposta:"Topo tudo"},
+    {id:"horas_semana", grupo:"Pra fechar", tipo:"escolha", q:"Quantas horas por semana tu consegue separar pra colocar o mapa em prática?", ops:["Até 2 horas","De 2 a 5 horas","De 5 a 10 horas","Mais de 10 horas"]},
+    {id:"tentou_crescer", grupo:"Pra fechar", tipo:"longo", q:"O que tu já tentou pra crescer e não deu certo?", ajuda:"Vale curso, mentoria, anúncio, sócio, promoção.", semResposta:"Ainda não tentei nada"},
     {id:"obs", grupo:"Pra fechar", tipo:"longo", q:"Quer contar mais alguma coisa?", opcional:true}
   ],
 
