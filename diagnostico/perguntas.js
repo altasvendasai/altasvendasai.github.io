@@ -138,17 +138,11 @@ window.DIAG = {
     {id:"custo_fixos", grupo:"Teus custos do mês", tipo:"valor", q:"E com gastos fixos?", ajuda:"Aluguel, salários, internet, ferramentas.", ph:"R$ 0", semResposta:"Não sei"},
     {id:"custo_prolabore", grupo:"Teus custos do mês", tipo:"valor", q:"E o teu pró-labore?", ajuda:"O salário que tu tira da empresa.", ph:"R$ 0", semResposta:"Não sei"},
 
-    // Escolha única: a resposta define o castelo da pessoa (Élton). Quem marca produtos digitais vende pra quem quer aprender, então responde um bloco a mais
-    {id:"rumo", grupo:"Teu próximo passo", tipo:"escolha", q:"O que é mais importante pra ti agora?", ajuda:"Escolhe um só: é ele que define o teu mapa. Produto digital é o teu conhecimento virando curso, mentoria, aula ou e-book.",
-      ops:["Aumentar e automatizar minhas vendas. Sair do operacional","Criar, vender e escalar meus próprios produtos digitais"]},
-    ...[
-      {id:"dig_ensina", tipo:"longo", q:"O que tu sabe fazer que outras pessoas pagariam pra aprender?", ajuda:"Pode ser uma técnica, um jeito de atender ou um caminho que deu certo pra ti."},
-      {id:"dig_quem", tipo:"longo", q:"Quem tu quer ensinar?", ajuda:"Costuma ser alguém diferente do teu cliente de hoje. Ex.: tu atende quem tem dor, mas quer ensinar quem é massoterapeuta."},
-      {id:"dig_trava", tipo:"longo", q:"O que essa pessoa mais quer conseguir, e o que trava ela hoje?"},
-      {id:"dig_ensinou", tipo:"longo", q:"Tu já ensinou alguém? Como foi?", ajuda:"Vale aula, curso, oficina ou ajudar um colega.", semResposta:"Ainda não ensinei ninguém"},
-      {id:"dig_formato", tipo:"varias", outro:true, q:"Como tu te imagina entregando isso?", ajuda:"Pode marcar mais de um.", ops:["Aulas gravadas","Aulas ao vivo","Mentoria em grupo","Acompanhamento individual","E-book ou material pronto","Ainda não sei"]},
-      {id:"dig_aparecer", tipo:"escolha", q:"Tu topa aparecer em vídeo?", ops:["Sim, sem problema","Topo, mas tenho vergonha","Prefiro não aparecer"]}
-    ].map(p => ({...p, grupo:"Teu próximo passo", soSe:{id:"rumo", contem:"produtos digitais"}})),
+    // Élton: todo mapa arruma primeiro o negócio de hoje. A transição fica marcada como objetivo, junto com a meta de dinheiro.
+    {id:"objetivo_6m", grupo:"Teu objetivo", tipo:"escolha", q:"Além do dinheiro, qual é o teu objetivo pros próximos 6 meses?",
+      ops:["Aumentar e automatizar minhas vendas. Sair do operacional","Aumentar minhas vendas e, futuramente, fazer a transição pra produtos digitais ou outro negócio"]},
+    {id:"transicao", grupo:"Teu objetivo", tipo:"longo", q:"Que transição tu quer fazer?", ajuda:"Ex.: ensinar o que eu sei num curso, dar mentoria, abrir outra empresa.", semResposta:"Ainda não sei",
+      soSe:{id:"objetivo_6m", valor:"Aumentar minhas vendas e, futuramente, fazer a transição pra produtos digitais ou outro negócio"}},
     {id:"horas_semana", grupo:"Pra fechar", tipo:"escolha", q:"Quantas horas por semana tu consegue separar pra colocar o mapa em prática?", ops:["Até 2 horas","De 2 a 5 horas","De 5 a 10 horas","Mais de 10 horas"]},
     {id:"mentoria_antes", grupo:"Pra fechar", tipo:"longo", q:"Tu já fez mentoria, consultoria ou curso pra empresa? Como foi?", semResposta:"Nunca fiz"},
     {id:"obs", grupo:"Pra fechar", tipo:"longo", q:"Quer contar mais alguma coisa?", opcional:true}
