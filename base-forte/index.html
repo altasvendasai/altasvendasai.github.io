@@ -66,6 +66,8 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32
 .btn-voltar:hover{color:#fff}
 .btn-voltar[disabled]{opacity:.35;cursor:default}
 .btn-principal.espera{opacity:.55}
+.ferramentas{display:block;text-align:center;text-decoration:none;margin-top:10px;color:#fff}
+.ferramentas[hidden]{display:none}
 .setas{display:flex;justify-content:center;gap:2px;margin:32px auto 0;opacity:0;transition:opacity 400ms var(--curva);cursor:pointer;background:none;border:0;padding:8px}
 .setas.on{opacity:1}
 .setas img{display:block;width:84px;height:auto;animation:mao .9s ease-in-out infinite alternate;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
@@ -90,6 +92,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32
     <button class="btn btn-voltar" id="voltar" type="button" disabled aria-label="Tela anterior">Voltar</button>
     <button class="btn btn-principal" id="avancar" type="button">Próximo &gt;&gt;&gt;</button>
   </div>
+  <a class="btn btn-voltar ferramentas" id="ferramentas" href="../falcon/" hidden>Conhecer ferramentas</a>
 </div>
 
 <script>
@@ -150,6 +153,7 @@ function mostrar(i){
   $cont.textContent = `${i + 1} de ${TELAS.length}`;
   $barra.style.transform = `scaleX(${(i + 1) / TELAS.length})`;
   $vo.disabled = i === 0;
+  document.getElementById('ferramentas').hidden = !ultima;
   $av.textContent = ultima ? 'Quero meu diagnóstico >>>' : 'Próximo >>>';
   $av.classList.add('espera'); $setas.classList.remove('on'); if (i === 0) $tela.appendChild($setas); else $setas.remove();
   const blocos = [...$tela.querySelectorAll('.bloco')];
@@ -173,6 +177,7 @@ $tela.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passi
 $tela.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (dx < -50) $av.click(); else if (dx > 50) $vo.click(); });
 $vo.onclick = () => { if (atual > 0) mostrar(atual - 1); };
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.closest?.('a')) return;
   if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); $av.click(); }
   if (e.key === 'ArrowLeft') $vo.click();
 });
