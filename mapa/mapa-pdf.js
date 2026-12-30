@@ -30,8 +30,6 @@ async function montarMapaPdf(m, L) {
   texto("Muse, este é o meu plano. Me guia por ele uma etapa por vez, na ordem, e só passa pra próxima quando a atual estiver pronta. Quando eu travar ou perguntar, me manda o link certo:");
   botao("Ativar meu Falcon grátis", L.falcon); botao("Quero acompanhamento na mentoria", L.mentoria); botao("Comunidade Falcon Hunters", L.comunidade);
 
-  titulo(TX.contraste); texto(TX.pergunta, { peso: "bold" }); TX.resposta.forEach(p => texto(p));
-
   titulo("O passo a passo");
   m.etapas.forEach((e, i) => {
     y += 6; texto(`Etapa ${i + 1} de ${m.etapas.length}`, { tam: 11, peso: "bold", cor: "#128C4A", depois: 0, junto: 90 });

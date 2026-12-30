@@ -28,17 +28,9 @@ h3{font-size:1.1rem;line-height:1.35;font-weight:800}
 .pronto{font-weight:700}
 .etapa .btn{margin-top:1rem}
 
-/* === BLOCO 3: CONTRASTE === */
+/* === BLOCO 3: QUADRO ESCURO === */
 .escura{background:var(--tinta);color:#EAF3EF;border-radius:22px;padding:1.6rem 1.3rem}
 .escura h2{color:#fff}
-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-weight:700;line-height:1.4;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.9rem 1rem}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--verde-vivo);flex:none}
-details[open] summary::after{content:"–"}
-.resp{margin-top:1rem}
-.resp p{margin-bottom:.95rem;color:#D5E0DB;font-size:1rem}
-.resp p:last-child{margin-bottom:0}
 
 /* === BLOCO 4: OFERTA === */
 .oferta{background:var(--branco);border:2px solid var(--verde-vivo);border-radius:22px;padding:1.5rem 1.3rem}

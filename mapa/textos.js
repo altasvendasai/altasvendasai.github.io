@@ -5,18 +5,6 @@ const TX = {
   // === 1) AVISO DO TOPO ===
   aviso: "Como prometido, tu recebeu teu diagnóstico gratuito, na hora, sem falar com ninguém. Este mapa é outra coisa: foi feito por um humano que dedicou horas — talvez dias — analisando o teu processo pra montar o passo a passo completo. Nada mais justo que ter um valor. Aqui embaixo tem a prévia pra tu ler. Se fizer sentido, é só tocar no botão e comprar. Depois da compra, aqui dentro tá o passo a passo do que tu deve fazer pra botar o plano em ação.",
 
-  // === 3) CONTRASTE ===
-  contraste: "Mapa sem Falcon é plano sem ferramenta.",
-  pergunta: "Se eu quiser só o mapa e jogar dentro do Muse, ele resolve?",
-  resposta: [
-    "Pode. O Muse lê o mapa, entende o plano e até cria um dashboard pra ti. E aí começa a bagunça de novo. Porque dashboard solto não conversa com nada. A ficha do cliente fica num lugar, o controle do dinheiro em outro, a agenda em outro, o retorno de quem não fechou em lugar nenhum. Daqui a 3 meses tu tem dez ferramentas espalhadas, nenhuma enxergando a outra — o mesmo caos de hoje, só que mais bonito. E quando travar, quem mantém? Tu. No meio do operacional que tu queria sair.",
-    "E tem mais: o Muse sem o Falcon não conhece teu negócio. Não sabe quem te chamou ontem e ficou sem resposta, não sabe quanto sobrou no fim do mês, não sabe tua rotina, tuas metas, teus cofrinhos. Toda conversa começa do zero, porque os dados não moram em lugar nenhum. É um consultor brilhante com amnésia.",
-    "O Falcon é o contrário disso. É um app completo de gestão empresarial e pessoal, construído peça por peça ao longo de aproximadamente 1 ano, integrando e conectando ferramentas internas e externas — leads, clientes, mensagens prontas, agenda, vendas, estoque, lucro, cofrinhos, tarefas, rotina e atividade física, tudo num lugar só. E não nasceu de teoria: nasceu dos meus anos de experiência em vendas, marketing, comunicação e planejamento financeiro, resolvendo na prática cada dor que esse app resolve.",
-    "Quando tu joga o mapa no Muse e logo o Falcon por dentro dele, o Muse enxerga teu negócio inteiro e executa o plano contigo, sobre dados reais. O mapa diz o que fazer. O Falcon é onde acontece. O Muse é quem guia.",
-    "Mapa sem Falcon é plano sem ferramenta. Falcon sem mapa é ferramenta sem direção. Juntos, é a tua empresa funcionando praticamente sozinha — e tu fora do operacional, com tempo pra ti, pro teu lazer, pro teu desenvolvimento pessoal e pra tua família.",
-    "E tu não fica sozinho com a ferramenta: dentro do Falcon tem a comunidade Falcon Hunters, onde tu joga tuas dúvidas e eu respondo."
-  ],
-
   // === 4) OFERTA ===
   bonus: "1 mês de Falcon grátis",
   bonusDepois: "Depois, 2 meses pela metade do preço, sem cartão. É tipo linha pré-paga: pagou, entrou crédito, voltou a funcionar.",

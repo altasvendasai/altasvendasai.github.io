@@ -51,8 +51,6 @@ function passoHtml(texto) {
   }
   fecha(); return sai;
 }
-const contraste = aberto => `<section class="sec escura"><h2>${esc(TX.contraste)}</h2>
-  <details${aberto ? " open" : ""}><summary>${esc(TX.pergunta)}</summary><div class="resp">${paragrafos(TX.resposta)}</div></details></section>`;
 const topo = (sobre, titulo) => `<p class="negocio">${esc(sobre)}</p><h1>${esc(titulo)}</h1>`;
 
 // === BLOCO 3: ANTES DA COMPRA ===
@@ -62,7 +60,6 @@ function telaPrevia(m) {
   <section class="sec"><h2>A prévia do teu mapa</h2>
     <ol class="etapas">${m.etapas.map((e, i) => `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
       <p class="corte">${esc(e.previa)}…</p><p class="trava">🔒 Abre depois da compra</p></li>`).join("")}</ol></section>
-  ${contraste(false)}
   <section class="sec oferta" id="oferta"><h2>Mapa de ação completo</h2><p class="preco">R$ ${PRECO}</p>
     <div class="bonus"><b>+ Bônus: ${esc(TX.bonus)}</b><span>${esc(TX.bonusDepois)}</span><span>${esc(TX.bonusSo)}</span></div>
     <h3>O que tu recebe no Falcon grátis</h3>
@@ -80,7 +77,6 @@ function telaMapa(m) {
   app.innerHTML = `${topo(m.negocio, `${m.nome}, teu mapa está liberado`)}
   <div class="pilha">${fora(L.falcon, "Ativar meu Falcon grátis")}<button class="btn escuro" id="muse">Compartilhar com o Muse</button></div>
   <p class="nota" id="muse-nota" role="status">Gera um PDF do mapa pra tu mandar no WhatsApp do Muse.</p>
-  ${contraste(true)}
   <section class="sec"><h2>Teu passo a passo</h2>
     <ol class="etapas">${m.etapas.map((e, i) => `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
       <p>${esc(e.resumo)}</p><div class="passo">${passoHtml(e.completo)}</div>
