@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../form.css?v=1">
+<link rel="stylesheet" href="../form.css?v=2">
 </head>
 <body>
 <header class="topo">
@@ -95,7 +95,9 @@ function resumo(st){
     <h1 class="resumo">${partida(r, nome)}</h1>
     ${ps.length ? `<ul class="pontos">${ps.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
     <p class="chamada">Ninguém decide bem no escuro. Quer receber o mapa passo a passo pra sair daqui?</p>
-    <div class="botoes"><a class="btn" href="../mapa/${location.search}">Receber meu mapa de ação →</a></div></section>`;
+    <div class="botoes"><a class="btn" href="../mapa/${location.search}">Receber meu mapa de ação →</a></div>
+    <button class="refaz" id="refaz" type="button">Responder de novo</button></section>`;
+  document.getElementById("refaz").onclick = () => { CAIXA.tira(CHAVE); location.reload(); };
   window.scrollTo({top:0});
 }
 function fim(st){
@@ -115,7 +117,7 @@ function resgata(){
 }
 
 // === BLOCO 6: INÍCIO ===
-// ?novo no endereço apaga o diagnóstico salvo neste aparelho e começa outro (pra testar de novo)
+// ?novo no endereço apaga o diagnóstico salvo neste aparelho e começa outro (igual ao botão "Responder de novo")
 if(new URLSearchParams(location.search).has("novo")){ CAIXA.tira(CHAVE); history.replaceState(null, "", location.pathname); }
 const st = FORM.abre({chave:CHAVE, P:DIAG.perguntasDiagnostico, intro, fim, textoFim:"Ver meu diagnóstico →"});
 resgata(); ENVIO.tenta();
