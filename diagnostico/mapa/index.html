@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../form.css?v=2">
+<link rel="stylesheet" href="../form.css?v=3">
 </head>
 <body>
 <header class="topo">
@@ -35,7 +35,7 @@
 <main class="wrap" id="app" aria-live="polite"><p class="lead">Carregando…</p></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../perguntas.js?v=31"></script>
+<script src="../perguntas.js?v=32"></script>
 <script src="../form.js?v=1"></script>
 <script src="../varias.js?v=1"></script>
 <script>
@@ -77,6 +77,14 @@ async function fim(st){
   }
   st.fim = true; FORM.salvar(); pronto(st);
 }
+// O que não cabe em pergunta, mas muda o mapa
+const MATERIAL = [
+  ["3 a 5 prints de conversas","De quem comprou e de quem sumiu. Esconde o nome e o telefone."],
+  ["Depoimentos","Só os que o cliente deixou mostrar."],
+  ["Logo, cores e fotos do teu trabalho"],
+  ["Catálogo ou tabela de preços"],
+  ["Um áudio de até 3 minutos","Contando a tua história e onde tu quer chegar."]
+];
 function pronto(st){
   const nome = String(st.nome || "").trim().split(/\s+/)[0];
   FORM.progresso(1);
@@ -85,6 +93,9 @@ function pronto(st){
     <h1>Pronto${nome ? ", " + esc(nome) : ""}.</h1>
     <p class="lead">Vou analisar teu processo e montar teu mapa. Tu recebe o link no teu WhatsApp.</p>
     <p class="lead">O prazo mínimo de entrega é de 7&nbsp;dias.</p>
+    <div class="mandar"><h2>Pra teu mapa sair mais certeiro</h2><p>Me manda no WhatsApp o que tu tiver:</p>
+      <ul>${MATERIAL.map(m => `<li><b>${m[0]}</b>${m[1] ? `<small>${m[1]}</small>` : ""}</li>`).join("")}</ul>
+      <a class="btn" href="https://wa.me/5551982276577?text=${encodeURIComponent(`Oi! Pedi meu mapa de ação${st.r.negocio && !TESTE ? ` (${st.r.negocio})` : ""} e vou te mandar o material.`)}" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
     <div class="botoes"><a class="btn escuro" href="../../falcon/">Conhecer ferramentas</a></div></section>`;
   window.scrollTo({top:0});
 }

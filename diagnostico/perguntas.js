@@ -118,6 +118,17 @@ window.DIAG = {
     {id:"recompra", grupo:"Teus clientes", tipo:"escolha", q:"O cliente costuma comprar de novo?", ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
     {id:"lista", grupo:"Teus clientes", tipo:"escolha", q:"Quantos contatos de clientes antigos tu tem?", ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000","Não sei"]},
 
+    {id:"tentou_antes", grupo:"Teus clientes", tipo:"longo", q:"O que o cliente já tentou antes de te achar?", ajuda:"Ex.: fez em casa · comprou mais barato e não gostou · foi em outro profissional.", semResposta:"Não sei"},
+    {id:"causa_problema", grupo:"Teus clientes", tipo:"longo", q:"Na tua opinião, por que o problema dele acontece?", ajuda:"O que tu enxerga e a maioria não vê."},
+
+    // Daqui saem os arquétipos, o mecanismo, a tese e as histórias do mapa
+    {id:"por_que_comecou", grupo:"Tua marca", tipo:"longo", q:"Por que tu começou esse negócio?", ajuda:"A história de verdade, do teu jeito."},
+    {id:"virada", grupo:"Tua marca", tipo:"longo", q:"Qual dificuldade tu passou, e o que ela mudou em ti?"},
+    {id:"indigna", grupo:"Tua marca", tipo:"longo", q:"O que te indigna no teu mercado?", ajuda:"Aquilo que todo mundo faz e tu não aceita."},
+    {id:"elogio", grupo:"Tua marca", tipo:"longo", q:"O que os clientes mais elogiam em ti?", ajuda:"Escreve com as palavras deles."},
+    {id:"como_entrega", grupo:"Tua marca", tipo:"longo", q:"Como tu entrega o teu serviço ou produto, passo a passo?", ajuda:"Do momento em que o cliente chega até ele sair satisfeito."},
+    {id:"melhores_resultados", grupo:"Tua marca", tipo:"longo", q:"Me conta teus 3 melhores resultados com clientes.", ajuda:"Como estava antes e como ficou. Não precisa dizer o nome.", semResposta:"Ainda não tenho resultados pra contar"},
+
     {id:"contatos_dia", grupo:"Teu atendimento", tipo:"escolha", q:"Quantas pessoas novas te chamam por dia?", ops:["Menos de 1","De 1 a 5","De 6 a 20","De 21 a 50","Mais de 50"]},
     {id:"tempo_resposta", grupo:"Teu atendimento", tipo:"escolha", q:"Em quanto tempo tu responde um cliente novo?", ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só no outro dia"]},
     {id:"equipe", grupo:"Teu atendimento", tipo:"escolha", q:"Quantas pessoas trabalham na empresa, contando contigo?", ops:["Só eu","2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"]},
@@ -127,6 +138,7 @@ window.DIAG = {
     {id:"custo_fixos", grupo:"Teus custos do mês", tipo:"valor", q:"E com gastos fixos?", ajuda:"Aluguel, salários, internet, ferramentas.", ph:"R$ 0", semResposta:"Não sei"},
     {id:"custo_prolabore", grupo:"Teus custos do mês", tipo:"valor", q:"E o teu pró-labore?", ajuda:"O salário que tu tira da empresa.", ph:"R$ 0", semResposta:"Não sei"},
 
+    {id:"horas_semana", grupo:"Pra fechar", tipo:"escolha", q:"Quantas horas por semana tu consegue separar pra colocar o mapa em prática?", ops:["Até 2 horas","De 2 a 5 horas","De 5 a 10 horas","Mais de 10 horas"]},
     {id:"mentoria_antes", grupo:"Pra fechar", tipo:"longo", q:"Tu já fez mentoria, consultoria ou curso pra empresa? Como foi?", semResposta:"Nunca fiz"},
     {id:"obs", grupo:"Pra fechar", tipo:"longo", q:"Quer contar mais alguma coisa?", opcional:true}
   ],
