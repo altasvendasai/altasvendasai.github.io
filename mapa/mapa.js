@@ -86,6 +86,8 @@ app.addEventListener("click", ev => {
 });
 const topo = (sobre, titulo) => `<p class="negocio">${esc(sobre)}</p><h1>${esc(titulo)}</h1>`;
 
+const levaHtml = () => `<div class="leva">${TX.leva.map(l => `<div><b>${esc(l[0])}</b><p>${esc(l[1])}</p></div>`).join("")}</div>`;
+
 // === BLOCO 3: ANTES DA COMPRA ===
 function telaPrevia(m) {
   app.innerHTML = `${topo(m.negocio, `${m.nome}, teu mapa de ação ficou pronto`)}
@@ -93,6 +95,7 @@ function telaPrevia(m) {
   <section class="sec"><h2>O castelo do teu negócio</h2><p class="lead">${esc(TX.castelo)}</p>
     ${etapasHtml(m, (e, i) => `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>
       <p class="corte">${esc(e.previa)}…</p><p class="trava">🔒 Abre depois da compra</p></li>`)}</section>
+  <section class="sec"><h2>O que tu leva</h2>${levaHtml()}<p class="segura">${esc(TX.levaFim)}</p></section>
   <section class="sec oferta" id="oferta"><h2>Mapa de ação completo</h2><p class="preco">R$ ${PRECO}</p><p class="tem">${esc(TX.mapaTem)}</p>
     <div class="bonus"><b>+ Bônus: ${esc(TX.bonus)}</b><span>${esc(TX.bonusDepois)}</span><span>${esc(TX.bonusSo)}</span></div>
     <h3>O que tu recebe no Falcon grátis</h3>
@@ -103,12 +106,13 @@ function telaPrevia(m) {
 }
 
 // === BLOCO 4: DEPOIS DA COMPRA ===
-const LINKS = m => ({ falcon: FALCON, comunidade: FALCON,
+const LINKS = m => ({ castelo: DEMO ? FALCON : `${FALCON.replace(/\/$/, "")}/?castelo=${encodeURIComponent(CODIGO)}`, falcon: FALCON, comunidade: FALCON,
   mentoria: zap(`Oi! Comprei o mapa de ação${m.negocio && !DEMO ? ` (${m.negocio})` : ""} e quero saber da mentoria.`), ia: zap("Oi! Comprei o mapa de ação e quero ligar a IA no meu WhatsApp.") });
 function telaMapa(m) {
   const L = LINKS(m);
   app.innerHTML = `${topo(m.negocio, `${m.nome}, teu mapa está liberado`)}
-  <div class="pilha">${fora(L.falcon, "Ativar meu Falcon grátis")}<button class="btn escuro" id="muse">Compartilhar com o Muse</button></div>
+  <section class="sec"><h2>Começa a construir</h2><p class="lead">${esc(TX.castelAbrir)}</p></section>
+  <div class="pilha">${fora(L.castelo, "Abrir meu castelo no Falcon")}<button class="btn escuro" id="muse">Compartilhar com o Muse</button></div>
   <p class="nota" id="muse-nota" role="status">Gera um PDF do mapa pra tu mandar no WhatsApp do Muse.</p>
   <section class="sec"><h2>O castelo do teu negócio</h2>
     ${etapasHtml(m, (e, i) => { const p = partes(e); return `<li class="etapa"><span class="n">Etapa ${i + 1} de ${m.etapas.length}</span><h3>${esc(e.titulo)}</h3>

@@ -104,3 +104,8 @@ dialog .qr img{width:100%;height:100%;border-radius:14px}
 dialog .cod{font-family:ui-monospace,monospace;font-size:.8rem;background:var(--gelo);border-radius:10px;padding:.7rem;margin-bottom:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 dialog .espera{font-weight:700;text-align:center;margin:.9rem 0 .2rem}
 dialog .voltar{display:block;margin:.4rem auto 0}
+
+.leva{display:grid;gap:10px;margin:1rem 0}
+.leva div{border:1px solid var(--linha,#E3E9E6);border-left:5px solid #25D366;border-radius:12px;padding:14px 16px;background:#fff;color:#0A1411}
+.leva b{font-size:1.15rem}
+.leva p{margin:.3rem 0 0}

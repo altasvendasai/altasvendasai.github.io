@@ -112,6 +112,8 @@ window.DIAG = {
 
   // MAPA DE AÇÃO: /diagnostico/mapa/ (só o que o diagnóstico na hora não perguntou)
   perguntasMapa: [
+    {id:"sexo", grupo:"Tua empresa", tipo:"escolha", q:"Qual é o teu sexo?", ajuda:"Isso é importante pra nossa comunicação contigo ser própria pro teu gênero.",
+      ops:["Masculino","Feminino"]},
     {id:"negocio", grupo:"Tua empresa", tipo:"texto", q:"Qual é o nome da tua empresa?", ph:"Ex.: Studio Bella, Center Calçados"},
     {id:"instagram", grupo:"Tua empresa", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@tuaempresa", semResposta:"Não tenho Instagram"},
     {id:"site", grupo:"Tua empresa", tipo:"texto", q:"E o site ou a página de vendas?", ph:"www.tuaempresa.com.br", semResposta:"Não tenho"},

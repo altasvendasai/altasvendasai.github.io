@@ -6,10 +6,17 @@ const TX = {
   aviso: "Como prometido, tu recebeu teu diagnóstico gratuito, na hora, sem falar com ninguém. Este mapa é outra coisa: foi feito por um humano que dedicou horas — talvez dias — analisando o teu processo pra montar o passo a passo completo. Nada mais justo que ter um valor. Aqui embaixo tem a prévia pra tu ler. Se fizer sentido, é só tocar no botão e comprar. Depois da compra, aqui dentro tá o passo a passo do que tu deve fazer pra botar o plano em ação.",
 
   // === 2) CASTELO ===
-  castelo: "Todo negócio forte sobe na mesma ordem: marca, mecanismo de vendas, posicionamento, produtos, financeiro e jornada. O que muda é o modelo, e este é o teu.",
+  castelo: "Não é dica solta. É a estrutura inteira pra construir e consolidar o teu negócio, na ordem certa: primeiro o terreno, depois o alicerce, e então um andar por vez.",
+  leva: [
+    ["O mapa", "O caminho, passo a passo, montado em cima das tuas respostas. Tu sabe por onde começar, o que fazer e quando cada etapa está pronta."],
+    ["O castelo", "O lugar onde tu constrói e organiza tudo, dentro do Falcon. Cada etapa que tu termina fica guardada no andar certo."],
+    ["Os pilares", "Marca, vendas, posicionamento, produtos, financeiro e jornada do cliente. Um sustenta o outro, e nada fica pra trás."]
+  ],
+  levaFim: "Dá pra construir sozinho, no teu ritmo. O castelo é teu mesmo sem mentoria.",
+  castelAbrir: "Teu castelo te espera no Falcon. Abre pelo botão, entra na tua conta e vai em Ferramentas, Meu castelo. O link do teu mapa já vai estar lá.",
 
   // === 4) OFERTA ===
-  mapaTem: "Cada etapa vem mastigada: o que fazer, o modelo do teu negócio, perguntas prontas, frases pra completar e mensagens pra copiar.",
+  mapaTem: "Vem com o teu castelo no Falcon. Cada etapa vem mastigada: o que fazer, o modelo do teu negócio, perguntas prontas, frases pra completar e mensagens pra copiar.",
   bonus: "1 mês de Falcon grátis",
   bonusDepois: "Depois, 2 meses pela metade do preço, sem cartão. É tipo linha pré-paga: pagou, entrou crédito, voltou a funcionar.",
   bonusSo: "Esse bônus é só pra quem faz o diagnóstico e compra o mapa.",
