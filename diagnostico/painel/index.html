@@ -233,7 +233,7 @@ function telaMapa(id){
   app.innerHTML = `<div class="barra"><button class="btn ghost" id="volta">← Pasta de ${esc(titulo(l))}</button></div>
     <p class="eyebrow">${esc(FORMS.find(f => f.id === "mapa").status(l).txt)}</p>
     <h1>🗺️ Mapa de ação · ${esc(titulo(l))}</h1>
-    <div class="card"><h2>Respostas</h2><dl><dt>WhatsApp</dt><dd class="${m.whatsapp ? "" : "vazio"}">${esc(m.whatsapp || "—")}</dd>${DIAG.perguntasMapa.filter(p => !p.soSe || m[p.id]).map(p => {
+    <div class="card"><h2>Respostas</h2><dl><dt>WhatsApp</dt><dd class="${m.whatsapp ? "" : "vazio"}">${esc(m.whatsapp || "—")}</dd>${[...DIAG.perguntasMapa.filter(p => !p.soSe || m[p.id]), ...DIAG.perguntasMapaAntigas.filter(p => m[p.id])].map(p => {
       const g = p.grupo !== grupo ? `<h3>${esc(grupo = p.grupo)}</h3>` : "";
       return g + `<dt>${esc(p.q)}</dt><dd class="${m[p.id] ? "" : "vazio"}">${m[p.id] ? esc(m[p.id]) : "—"}</dd>`;
     }).join("")}</dl></div>`;

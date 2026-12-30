@@ -50,6 +50,7 @@ const diag = CAIXA.le("av-diag-hora-v1" + SUF) || {r:{}};
 const intro = st => `<section class="tela">
   <h1>Teu <em>mapa de ação</em></h1>
   <p class="lead">Agora é só o que faltou pra montar o teu passo a passo. Dá pra parar e continuar depois, neste mesmo aparelho.</p>
+  <p class="lead">Cansou de escrever? Toca no microfone do teclado e fala.</p>
   <div class="dupla"><label for="nome">Teu nome</label><input id="nome" type="text" autocomplete="given-name" value="${esc(st.nome)}">
     <label for="zap">Teu WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 9 9999-9999" value="${esc(st.zap)}"></div>
   <p class="erro" id="erro" role="alert"></p>
