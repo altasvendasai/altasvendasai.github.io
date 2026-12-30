@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa de ação · Altas Vendas</title>
+<meta name="description" content="O que falta pra montar o teu mapa de ação.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Altas Vendas">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://altasvendasai.github.io/diagnostico/mapa/">
+<meta property="og:title" content="Teu mapa de ação">
+<meta property="og:description" content="O passo a passo do que a tua empresa precisa fazer.">
+<meta property="og:image" content="https://altasvendasai.github.io/diagnostico/img/previa-diagnostico.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diagnóstico do teu processo de vendas, Altas Vendas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1411">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../form.css?v=1">
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <span class="logo"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06231A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg></i>ALTAS VENDAS</span>
+    <span class="contador" id="contador"></span>
+  </div>
+  <div class="barra"><i id="barra"></i></div>
+</header>
+<main class="wrap" id="app" aria-live="polite"><p class="lead">Carregando…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../perguntas.js?v=31"></script>
+<script src="../form.js?v=1"></script>
+<script src="../varias.js?v=1"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// MAPA DE AÇÃO: aprofundamento pra quem fez o diagnóstico na hora e pediu o mapa.
+// Só pergunta o que o diagnóstico não perguntou (DIAG.perguntasMapa). Nome e WhatsApp vêm preenchidos.
+// ═══════════════════════════════════════════════════════════════
+const SUF = TESTE ? "-teste" : "";
+const diag = CAIXA.le("av-diag-hora-v1" + SUF) || {r:{}};
+
+// === BLOCO 1: ABERTURA COM NOME E WHATSAPP ===
+const intro = st => `<section class="tela">
+  <h1>Teu <em>mapa de ação</em></h1>
+  <p class="lead">Agora é só o que faltou pra montar o teu passo a passo. Dá pra parar e continuar depois, neste mesmo aparelho.</p>
+  <div class="dupla"><label for="nome">Teu nome</label><input id="nome" type="text" autocomplete="given-name" value="${esc(st.nome)}">
+    <label for="zap">Teu WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 9 9999-9999" value="${esc(st.zap)}"></div>
+  <p class="erro" id="erro" role="alert"></p>
+  <div class="nav"><span></span><button class="btn" id="go" type="button">${Object.values(st.r).some(Boolean) ? "Continuar" : "Começar"} →</button></div></section>`;
+function antes(st){
+  st.nome = document.getElementById("nome").value.trim(); st.zap = FORM.telefone(document.getElementById("zap").value);
+  if(TESTE) return "";
+  if(!st.nome) return "Escreve o teu nome pra gente continuar.";
+  return st.zap.replace(/\D/g,"").length < 10 ? "Confere o número com DDD." : "";
+}
+
+// === BLOCO 2: ENVIO E TELA FINAL ===
+async function fim(st){
+  const b = document.getElementById("seg"), erro = document.getElementById("erro"), saida = document.getElementById("saida");
+  b.disabled = true; b.textContent = "Enviando…"; erro.textContent = ""; saida.innerHTML = "";
+  const {formulario, ref, ...r} = FORM.respostas("Mapa de ação");
+  if(r.instagram && r.instagram !== "Não tenho Instagram" && !/^(@|http|www)/i.test(r.instagram)) r.instagram = "@" + r.instagram;
+  const falha = await ENVIO.manda({formulario, ref, nome: st.nome, whatsapp: st.zap, ...r});
+  if(falha){
+    console.error(falha);
+    b.disabled = false; b.textContent = "Tentar enviar de novo";
+    erro.textContent = "Não consegui enviar agora. Tuas respostas estão salvas aqui: tenta de novo em instantes.";
+    saida.innerHTML = `<div class="botoes" style="margin-top:1.4rem"><a class="btn escuro" href="../../falcon/">Conhecer ferramentas</a></div>`;
+    return;
+  }
+  st.fim = true; FORM.salvar(); pronto(st);
+}
+function pronto(st){
+  const nome = String(st.nome || "").trim().split(/\s+/)[0];
+  FORM.progresso(1);
+  app.innerHTML = `<section class="final tela">
+    <div class="selo" aria-hidden="true">✓</div>
+    <h1>Pronto${nome ? ", " + esc(nome) : ""}.</h1>
+    <p class="lead">Vou analisar teu processo e montar teu mapa. Tu recebe o link no teu WhatsApp.</p>
+    <p class="lead">O prazo mínimo de entrega é de 7&nbsp;dias.</p>
+    <div class="botoes"><a class="btn escuro" href="../../falcon/">Conhecer ferramentas</a></div></section>`;
+  window.scrollTo({top:0});
+}
+
+// === BLOCO 3: INÍCIO ===
+// a chave leva o ref do diagnóstico: quem refaz o diagnóstico pode pedir um mapa novo
+const st = FORM.abre({chave:"av-mapa-v1-" + (diag.ref || "direto") + SUF, ref:diag.ref, P:DIAG.perguntasMapa, intro, antes, fim, textoFim:"Pedir meu mapa"});
+st.nome = st.nome || diag.r.nome || ""; st.zap = st.zap || diag.r.whatsapp || "";
+ENVIO.tenta();
+if(st.fim) pronto(st); else FORM.intro();
+</script>
+</body>
+</html>

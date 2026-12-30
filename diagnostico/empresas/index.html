@@ -4,101 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diagnóstico · Altas Vendas</title>
-<meta name="description" content="Responda algumas perguntas rápidas pra gente montar o diagnóstico do seu negócio.">
+<meta name="description" content="20 perguntas rápidas sobre o teu processo de vendas. O diagnóstico sai na hora.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Altas Vendas">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://altasvendasai.github.io/diagnostico/empresas/">
-<meta property="og:title" content="Prepare A Sua Reunião De Alinhamento · Altas Vendas">
-<meta property="og:description" content="5 minutinhos pra gente chegar na reunião com a estratégia pronta pro seu negócio.">
-<meta property="og:image" content="https://altasvendasai.github.io/diagnostico/img/previa-programa.jpg?v=1">
+<meta property="og:title" content="Diagnóstico do teu processo de vendas">
+<meta property="og:description" content="20 perguntas rápidas. Sai na hora, aqui mesmo, sem reunião.">
+<meta property="og:image" content="https://altasvendasai.github.io/diagnostico/img/previa-diagnostico.jpg?v=1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Prepare a sua reunião de alinhamento com o Programa Altas Vendas">
+<meta property="og:image:alt" content="Diagnóstico do teu processo de vendas, Altas Vendas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A1411">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<style>
-/* ═══════════════════════════════════════════════════════════════
-   BLOCO 1: IDENTIDADE (mesma paleta da página Altas Vendas)
-   ═══════════════════════════════════════════════════════════════ */
-:root{
-  --tinta:#0A1411; --verde:#128C4A; --verde-escuro:#0B5E31; --verde-vivo:#25D366;
-  --gelo:#F5F7F6; --branco:#FFFFFF; --texto:#0F1A16; --cinza:#5B6762; --cinza-claro:#A9B8B2;
-  --linha:#E3E9E6; --linha-esc:rgba(255,255,255,.09); --ease:cubic-bezier(.16,1,.3,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--gelo);color:var(--texto);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:18px;line-height:1.55;
-  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-button{font-family:inherit}
-:focus-visible{outline:2px solid var(--verde);outline-offset:3px}
-
-/* ═══════════════════════════════════════════════════════════════
-   BLOCO 2: TOPO E PROGRESSO
-   ═══════════════════════════════════════════════════════════════ */
-.topo{background:var(--tinta);border-bottom:1px solid var(--linha-esc)}
-.topo .in{max-width:36rem;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.03em;color:#fff;font-size:1rem;white-space:nowrap}
-.logo i{width:32px;height:32px;border-radius:9px;background:var(--verde-vivo);display:grid;place-items:center;flex:none}
-.logo i svg{width:18px;height:18px}
-.contador{color:var(--cinza-claro);font-size:.78rem;font-weight:700;white-space:nowrap}
-.barra{height:4px;background:rgba(255,255,255,.1)}
-.barra i{display:block;height:100%;width:0;background:var(--verde-vivo);transition:width .4s var(--ease)}
-
-.wrap{flex:1;width:100%;max-width:36rem;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column}
-.tela{flex:1;display:flex;flex-direction:column;animation:entra .35s var(--ease) both}
-@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.tela{animation:none}.barra i{transition:none}}
-
-.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--verde)}
-h1{font-size:clamp(1.9rem,7.5vw,2.5rem);line-height:1.2;letter-spacing:-.025em;font-weight:800;margin:.5rem 0 1rem;text-wrap:balance}
-h1 em{font-style:normal;color:var(--verde)}
-.lead{color:var(--cinza);margin-bottom:.9rem}
-.q{font-size:clamp(1.45rem,6vw,1.85rem);line-height:1.25;letter-spacing:-.02em;font-weight:800;margin:.4rem 0 .6rem;text-wrap:balance}
-.ajuda{font-size:.92rem;color:var(--cinza);margin-bottom:.9rem}
-.opc{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza-claro);font-weight:700;margin-left:.4rem;vertical-align:middle}
-
-/* ═══════════════════════════════════════════════════════════════
-   BLOCO 3: CAMPOS
-   ═══════════════════════════════════════════════════════════════ */
-input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:1.05rem;color:var(--texto);background:var(--branco);
-  border:1.5px solid var(--linha);border-radius:14px;padding:.9rem 1rem;margin-top:.3rem}
-textarea{min-height:8.5rem;resize:vertical;line-height:1.45}
-input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(18,140,74,.15)}
-.ops{display:flex;flex-direction:column;gap:.55rem;margin-top:.4rem}
-.op{text-align:left;font-size:1rem;font-weight:600;color:var(--texto);background:var(--branco);border:1.5px solid var(--linha);border-radius:14px;
-  padding:.9rem 1rem;cursor:pointer;display:flex;align-items:center;gap:.75rem;transition:border-color .15s,background .15s}
-.op:hover{border-color:var(--verde)}
-.op .dot{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--cinza-claro);display:grid;place-items:center}
-.op[aria-checked="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.op[aria-checked="true"] .dot{border-color:var(--verde-vivo)}
-.op[aria-checked="true"] .dot::after{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--verde-vivo)}
-.outro{margin-top:.55rem}
-.erro{color:#B42318;font-size:.9rem;margin-top:.6rem;min-height:1.3rem}
-
-/* ═══════════════════════════════════════════════════════════════
-   BLOCO 4: NAVEGAÇÃO E TELA FINAL
-   ═══════════════════════════════════════════════════════════════ */
-.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.4rem}
-.btn{border:none;cursor:pointer;background:var(--verde-vivo);color:#06231A;font-weight:800;font-size:1.05rem;padding:1rem 1.7rem;border-radius:999px;
-  box-shadow:0 8px 24px rgba(37,211,102,.28);text-decoration:none;display:inline-block}
-.btn:hover{background:#2FE374}.btn:disabled{opacity:.55;cursor:wait}
-.voltar{background:none;border:none;color:var(--cinza);font-size:.95rem;font-weight:600;cursor:pointer;padding:.5rem 0}
-.dica{font-size:.8rem;color:var(--cinza-claro);margin-top:.7rem}
-.rodape{margin-top:auto;padding-top:2rem;font-size:.78rem;color:var(--cinza-claro);text-align:center}
-.final{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:1rem 0}
-.final .selo{width:64px;height:64px;border-radius:50%;background:rgba(37,211,102,.15);display:grid;place-items:center;margin:0 auto 1.2rem;font-size:1.8rem}
-.final .caixa{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:1rem 1.2rem;color:var(--cinza);font-size:.95rem;margin:1rem 0 1.4rem}
-.saida{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:1rem 1.2rem;color:var(--cinza);font-size:.95rem;margin-top:1.4rem}
-.saida .btn{display:block;text-align:center;margin-top:.9rem;background:var(--tinta);color:#fff;box-shadow:none}
-.sem{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;cursor:pointer}
-.sem input{width:20px;height:20px;accent-color:#128C4A}
-</style>
+<link rel="stylesheet" href="../form.css?v=1">
 </head>
 <body>
 <header class="topo">
@@ -111,214 +35,92 @@ input:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0
 <main class="wrap" id="app" aria-live="polite"><p class="lead">Carregando…</p></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>window.DIAG_MODELO = "empresas"; window.DIAG_FORM = "Form Reunião Empresas";</script>
-<script src="../perguntas.js?v=30"></script>
-<script src="../divisao.js?v=1"></script>
+<script src="../perguntas.js?v=31"></script>
+<script src="../form.js?v=1"></script>
 <script src="../varias.js?v=1"></script>
-<script src="../blocos.js?v=1"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
-// BLOCO 5: CONFIG E ESTADO
-// Link padrão (todas as perguntas): /diagnostico/
-// Link de cliente (só o que falta): /diagnostico/?c=CODIGO (criado no painel)
+// DIAGNÓSTICO NA HORA: 20 perguntas (DIAG.perguntasDiagnostico) e o resumo calculado aqui mesmo.
+// O resumo aparece mesmo sem internet: o envio pro painel roda por trás e tenta de novo sozinho.
 // ═══════════════════════════════════════════════════════════════
-const sb = window.supabase.createClient(DIAG.supabaseUrl, DIAG.supabaseKey);
-const TOKEN = new URLSearchParams(location.search).get("c") || "";
-// Modo teste (&teste=1): passa sem responder e NÃO envia nada
-const TESTE = new URLSearchParams(location.search).has("teste");
-const CHAVE = "acelera-diag-v1" + (window.DIAG_MODELO ? "-" + window.DIAG_MODELO : "") + (TOKEN ? "-" + TOKEN : "") + (new URLSearchParams(location.search).has("teste") ? "-teste" : "");
-const MODELO = window.DIAG_MODELO || "terapeutas";
-const MODELOS = {empresas: DIAG.perguntasEmpresas, black: DIAG.perguntasBlack, atendimento: DIAG.perguntasAtendimento, completo: DIAG.perguntasCompleto};
-let P = (MODELOS[MODELO] || DIAG.perguntas).slice();
-let nomeConhecido = "";
-let st = {i:-1, r:{}};
-try{ const s = JSON.parse(localStorage.getItem(CHAVE)||"null"); if(s && s.r) st = s; }catch(e){}
-const salvar = () => { try{ localStorage.setItem(CHAVE, JSON.stringify(st)); }catch(e){} };
-const app = document.getElementById("app");
-const esc = s => String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CHAVE = "av-diag-hora-v1" + (TESTE ? "-teste" : "");
 
-const progresso = BLOCOS.progresso;
+// === BLOCO 1: ABERTURA ===
+const intro = st => `<section class="tela">
+  <h1>Diagnóstico do teu <em>processo de vendas</em></h1>
+  <p class="lead">São 20 perguntas rápidas, menos de 3 minutos. Sai na hora, aqui mesmo — sem reunião, sem precisar falar com ninguém.</p>
+  <p class="lead">No fim, tu vê teu ponto de partida e pode receber o mapa passo a passo do que precisa fazer.</p>
+  <p class="erro" id="erro"></p>
+  <div class="nav"><span></span><button class="btn" id="go" type="button">${Object.values(st.r).some(Boolean) ? "Continuar" : "Começar"} →</button></div></section>`;
 
-// ═══════════════════════════════════════════════════════════════
-// BLOCO 6: TELAS
-// ═══════════════════════════════════════════════════════════════
-function telaIntro(){
-  const oi = nomeConhecido ? `Oi, ${esc(nomeConhecido)}! ` : "";
+// === BLOCO 2: CONTA DO RESUMO ===
+// Cada faixa vale o meio dela. Faixa aberta (mais de / menos de) aparece como limite, sem inventar número.
+const VENDAS = {"Menos de 1 por mês":{ate:1}, "1 a 10 por mês":{n:5}, "11 a 20":{n:15}, "21 a 50":{n:35}, "51 a 100":{n:75}, "101 a 300":{n:200}, "Mais de 300 por mês":{de:300}};
+const TICKET = {"Até R$ 50":{n:25}, "R$ 51 a 100":{n:75}, "R$ 101 a 250":{n:175}, "R$ 251 a 500":{n:375}, "R$ 501 a 1.000":{n:750}, "Mais de R$ 1.000":{de:1000}};
+const num = v => v.toLocaleString("pt-BR");
+const redondo = v => { const p = Math.pow(10, Math.max(String(Math.round(v)).length - 2, 0)); return Math.round(v / p) * p; };
+
+function partida(r, nome){
+  const v = VENDAS[r.vendas_mes_faixa], t = TICKET[r.ticket_faixa];
+  const tv = !v ? "" : v.ate ? "<b>menos de 1 venda por mês</b>" : v.de ? `<b>mais de ${v.de} vendas por mês</b>` : `<b>~${v.n} vendas por mês</b>`;
+  const tt = !t ? "" : t.de ? `<b>mais de R$&nbsp;${num(t.de)}</b>` : `<b>~R$&nbsp;${num(t.n)}</b>`;
+  const abre = `${nome ? esc(nome) + ", olha" : "Olha"} o teu ponto de partida: `;
+  if(!v && !t) return abre + `tu ainda não sabe dizer quantas vendas faz nem quanto cada cliente gasta. Sem esses dois números, não dá pra saber quanto a tua empresa fatura.`;
+  if(!v) return abre + `teu ticket médio é de ${tt}, mas tu ainda não sabe dizer quantas vendas faz. Sem esse número, não dá pra saber quanto a tua empresa fatura.`;
+  if(!t) return abre + `tu faz ${tv}, mas ainda não sabe dizer quanto cada cliente gasta. Sem esse número, não dá pra saber quanto a tua empresa fatura.`;
+  const frase = abre + `tu faz ${tv}, com ticket médio de ${tt}.`;
+  if(v.ate && t.de) return frase;
+  const total = `R$&nbsp;${num(redondo((v.n || v.de || v.ate) * (t.n || t.de)))}`;
+  return frase + ` Isso dá um faturamento estimado de <b>${v.ate ? "menos de " : v.de || t.de ? "mais de " : "~"}${total} por mês</b>.`;
+}
+
+// === BLOCO 3: UMA FRASE PRA CADA "NÃO SEI" ===
+const PONTOS = [
+  [r => r.sobrou === "Não faço ideia", "Tu não sabe quanto sobrou no fim do mês passado."],
+  [r => r.separa_reserva && r.separa_reserva !== "Separo com valor definido", "Tu não separa um valor definido pra reserva, impostos e reinvestimento."],
+  [r => ({"Caderno":"Teus registros estão no caderno. O que não é anotado se perde.", "Grupo no Whats comigo mesmo":"Teus registros estão num grupo do Whats contigo mesmo. Lá, a informação some no meio das mensagens.", "Na cabeça":"Teus registros estão na tua cabeça. O que tu esquece, a empresa perde."})[r.registro]],
+  [r => r.retorno_lead === "Não tenho como saber quem ficou sem retorno", "Tu não tem como saber quais clientes chamaram e ficaram sem retorno."],
+  [r => r.chegam === "Indicação", "Teus clientes chegam só por indicação. Se ninguém indicar, ninguém chega."],
+  [r => r.pos_venda === "Não sei como fazer o pós-venda", "Tu não sabe como fazer o pós-venda. Quem já comprou de ti pode não voltar."],
+  [r => ["Não tenho uma estratégia ainda", "Continuar fazendo sempre a mesma coisa"].includes(r.estrategia_6m), r => `Tu tem uma meta${r.meta_6m ? ` (${r.meta_6m.replace(/^(Até|Mais)/, m => m.toLowerCase())} por mês)` : ""}, mas ainda sem uma estratégia nova pra chegar nela.`]
+];
+const pontos = r => PONTOS.map(([quando, frase]) => { const ok = quando(r); return ok && (typeof frase === "function" ? frase(r) : frase || ok); }).filter(Boolean);
+
+// === BLOCO 4: TELA FINAL ===
+function resumo(st){
+  const r = st.r, ps = pontos(r), nome = String(r.nome || "").trim().split(/\s+/)[0];
+  FORM.progresso(1);
   app.innerHTML = `<section class="tela">
-    <p class="eyebrow">Diagnóstico do seu negócio</p>
-    <h1>${oi}Vamos montar <em>o seu</em> diagnóstico.</h1>
-    <p class="lead">${nomeConhecido ? "O que você já me contou no WhatsApp está guardado. " : ""}${BLOCOS.nomes().length > 1 ? `São ${BLOCOS.nomes().length} blocos, um de cada vez, na ordem.` : ""} Dá pra parar e continuar depois, neste mesmo aparelho.</p>
-    ${BLOCOS.lista()}
-    <div class="nav"><span></span><button class="btn" id="go">${BLOCOS.botao()}</button></div>
-    <p class="rodape">Suas respostas ficam só entre nós.</p></section>`;
-  BLOCOS.ligaLista();
-  progresso();
-}
-
-function telaPergunta(){
-  const p = P[st.i], v = st.r[p.id] ?? "";
-  let campo = "";
-  if(p.tipo==="texto"||p.tipo==="tel"){
-    const sem = p.semResposta && v === p.semResposta;
-    campo = `<input id="f" type="${p.tipo==="tel"?"tel":"text"}" inputmode="${p.tipo==="tel"?"tel":"text"}" placeholder="${esc(p.ph||"")}" value="${sem?"":esc(v)}" ${sem?"disabled":""} autocomplete="${p.id==="nome"?"given-name":p.tipo==="tel"?"tel":"off"}">` +
-      (p.semResposta ? `<label class="sem"><input type="checkbox" id="semR" ${sem?"checked":""}> ${esc(p.semResposta)}</label>` : "");
-  } else if(p.tipo==="divisao"){
-    campo = DIVISAO.campo(p, st);
-  } else if(p.tipo==="varias"){
-    campo = VARIAS.campo(p, v);
-  } else if(p.tipo==="longo"){
-    const sem = p.semResposta && v === p.semResposta;
-    campo = `<textarea id="f" placeholder="${esc(p.ph||"Escreva aqui…")}" ${sem?"disabled":""}>${sem?"":esc(v)}</textarea>` +
-      (p.semResposta ? `<label class="sem"><input type="checkbox" id="semR" ${sem?"checked":""}> ${esc(p.semResposta)}</label>` : "");
-  } else {
-    const ehOutro = p.outro && v && !p.ops.includes(v);
-    campo = `<div class="ops" role="radiogroup" aria-label="${esc(p.q)}">` +
-      p.ops.map(o => `<button type="button" class="op" role="radio" aria-checked="${v===o}" data-v="${esc(o)}"><span class="dot"></span>${esc(o)}</button>`).join("") +
-      (p.outro ? `<button type="button" class="op" role="radio" aria-checked="${ehOutro}" data-v="__outro"><span class="dot"></span>Outro</button>` : "") +
-      `</div>` + (p.outro ? `<input id="outro" class="outro" type="text" placeholder="Conta qual…" value="${ehOutro?esc(v):""}" ${ehOutro?"":"hidden"}>` : "");
-  }
-  app.innerHTML = `<section class="tela">
-    <p class="eyebrow">${esc(p.grupo)}</p>
-    <h2 class="q">${esc(textoDe(p))}${p.opcional?'<span class="opc">opcional</span>':""}</h2>
-    ${p.ajuda ? `<p class="ajuda">${esc(p.ajuda)}</p>` : ""}
-    ${campo}
-    <p class="erro" id="erro" role="alert"></p>
-    <div class="nav"><button class="voltar" id="volta" type="button">← Voltar</button>
-      <button class="btn" id="seg" type="button">${BLOCOS.proxima() !== undefined ? "Continuar →" : BLOCOS.ultimo() ? "Enviar Respostas" : "Concluir bloco ✓"}</button></div>
-    <div class="saida" id="saida" hidden><b>Enquanto isso</b><br>Suas respostas continuam salvas neste aparelho. Dá pra conhecer as ferramentas e voltar aqui depois pra enviar.
-      <a class="btn" href="../../falcon/">Conhecer ferramentas</a></div>
-    ${p.tipo==="longo" ? `<p class="dica">Escreve do seu jeito, como você falaria.</p>` : ""}
-  </section>`;
-  progresso();
-
-  if(p.tipo==="divisao") DIVISAO.liga(p, st, salvar);
-  const f = document.getElementById("f");
-  if(f){ setTimeout(()=>f.focus(), 60);
-    f.addEventListener("input", () => { st.r[p.id] = p.tipo==="tel" ? mascara(f.value) : f.value; if(p.tipo==="tel") f.value = st.r[p.id]; salvar(); });
-    if(p.tipo!=="longo") f.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); avancar(); } });
-  }
-  const semR = document.getElementById("semR");
-  if(semR) semR.onchange = () => { f.disabled = semR.checked; if(semR.checked){ f.value = ""; st.r[p.id] = p.semResposta; } else { st.r[p.id] = ""; f.focus(); } salvar(); };
-  app.querySelectorAll(".op").forEach(b => b.onclick = () => {
-    app.querySelectorAll(".op").forEach(x => x.setAttribute("aria-checked","false"));
-    b.setAttribute("aria-checked","true");
-    const out = document.getElementById("outro");
-    if(b.dataset.v==="__outro"){ out.hidden=false; out.focus(); st.r[p.id] = out.value.trim(); salvar(); return; }
-    if(out) out.hidden = true;
-    st.r[p.id] = b.dataset.v; salvar(); setTimeout(() => { if(P[st.i] === p && document.getElementById("seg")) avancar(); }, 220);
-  });
-  if(p.tipo==="varias") VARIAS.liga(p, st, salvar);
-  const out = document.getElementById("outro");
-  if(out){ out.addEventListener("input", () => { st.r[p.id] = out.value; salvar(); });
-    out.addEventListener("keydown", e => { if(e.key==="Enter"){ e.preventDefault(); avancar(); } }); }
-  document.getElementById("seg").onclick = avancar;
-  document.getElementById("volta").onclick = () => { const n = BLOCOS.anterior(); if(n === undefined) return telaIntro(); st.i = n; salvar(); telaPergunta(); };
-}
-
-function mascara(v){
-  const d = v.replace(/\D/g,"").slice(0,11);
-  if(d.length<=2) return d; if(d.length<=7) return `(${d.slice(0,2)}) ${d.slice(2)}`;
-  return `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;
-}
-
-function valido(p){ return TESTE ? "" : faltando(p); }
-function faltando(p){
-  const v = String(st.r[p.id]??"").trim();
-  if(p.opcional) return "";
-  if(!v) return p.erro ? p.erro : p.semResposta ? `Escreve a resposta ou marca "${p.semResposta}".` : p.tipo==="escolha" ? "Escolhe uma opção pra continuar." : "Responde essa pra gente continuar.";
-  if(p.id==="whatsapp" && v.replace(/\D/g,"").length < 10) return "Confere o número com DDD.";
-  return "";
-}
-
-// pula pergunta condicional (ex.: "Quem faz o quê?" só pra quem tem equipe)
-// soSe: só aparece com aquela resposta (valor) ou se ela tiver aquele trecho (contem) · pulaSe: some com aquela resposta
-function pula(i){ const q = P[i]; if(!q) return false;
-  if(q.soSe && !(q.soSe.semPergunta && !P.some(x => x.id === q.soSe.id))){ const v = String(st.r[q.soSe.id]??""); if(!(q.soSe.contem ? v.includes(q.soSe.contem) : [].concat(q.soSe.valor).includes(v))) return true; }
-  return !!(q.pulaSe && [].concat(q.pulaSe.valor).includes(st.r[q.pulaSe.id])); }
-// pergunta que muda conforme a resposta anterior
-function textoDe(p){ return (p.qPor && p.qPor.textos[st.r[p.qPor.id]]) || p.q; }
-function avancar(){
-  const p = P[st.i], e = valido(p);
-  if(e){ document.getElementById("erro").textContent = e; return; }
-  const n = BLOCOS.proxima();
-  if(n !== undefined){ st.i = n; salvar(); telaPergunta(); return window.scrollTo({top:0}); }
-  BLOCOS.conclui(); salvar();
-  // só envia no fim do último bloco e com todos completos; senão volta pra tela inicial
-  if(BLOCOS.ultimo() && BLOCOS.atual() === undefined) return enviar();
-  telaIntro(); window.scrollTo({top:0});
-}
-
-// ═══════════════════════════════════════════════════════════════
-// BLOCO 7: ENVIO (a proposta NÃO aparece aqui: só o Élton vê no painel)
-// ═══════════════════════════════════════════════════════════════
-async function enviar(){
-  // ?teste mostra a tela final; ?teste=falha mostra a tela de erro. Nenhum dos dois envia nada.
-  const falha = new URLSearchParams(location.search).get("teste") === "falha";
-  if(TESTE && !falha) return telaFinal(nomeConhecido || st.r.nome);
-  const b = document.getElementById("seg"); b.disabled = true; b.textContent = "Enviando…";
-  document.getElementById("erro").textContent = ""; document.getElementById("saida").hidden = true;
-  const resp = {}; P.forEach((p,i) => { if(pula(i)) return; const v = String(st.r[p.id]??"").trim(); if(v) resp[p.id] = v; });
-  if(resp.instagram && !resp.instagram.startsWith("@")) resp.instagram = "@" + resp.instagram;
-  if(window.DIAG_FORM) resp.formulario = window.DIAG_FORM;
-  const mandar = async () => {
-    if(falha) return {message:"falha de teste"};
-    if(TOKEN){
-      const r = await sb.rpc("acelera_diag_enviar", { p_token: TOKEN, p_respostas: resp });
-      return r.error || (r.data === false ? {message:"link já usado"} : null);
-    }
-    return (await sb.from(DIAG.tabela).insert({ respostas: resp, enviado_em: new Date().toISOString() })).error;
-  };
-  // banco fora do ar pode nunca responder: depois de 25 segundos conta como falha, pra ninguém ficar preso
-  let error;
-  try{ error = await Promise.race([mandar(), new Promise(ok => setTimeout(() => ok({message:"demorou demais"}), 25000))]); }
-  catch(e){ error = e; }
-  if(error){
-    b.disabled = false; b.textContent = "Tentar Enviar De Novo";
-    document.getElementById("erro").textContent = "Não consegui enviar agora. Suas respostas estão salvas aqui: tenta de novo em instantes.";
-    document.getElementById("saida").hidden = false;
-    console.error(error); return;
-  }
-  try{ localStorage.removeItem(CHAVE); }catch(e){}
-  telaFinal(resp.nome || nomeConhecido);
-}
-
-function telaFinal(nome, jaEnviado){
-  const primeiro = esc(String(nome||"").trim().split(" ")[0]);
-  document.getElementById("barra").style.width = "100%";
-  document.getElementById("contador").textContent = "";
-  app.innerHTML = `<section class="final tela">
-    <div class="selo" aria-hidden="true">✓</div>
-    <p class="eyebrow">${jaEnviado ? "Respostas já recebidas" : "Respostas recebidas"}</p>
-    <h1>Recebemos${primeiro ? ", " + primeiro : ""}!</h1>
-    <p class="lead">Você entrou na fila do diagnóstico. Cada diagnóstico é feito um por um, e o prazo mínimo de entrega é de 7 dias. Quando o seu estiver pronto, a gente te chama no WhatsApp.</p>
-    <div class="caixa"><b>O que acontece depois</b><br>No final do diagnóstico, a gente te apresenta a nossa mentoria, com o valor. A escolha é sua: seguir com a gente ou seguir sozinho, usando as nossas ferramentas por assinatura, com todo o tutorial de como usá-las.</div>
-    <div class="caixa"><b>Quer receber antes?</b><br>Quem assina as ferramentas vira prioridade na fila. Toque no botão pra conhecer o que elas fazem e quanto custam. Assinou, o seu diagnóstico passa pra frente.</div>
-    <p><a class="btn" href="../../falcon/">Conhecer ferramentas</a></p>
-    <p class="rodape">Programa de Aceleração Altas Vendas · Elton Longaray e Taimara Marcon</p>
-  </section>`;
+    <p class="eyebrow">Teu diagnóstico</p>
+    <h1 class="resumo">${partida(r, nome)}</h1>
+    ${ps.length ? `<ul class="pontos">${ps.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    <p class="chamada">Ninguém decide bem no escuro. Quer receber o mapa passo a passo pra sair daqui?</p>
+    <div class="botoes"><a class="btn" href="../mapa/${location.search}">Receber meu mapa de ação →</a>
+      <a class="btn escuro" href="../../falcon/">Conhecer ferramentas</a></div>
+    <button class="refaz" id="refaz" type="button">Responder de novo</button></section>`;
+  document.getElementById("refaz").onclick = FORM.limpa;
   window.scrollTo({top:0});
 }
+function fim(st){
+  st.fim = true; FORM.salvar(); resumo(st);
+  ENVIO.poeNaFila(FORM.respostas("Diagnóstico na hora"));
+}
 
-// ═══════════════════════════════════════════════════════════════
-// BLOCO 8: INÍCIO (no link de cliente, tira o que já foi respondido)
-// ═══════════════════════════════════════════════════════════════
-(async function(){
-  if(TOKEN){
-    const { data, error } = await sb.rpc("acelera_diag_abrir", { p_token: TOKEN });
-    if(error || !data){
-      app.innerHTML = `<section class="tela"><p class="eyebrow">Link inválido</p><h1>Esse link não funcionou.</h1>
-        <p class="lead">Me chama no WhatsApp que eu te mando o certo.</p>
-        <p><a class="btn" href="https://wa.me/${DIAG.whatsapp}" target="_blank" rel="noopener">Falar No WhatsApp</a></p></section>`;
-      return;
-    }
-    if(data.enviado) return telaFinal(data.nome, true);
-    nomeConhecido = data.nome || "";
-    const pular = new Set(data.pular || []);
-    P = P.filter(p => !pular.has(p.id));
-  }
-  if(st.i >= P.length) st.i = P.length - 1;
-  BLOCOS.prepara(); telaIntro();
-})();
+// === BLOCO 5: RESPOSTAS PRESAS DO FORMULÁRIO ANTIGO ===
+// Quem terminou o formulário de 42 perguntas com o banco fora do ar (22 a 30/12/2026) ficou com tudo salvo
+// no aparelho. Quando a pessoa volta, manda pro painel uma vez só.
+function resgata(){
+  const K = "acelera-diag-v1-empresas", a = CAIXA.le(K);
+  if(TESTE || !a || !a.r || (a.feitos || []).length < 5) return;
+  const r = {formulario:"Form Reunião Empresas (resgatado)", ref: novoRef()};
+  for(const [k, v] of Object.entries(a.r)) if(String(v ?? "").trim()) r[k] = String(v).trim();
+  CAIXA.tira(K); ENVIO.poeNaFila(r);
+}
+
+// === BLOCO 6: INÍCIO ===
+const st = FORM.abre({chave:CHAVE, P:DIAG.perguntasDiagnostico, intro, fim, textoFim:"Ver meu diagnóstico →"});
+resgata(); ENVIO.tenta();
+if(st.fim) resumo(st); else FORM.intro();
 </script>
 </body>
 </html>

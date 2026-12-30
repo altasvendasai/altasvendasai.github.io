@@ -60,7 +60,79 @@ window.DIAG = {
     {id:"obs", grupo:"A campanha", tipo:"longo", q:"Quer me contar mais alguma coisa?", opcional:true}
   ],
 
-  // Modelo EMPRESAS EM GERAL: /diagnostico/empresas/
+  // DIAGNÓSTICO NA HORA: /diagnostico/empresas/ (textos do Élton, 30/12/2026)
+  // As opções entram na conta e nas frases do resumo: mudou uma aqui, muda lá na página também.
+  perguntasDiagnostico: [
+    {id:"nome", grupo:"Teu negócio", tipo:"texto", q:"Como tu te chama?", ph:"Teu nome"},
+    {id:"whatsapp", grupo:"Teu negócio", tipo:"tel", q:"Teu WhatsApp com DDD", ph:"(51) 9 9999-9999"},
+    {id:"vende_o_que", grupo:"Teu negócio", tipo:"escolha", outro:true, q:"O que tu vende?",
+      ops:["Produto físico","Serviço","Produto digital","Assinatura ou recorrência"]},
+    {id:"vendas_mes_faixa", grupo:"Teu negócio", tipo:"escolha", q:"Quantas vendas tu faz, em média?",
+      ops:["Menos de 1 por mês","1 a 10 por mês","11 a 20","21 a 50","51 a 100","101 a 300","Mais de 300 por mês","Não sei dizer"]},
+    {id:"ticket_faixa", grupo:"Teu negócio", tipo:"escolha", q:"Quando um cliente compra de ti, quanto ele gasta em média, somando tudo que leva?",
+      ops:["Até R$ 50","R$ 51 a 100","R$ 101 a 250","R$ 251 a 500","R$ 501 a 1.000","Mais de R$ 1.000","Não sei dizer"]},
+    {id:"chegam", grupo:"Teu negócio", tipo:"varias", outro:true, q:"Como os clientes chegam hoje?", ajuda:"Pode marcar mais de um.",
+      ops:["Indicação","Instagram ou Facebook (orgânico)","Anúncio pago (TikTok, Instagram, Facebook, Google Ads, YouTube)","Google Meu Negócio","Ponto físico"]},
+    {id:"compra_por", grupo:"Teu negócio", tipo:"varias", q:"Como o cliente compra?", ajuda:"Pode marcar mais de um.",
+      ops:["WhatsApp","Direct","Site ou catálogo","Loja física","Telefone"]},
+    {id:"caminho", grupo:"Teu negócio", tipo:"longo", q:"Me conta o caminho que o teu cliente faz, passo a passo: desde como ele te encontra até a venda concluída."},
+    {id:"pos_venda", grupo:"Teu negócio", tipo:"longo", q:"E o pós-venda, como funciona?", semResposta:"Não sei como fazer o pós-venda"},
+
+    {id:"sobrou", grupo:"O espelho", tipo:"escolha", q:"Quanto sobrou no fim do mês passado, em reais?",
+      ops:["Sei o valor","Tenho uma ideia","Não faço ideia"]},
+    {id:"separa_pessoal", grupo:"O espelho", tipo:"escolha", q:"Tu separa o dinheiro da empresa do teu dinheiro pessoal?",
+      ops:["Sim, sempre","Mais ou menos","Não, é tudo junto"]},
+    {id:"separa_reserva", grupo:"O espelho", tipo:"escolha", q:"Tu separa algum valor pra reserva de segurança, impostos e reinvestimento (equipamentos, marketing, estrutura, melhorias)?",
+      ops:["Separo com valor definido","Separo quando sobra","Não separo"]},
+    {id:"separou_quanto", grupo:"O espelho", tipo:"valor", q:"Quanto tu separou por mês, nos últimos 3 meses em média, pra reserva, impostos e reinvestimento?", ph:"R$ 0",
+      semResposta:["Tenho uma ideia","Não sei dizer"]},
+    {id:"custo_hora", grupo:"O espelho", tipo:"escolha", q:"Tu sabe quanto custa a tua hora de trabalho?",
+      ops:["Sei","Nunca calculei"]},
+    {id:"registro", grupo:"O espelho", tipo:"escolha", q:"Como tu registra vendas, gastos e compromissos hoje?",
+      ops:["Sistema ou app","Planilha","Caderno","Grupo no Whats comigo mesmo","Na cabeça"]},
+    {id:"retorno_lead", grupo:"O espelho", tipo:"escolha", q:"Cliente que chamou e não fechou: tu faz retorno depois?",
+      ops:["Sempre","Quando lembro","Quase nunca","Não tenho como saber quem ficou sem retorno"]},
+
+    {id:"meta_6m", grupo:"Pra onde tu quer ir", tipo:"escolha", q:"Quanto tu quer faturar por mês daqui a 6 meses?",
+      ops:["Até R$ 5 mil","R$ 5 a 10 mil","R$ 10 a 25 mil","R$ 25 a 50 mil","Mais de R$ 50 mil"]},
+    {id:"estrategia_6m", grupo:"Pra onde tu quer ir", tipo:"longo", q:"Qual a tua estratégia pra bater esse faturamento nesses 6 meses?",
+      semResposta:["Não tenho uma estratégia ainda","Continuar fazendo sempre a mesma coisa"]},
+    {id:"nada_mudar", grupo:"Pra onde tu quer ir", tipo:"longo", q:"Se nada mudar nos próximos 6 meses, o que acontece com o teu negócio?"},
+    {id:"organizar", grupo:"Pra onde tu quer ir", tipo:"escolha", q:"O que tu quer organizar primeiro?",
+      ops:["Vendas e clientes","Atendimento","Financeiro","Meu tempo"]}
+  ],
+
+  // MAPA DE AÇÃO: /diagnostico/mapa/ (só o que o diagnóstico na hora não perguntou)
+  perguntasMapa: [
+    {id:"negocio", grupo:"Tua empresa", tipo:"texto", q:"Qual é o nome da tua empresa?", ph:"Ex.: Studio Bella, Center Calçados"},
+    {id:"instagram", grupo:"Tua empresa", tipo:"texto", q:"Qual é o Instagram da empresa?", ph:"@tuaempresa", semResposta:"Não tenho Instagram"},
+    {id:"site", grupo:"Tua empresa", tipo:"texto", q:"E o site ou a página de vendas?", ph:"www.tuaempresa.com.br", semResposta:"Não tenho"},
+    {id:"servicos", grupo:"Tua empresa", tipo:"longo", q:"Quais produtos ou serviços tu vende, e o preço de cada um?", ajuda:"Um por linha, começando pelos que mais vendem. Ex.: Limpeza de pele R$ 180"},
+    {id:"vende_para", grupo:"Tua empresa", tipo:"escolha", q:"Pra quem tu vende?", ops:["Consumidor final","Outras empresas","Os dois"]},
+    {id:"cliente_quem", grupo:"Tua empresa", tipo:"longo", q:"Quem é o teu cliente ideal?", ajuda:"Quem é essa pessoa e o que ela quer resolver quando te procura."},
+
+    {id:"captacao", grupo:"Teus clientes", tipo:"longo", q:"O que tu faz na prática pra atrair clientes?", ajuda:"Ex.: posto 3 vezes por semana, peço indicação, faço parceria."},
+    {id:"anuncio", grupo:"Teus clientes", tipo:"escolha", q:"Tu faz anúncio pago?", ops:["Faço hoje","Já fiz, mas parei","Nunca fiz"]},
+    {id:"anuncio_mes", grupo:"Teus clientes", tipo:"valor", q:"Quanto tu investe por mês em anúncio?", ph:"R$ 0", semResposta:"Não sei", soSe:{id:"anuncio", valor:"Faço hoje"}},
+    {id:"objecao", grupo:"Teus clientes", tipo:"longo", q:"Quando o cliente não compra, o que tu mais ouve?", ajuda:"Ex.: tá caro · vou pensar · some sem responder"},
+    {id:"recompra", grupo:"Teus clientes", tipo:"escolha", q:"O cliente costuma comprar de novo?", ops:["Sim, todo mês","A cada 2 ou 3 meses","De vez em quando","Quase nunca"]},
+    {id:"lista", grupo:"Teus clientes", tipo:"escolha", q:"Quantos contatos de clientes antigos tu tem?", ops:["Nenhum","Até 50","De 50 a 200","De 200 a 1.000","Mais de 1.000","Não sei"]},
+
+    {id:"contatos_dia", grupo:"Teu atendimento", tipo:"escolha", q:"Quantas pessoas novas te chamam por dia?", ops:["Menos de 1","De 1 a 5","De 6 a 20","De 21 a 50","Mais de 50"]},
+    {id:"tempo_resposta", grupo:"Teu atendimento", tipo:"escolha", q:"Em quanto tempo tu responde um cliente novo?", ops:["Na hora","Em até 1 hora","Mais de 1 hora","Às vezes só no outro dia"]},
+    {id:"equipe", grupo:"Teu atendimento", tipo:"escolha", q:"Quantas pessoas trabalham na empresa, contando contigo?", ops:["Só eu","2 a 3 pessoas","4 a 10 pessoas","Mais de 10 pessoas"]},
+    {id:"ferramentas_uso", grupo:"Teu atendimento", tipo:"longo", q:"Quais ferramentas tu já usa na empresa?", ajuda:"Ex.: WhatsApp Business, planilha, ChatGPT, Canva, sistema de vendas.", semResposta:"Não uso nenhuma"},
+
+    {id:"custo_produtos", grupo:"Teus custos do mês", tipo:"valor", q:"Quanto tu gasta por mês com produtos e materiais?", ph:"R$ 0", semResposta:"Não sei"},
+    {id:"custo_fixos", grupo:"Teus custos do mês", tipo:"valor", q:"E com gastos fixos?", ajuda:"Aluguel, salários, internet, ferramentas.", ph:"R$ 0", semResposta:"Não sei"},
+    {id:"custo_prolabore", grupo:"Teus custos do mês", tipo:"valor", q:"E o teu pró-labore?", ajuda:"O salário que tu tira da empresa.", ph:"R$ 0", semResposta:"Não sei"},
+
+    {id:"mentoria_antes", grupo:"Pra fechar", tipo:"longo", q:"Tu já fez mentoria, consultoria ou curso pra empresa? Como foi?", semResposta:"Nunca fiz"},
+    {id:"obs", grupo:"Pra fechar", tipo:"longo", q:"Quer contar mais alguma coisa?", opcional:true}
+  ],
+
+  // Modelo EMPRESAS EM GERAL (42 perguntas): saiu do ar em 30/12/2026 e virou diagnóstico na hora + mapa.
+  // Continua aqui porque o painel mostra as respostas antigas e os formulários Black, Atendimento e Completo usam.
   perguntasEmpresas: [
     // A ORDEM E OS BLOCOS DA TELA INICIAL saem daqui: cada "grupo" é um bloco (ver blocos.js).
     // soSe: só aparece com aquela resposta. Manter no mesmo bloco da pergunta que decide.
