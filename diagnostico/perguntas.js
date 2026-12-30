@@ -151,7 +151,7 @@ window.DIAG = {
       ops:["Aumentar e automatizar minhas vendas. Sair do operacional","Aumentar minhas vendas e, futuramente, fazer a transição pra produtos digitais ou outro negócio"]},
     {id:"transicao", grupo:"Teu objetivo", tipo:"longo", q:"Que transição tu quer fazer?", ajuda:"Ex.: ensinar o que eu sei num curso, dar mentoria, abrir outra empresa.", semResposta:"Ainda não sei",
       soSe:{id:"objetivo_6m", valor:"Aumentar minhas vendas e, futuramente, fazer a transição pra produtos digitais ou outro negócio"}},
-    {id:"semana_ideal", grupo:"Teu objetivo", tipo:"longo", q:"Deu tudo certo. Como é a tua semana ideal?", ajuda:"Que dias e horas tu trabalha, o que tu não faz mais e pra que sobra tempo."},
+    {id:"semana_ideal", grupo:"Teu objetivo", tipo:"longo", q:"Imagina que daqui a 6 meses deu tudo certo. Me conta como seria a tua semana ideal.", ajuda:"Com rotina ou sem rotina, do teu jeito: que dias e horas tu trabalha, o que tu não faz mais e o que tu faz com o tempo que sobra."},
     {id:"nao_topa", grupo:"Pra fechar", tipo:"longo", q:"O que tu não topa fazer de jeito nenhum?", ajuda:"Ex.: aparecer em vídeo, ligar pra cliente, dar aula.", semResposta:"Topo tudo"},
     {id:"horas_semana", grupo:"Pra fechar", tipo:"escolha", q:"Quantas horas por semana tu consegue separar pra colocar o mapa em prática?", ops:["Até 2 horas","De 2 a 5 horas","De 5 a 10 horas","Mais de 10 horas"]},
     {id:"tentou_crescer", grupo:"Pra fechar", tipo:"longo", q:"O que tu já tentou pra crescer e não deu certo?", ajuda:"Vale curso, mentoria, anúncio, sócio, promoção.", semResposta:"Ainda não tentei nada"},
